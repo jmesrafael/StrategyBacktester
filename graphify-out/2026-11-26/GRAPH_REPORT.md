@@ -1,17 +1,17 @@
 # Graph Report - StrategyBacktester  (2026-11-26)
 
 ## Corpus Check
-- 2347 files · ~2,495,052 words
+- 2361 files · ~2,511,440 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 96 file(s) not represented in the graph (top: .csv 37, (none) 15, .service 11)
 
 ## Summary
-- 15295 nodes · 21793 edges · 1001 communities (850 shown, 151 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 1405 edges (avg confidence: 0.86)
+- 15504 nodes · 22094 edges · 1024 communities (865 shown, 159 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 1420 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7130797b`
+- Built from commit: `d9f23f7c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -229,7 +229,7 @@
 - journal-test.js
 - zec-replacement/deep.js
 - sim2.js
-- wallet-snapshots.test.mjs
+- pool-update.test.mjs
 - returns.test.mjs
 - recorder-test.js
 - bb-core v2 research — binance candles, costs x1, coins SOL ZEC NEAR ADA GALA
@@ -247,7 +247,7 @@
 - landing-data-v2.mjs
 - _remediation.mjs
 - no-target/lib.js
-- targets/sweep.js
+- swings.js
 - allaspects.js
 - ema100.js
 - charts.js
@@ -263,7 +263,7 @@
 - bb-trail/package.json
 - tiers.js
 - build_pdf.py
-- yearCard
+- open-profit-swings/build-report.js
 - admin-report.js
 - contenders-2026.js
 - mexc-primary.js
@@ -273,7 +273,7 @@
 - mexc-check.js
 - sui-arb.js
 - ETH vs the 5 bot coins — losing months and long-term consistency
-- ichi-ltf/strat.js
+- test-fvg.js
 - ORB Multi-Coin Findings
 - cmp-4h-1h.js
 - study.mjs
@@ -284,7 +284,7 @@
 - c-robust.js
 - compound-peso-per-year.js
 - rank.js
-- bot-dashboard-revamp.test.mjs
+- ai-key.test.mjs
 - coin-history-nov13/build-report.js
 - big-swings/report.js
 - big-swings/robust.js
@@ -326,7 +326,7 @@
 - matrix3.js
 - sol-ny-smc/engine.js
 - engine-v3.js
-- export-dash.js
+- strat-hunt-nov6/analyze.js
 - Can anything beat bb-core or I-Core? 27 indicator strategies, 5 coins, 4h and 1h, 2020 to Nov 5 2026
 - core.js
 - tf-sweep.js
@@ -345,7 +345,7 @@
 - The steps, start to finish
 - capital-split/build-report.js
 - Lucid'io Ledger
-- store.js
+- validator.test.js
 - charts.py
 - sync-bbcore-core.mjs
 - compare-candles.js
@@ -387,7 +387,7 @@
 - ref_path
 - v7 on Binance USDT-M futures (15m) — $1 risk per trade
 - v1m.js
-- call
+- bb-tweak-nov25/compare.js
 - orb-universe/fetch.js
 - Running BB-Core and I-Core together — capital split, risk per trade, what a month can look like
 - curve.js
@@ -439,7 +439,7 @@
 - Results: tweaks to BB-CORE (candles to 2026-11-24, live coins SOL ZEC NEAR ADA GALA ARB)
 - pick-ii.js
 - Who does what
-- make-export.js
+- hwm.test.mjs
 - install-1h-paper.sh
 - Putting the 1h paper bot on the VPS
 - install-trail-paper.sh
@@ -465,7 +465,7 @@
 - v7 validation rules (pre-registered 2026-10-19, before any validation run — do not edit this section)
 - Validation Check C — intrabar-ordering audit for v7
 - ref_path
-- Independent audit: 4h Bollinger breakout, SOL + ZEC (Lucid'io)
+- partial-test.js
 - fvg-pullback-strategy.js
 - ny-smc-v7-strategy.js
 - ref_vm
@@ -481,7 +481,7 @@
 - Audit of the bb-core beaters — BTC+ETH+SOL, $5 risk per trade
 - schema
 - Coins that do NOT suit BB Breakout 4h (1:4) — park these for other strategies
-- auto-settlement.test.mjs
+- targets/sweep.js
 - ref_node_path
 - SOL + ZEC + BTC + NEAR + ADA — yearly and monthly (realistic fees + real funding, $5 risk, BB Breakout 4h 1:4)
 - v7 and BB Breakout per coin — yearly then monthly, targets 1:3 / 1:4 / 1:5
@@ -531,7 +531,7 @@
 - Nov 1 - Dec 31 projection WITH 5,000 PHP/month deposits, SOL+ZEC+ADA, BB Breakout 1:4
 - BB Breakout (4h) vs NY SMC v7 (15m) — every year on SOL / DOGE / ZEC, $5 risk per trade
 - Tested Strategies Registry
-- pool-update.test.mjs
+- bot-test.js
 - 1-hour timeframe search (Binance USDT-M futures 1h, Sep 2019 - 5 Nov 2026, 7 coins; reports use the 5 bot coins)
 - News-layer backtest — TRI-CORE (BB-CORE, I-CORE, T-CORE)
 - v7 double-check, year by year ($1 risk per trade = 1R)
@@ -705,10 +705,10 @@
 - correlation/index.js
 - Profit-cause simulation, Oct 24 to Nov 15 2026
 - BY-STRATEGY.md
-- bot-test.js
+- validator: the rule gatekeeper
 - donchian-30/compare.js
 - Replacements for SUI and ARB with a long history
-- backup.test.js
+- zec-dd.js
 - truth-check/manifest.json
 - tweak-lab-nov13/study.js
 - viewHome
@@ -730,7 +730,7 @@
 - Ledger cleanup report
 - event-alerts.yml
 - situational-exits-nov24/sim.js
-- Derived datasets
+- journal: daily journal, streaks, clusters, entry stamps
 - replay-1m.js
 - OPERATING-MANUAL.md
 - Daily journal and streaks
@@ -739,16 +739,16 @@
 - rehearse-cleanup.mjs
 - truthcheck.test.js
 - yearstart-deposit-peso.js
-- sndk-live.js
+- bb-trail/partial.js
 - schema
 - schema
 - schema
 - schema
 - schema
 - schema
-- split.cjs
+- income.js
 - rr4.js
-- combos.js
+- Independent audit: 4h Bollinger breakout, SOL + ZEC (Lucid'io)
 - correlation/manifest.json
 - execution/manifest.json
 - schema
@@ -757,7 +757,7 @@
 - journal/manifest.json
 - regime/manifest.json
 - ledger-watch.yml
-- SUI + ARB on the live bots: steps for home (prepared Nov 12, 2026)
+- sndk-live.js
 - schema
 - fetch-coin.js
 - coin-worth.js
@@ -778,7 +778,7 @@
 - Implementation status (2026-11-16)
 - Correlation, contagion and lead-lag
 - Execution quality and capacity
-- analysis-check.mjs
+- last12.js
 - stress.js
 - Setting up the intelligence system on the home PC
 - long-history/screen.js
@@ -801,11 +801,11 @@
 - Strategy health (information only)
 - Market regime
 - w
-- backtest/strategies.js
+- HOME TODO — everything not applied yet (VPS, Vercel, PC)
 - event-scan.js
 - Can an idea from the book beat BB-CORE? Rules fixed before running (Nov 25, 2026)
 - sim-check.mjs
-- Commands, all in one place
+- icore
 - replace-nov25/sim.js
 - matrix.json
 - files
@@ -843,8 +843,8 @@
 - random.js
 - sol-ny-smc/robust.js
 - Manual actions log, Nov 17-18, 2026 (for records)
-- sync-bbcore-core.mjs
-- parity.js
+- split.cjs
+- export-dash.js
 - contribution.js
 - Reverse engineering: "3M peso trend system" OKX screenshot (Nov 19 2026)
 - From "gave back profit on a bounce": close now or hold?
@@ -854,29 +854,29 @@
 - close-all-peak/sim.js
 - livefund.js
 - news-ai.js
-- strat-hunt-nov6/analyze.js
+- yearCard
 - Admission spread: crediting pesos at a slightly higher rate, surplus stays the manager's
 - PHP contributions: pesos paid, USDT received, and the reference rate
 - giveback.js
 - Year by year, every version (2020 to Nov 24 2026; 6 live coins; fees, slippage, funding)
 - Automatic two-month settlement
 - record-help.test.mjs
-- bot-symbols.test.mjs
+- schema.js
 - mc-zec.js
 - event-add.js
 - Live NAV: the price follows MEXC, and your routine is four steps
 - Performance-fee policy: decision pack (owner decision; nothing is selected or applied)
 - bb-plateau.js
 - w
-- ref_node_fs
-- load
+- divergence-nov26/partial.js
+- pnlclose.js
 - Situational early / late closes (Nov 24 2026)
 - Deployment log: ledger remediation (started 2026-11-23)
 - Settled withdrawals: profit is the investor's from its settlement
 - Can the Bollinger book beat BB-CORE? (Nov 25, 2026)
 - txt
-- growthCard
-- f1
+- withdraw.js
+- Derived datasets
 - Round 2 (post-hoc): sizing ideas suggested by round 1
 - High-water mark, loss carry-forward and the two-month settlement (`investor_hwm_v2`)
 - Production remediation plan: Lucid'io ledger (proposed changes for review)
@@ -890,7 +890,7 @@
 - True-value pricing for deposits and withdrawals
 - streak-cause/monthly.js
 - Donchian top 3 vs TRI-CORE: with and without the biggest wins
-- sync-tcore-core.mjs
+- integrity.test.mjs
 - d-tswitch.js
 - dip.mjs
 - Least-privilege permission matrix (proposed)
@@ -917,84 +917,107 @@
 - yearly-pesos.md
 - trade-ids/README.md
 - REGISTER.md
-- news-lab.test.mjs
+- ctx
 - Free AI on the bot dashboard (through the FreeAPIByMe gateway): bot summary, news analysis and performance analysis
 - rebalance.test.mjs
 - make-deploy.js
 - Confirmed-gain performance fee (`fee_timing = 'confirmed'`)
 - coin-lab-bots/test/run-original-suites.js
-- settlement-workflow.test.mjs
-- trail-parity.js
-- BB-CORE tweaks: more profit with a smaller drawdown? (Nov 25, 2026)
+- capped-1h.js
 - TASK FOR CLAUDE: finish the Intelligence System setup on the home PC
+- BB-CORE tweaks: more profit with a smaller drawdown? (Nov 25, 2026)
+- DONE - HANDOFF: install the BB-Trail paper lab (for Claude Code, from home)
 - analyze-1h.js
-- Event watch: what it is and how to use it
-- intel/run.js
+- w
+- market.js
 - exp6.js
-- test-no-lookahead.js
-- Rollback: how to undo each phase
+- f1
+- news-lab-bots/build.js
 - Fable task: clean up the ledger accounting
-- server.mjs
+- backup: snapshots and restore
 - Live bots and candidates, one basis (to Nov 24 2026)
 - patches/lab.js
 - zec-replacement/fetch.js
-- matrix2.js
+- news-lab-bots/test/run-original-suites.js
 - fetch10.js
 - orb-sol/analyze.js
 - dataq.js
 - orb-sol/sweep.js
 - md-report.mjs
-- walkforward.js
+- st
 - orb-sol/yearly.js
-- sw.js
-- news-lab-bots/build.js
+- tandem.js
+- backup.js
 - Is it better to add money when the equity curve is down? (Nov 25, 2026)
-- mp
-- cnt
+- combos.js
+- eth-vs-coins.js
 - Replace the live bots with BB tweak / T-CORE trail 12? (Nov 25, 2026)
 - tweak-lab-nov13/search.js
 - Execution engine
-- news-lab-bots/test/run-original-suites.js
-- Correlation engine
-- dailySeries
-- mean
+- backup.test.js
+- Production verification audit (read-only), 2026-11-23
+- SUI + ARB on the live bots: steps for home (prepared Nov 12, 2026)
+- analysis-check.mjs
 - Chart Replay — TradingView-style + Trading Simulator
-- st
-- bot-sync.test.mjs
+- Commands, all in one place
+- regime.test.js
 - Should BB tweak 1.05x and T-CORE trail 12 replace the live bots? Rules fixed before running (Nov 25, 2026)
-- pair-ex10.js
-- events: event ledger, reactions, event study
-- deposit-pesos.test.mjs
-- 2025: PHP 1,000 started 1 January, current TRI-CORE against New
-- 2025: PHP 1,000 started 1 January, current TRI-CORE against New
-- 2026: PHP 1,000 started 1 January, current TRI-CORE against New
-- 2026: PHP 1,000 started 1 January, current TRI-CORE against New
-- Phi
-- build-rollback-live-nav.mjs
-- d-parity.js
-- Independent validation of "New" TRI-CORE (Opus, Nov 25, 2026)
-- ref_child_process
 - rowsTable
+- Plan: monitoring profit and loss catalysts on the VPS (do this when home)
+- units-from-manager.test.mjs
+- 2025: PHP 1,000 started 1 January, current TRI-CORE against New
+- 2025: PHP 1,000 started 1 January, current TRI-CORE against New
+- 2026: PHP 1,000 started 1 January, current TRI-CORE against New
+- 2026: PHP 1,000 started 1 January, current TRI-CORE against New
+- Backup and restore
+- _world.mjs
+- wallet-snapshots.test.mjs
+- Independent validation of "New" TRI-CORE (Opus, Nov 25, 2026)
+- bb-deep-risk.js
+- parity.js
 - Current TRI-CORE against New TRI-CORE (Jan 2020 to Nov 24 2026)
-- rank-ex10.js
+- walkforward.js
 - Order object
 - money.js
-- responsive-report.mjs
-- health: live against backtest
-- Operating manual
-- dump-core-trades.js
-- bb1h-robust.js
-- matchkey.js
-- selfcheck
+- settlement-workflow.test.mjs
+- server.mjs
+- intel/run.js
+- Monthly income from a 1,000,000 PHP account (TRI-CORE, trades untouched, to Nov 2026; backtest, not expected income)
+- Withdraw a share of new profit each month, trades untouched (start 50,000 PHP, to Nov 25 2026; backtest, not expected income)
+- partial.md
+- Close everything when open profit reaches X% of the account (all three bots, 50/25/25, 2.5% risk, to Nov 25 2026)
+- How often big swings happen, and in which months (TRI-CORE backtest)
+- dailySeries
+- mean
+- fetchmexc.js
+- coin-lab.test.mjs
+- BTC higher-timeframe trendline exit vs no interference (all three bots, live coins, v3 rules, to Nov 25 2026)
+- w
+- ai-summary.js
+- Phi
 - acct
 - a-repro.js
-- f
-- fetchmexc.js
+- d-parity.js
 - trades
-- BTC higher-timeframe trendline exit vs no interference (all three bots, live coins, v3 rules, to Nov 25 2026)
+- bot-sync.test.mjs
+- contribution.test.mjs
+- statements.test.mjs
+- Operating manual
+- matrix2.js
+- Rollback: how to undo each phase
+- integrity: monitor and truth check
+- bot-trail.test.mjs
+- events: event ledger, reactions, event study
+- Event watch: what it is and how to use it
+- fetchtf.js
+- build-data.js
+- responsive-report.mjs
+- sw.js
+- bot
+- bot
 
 ## God Nodes (most connected - your core abstractions)
-1. `Report index (auto-generated by rq.py — do not edit)` - 143 edges
+1. `Report index (auto-generated by rq.py — do not edit)` - 144 edges
 2. `loadCoin()` - 71 edges
 3. `aggregate()` - 41 edges
 4. `summarize()` - 38 edges
@@ -1010,12 +1033,12 @@
   intel/engines/health/README.md → LEDGER/bot-dashboard/app.js
 - `Step 4: after both` --references--> `tcore()`  [INFERRED]
   archive-done/DONE-SUI-ARB-LIVE.md → intel/engines/backtest/strategies.js
+- `Final checklist (tick when done)` --references--> `tcore()`  [INFERRED]
+  HOME-TODO-VPS-AND-PC.md → intel/engines/backtest/strategies.js
+- `Part 8 — T-CORE live: Telegram label `[T-CORE]` — DONE (verified on the VPS Nov 16, nothing to do)` --references--> `tcore()`  [INFERRED]
+  HOME-TODO-VPS-AND-PC.md → intel/engines/backtest/strategies.js
 - `Rules for the session` --references--> `icore()`  [INFERRED]
   archive-done/DONE-SUI-ARB-LIVE.md → intel/engines/backtest/strategies.js
-- `By phase` --references--> `icore()`  [INFERRED]
-  archive-done/DONE-UPGRADE-GUIDE-oct29/04-ROLLBACK.md → intel/engines/backtest/strategies.js
-- `VPS: pin the risk (Phase 3). Repeat with `icore` for I-Core.` --references--> `icore()`  [INFERRED]
-  archive-done/DONE-UPGRADE-GUIDE-oct29/06-COMMANDS.md → intel/engines/backtest/strategies.js
 
 ## Import Cycles
 - None detected.
@@ -1030,7 +1053,7 @@
 - **TRI-CORE three-bot account (BB 50 / I 25 / T 25)** — research_tested_strategies_tri_core, research_tested_strategies_bb_core, research_tested_strategies_i_core, research_tested_strategies_t_core [EXTRACTED 1.00]
 - **TRI-CORE live bot set (BB-CORE, I-CORE, T-CORE 50/25/25)** — research_tested_strategies_tri_core, research_tested_strategies_bb_core, research_tested_strategies_i_core, research_tested_strategies_t_core [INFERRED 0.95]
 
-## Communities (1001 total, 151 thin omitted)
+## Communities (1024 total, 159 thin omitted)
 
 ### Community 0 - "runMerged"
 Cohesion: 0.03
@@ -1046,15 +1069,15 @@ Nodes (18): APP, APPCOST, bot(), COINS, fs, FUND, iso(), med() (+10 more)
 
 ### Community 3 - "build-four-coin-report.js"
 Cohesion: 0.03
-Nodes (48): all12, allLose, APP, APPCOST, bands, bestS, C, C25 (+40 more)
+Nodes (53): all12, allLose, allM, APP, APPCOST, bands, bestS, C (+45 more)
 
 ### Community 4 - "bb-trail/dashboard-push.js"
-Cohesion: 0.07
-Nodes (60): allowedSymbol(), askPollSec(), backfill(), baseUrl(), compareEvent(), crypto, CURSOR(), enabled() (+52 more)
+Cohesion: 0.06
+Nodes (62): allowedSymbol(), askPollSec(), backfill(), baseUrl(), botTag(), compareEvent(), crypto, CURSOR() (+54 more)
 
 ### Community 5 - "ref_node_assert"
-Cohesion: 0.03
-Nodes (49): assert, bb(), fadeSeries(), test, assert, missing, NEED, test (+41 more)
+Cohesion: 0.02
+Nodes (70): assert, bb(), fadeSeries(), test, assert, missing, NEED, test (+62 more)
 
 ### Community 6 - "compare-frozen.js"
 Cohesion: 0.04
@@ -1066,7 +1089,7 @@ Nodes (51): APP, check(), fs, KEY_ALERTS, KEY_EVENT, keyAlerts(), lastRunMs(), M
 
 ### Community 8 - "Report index (auto-generated by rq.py — do not edit)"
 Cohesion: 0.01
-Nodes (144): ., ., archive-done, archive-done, archive-done/DONE-UPGRADE-GUIDE-oct29, bb-core-1h, bb-core-1h/dist, bb-core-1h/journal (+136 more)
+Nodes (145): ., ., archive-done, archive-done, archive-done/DONE-UPGRADE-GUIDE-oct29, bb-core-1h, bb-core-1h/dist, bb-core-1h/journal (+137 more)
 
 ### Community 9 - "bb-deep.js"
 Cohesion: 0.04
@@ -1090,7 +1113,7 @@ Nodes (48): allowedSymbol(), askPollSec(), backfill(), baseUrl(), BOT, compareEv
 
 ### Community 14 - "lucidio.js"
 Cohesion: 0.11
-Nodes (47): appendJsonl(), balance(), check(), gapInWindow(), entryCosts(), event(), exitCosts(), fetchCandles() (+39 more)
+Nodes (48): appendJsonl(), balance(), check(), gapInWindow(), entryCosts(), event(), exitCosts(), fetchCandles() (+40 more)
 
 ### Community 15 - "multiple-testing.js"
 Cohesion: 0.05
@@ -1105,8 +1128,8 @@ Cohesion: 0.05
 Nodes (33): appl, args, BT, cA, cC, cD, COINS, DEPOSITS (+25 more)
 
 ### Community 18 - "ref_fs"
-Cohesion: 0.04
-Nodes (35): fs, CRNL, fs, NL, edit(), fs, applyGate(), cfg (+27 more)
+Cohesion: 0.05
+Nodes (31): fs, CRNL, fs, NL, edit(), fs, applyGate(), cfg (+23 more)
 
 ### Community 19 - "no-target/build-report.js"
 Cohesion: 0.05
@@ -1130,15 +1153,15 @@ Nodes (36): acct(), all(), bs, cache, candles(), cov, d, f() (+28 more)
 
 ### Community 24 - "_tvworld.mjs"
 Cohesion: 0.03
-Nodes (47): base(), C, MIG, RB, TVUI, fund(), APP, E (+39 more)
+Nodes (60): base(), C, MIG, RB, TVUI, booksOk(), END, feeNet() (+52 more)
 
 ### Community 25 - "shadow-recorder.js"
-Cohesion: 0.18
-Nodes (25): append(), atrSeries(), binance, clock, closedOnly(), COINS, collectMinutes(), cycle() (+17 more)
+Cohesion: 0.17
+Nodes (27): append(), atrSeries(), binance, bookStats(), clock, closedOnly(), COINS, collectMinutes() (+19 more)
 
 ### Community 26 - "test-fvg.js"
 Cohesion: 0.04
-Nodes (50): cfgs, COINS, END, BASE, COINS, END, line(), SWEEP (+42 more)
+Nodes (46): label(), cfgs, COINS, END, BASE, COINS, END, line() (+38 more)
 
 ### Community 27 - "build-1h-reports.js"
 Cohesion: 0.04
@@ -1153,12 +1176,12 @@ Cohesion: 0.06
 Nodes (30): backtest(), DEFAULTS, scaleCost(), signalFrom(), args, base, BIN, COIN (+22 more)
 
 ### Community 30 - "icore.js"
-Cohesion: 0.11
-Nodes (50): appendJsonl(), balance(), check(), entryCosts(), event(), excursionOf(), exitCosts(), fetchCandles() (+42 more)
+Cohesion: 0.10
+Nodes (55): appendJsonl(), applyPartialInbox(), balance(), check(), entryCosts(), event(), excursionOf(), exitCosts() (+47 more)
 
 ### Community 31 - "batch2.js"
 Cohesion: 0.04
-Nodes (60): base, best, by, fs, line(), P(), res, row() (+52 more)
+Nodes (56): atrSeries(), backtest(), base, best, by, fs, line(), P() (+48 more)
 
 ### Community 32 - "candidates-report.js"
 Cohesion: 0.06
@@ -1249,16 +1272,16 @@ Cohesion: 0.07
 Nodes (20): etFmt, fs, res, fs, SYM, C, DATA, fs (+12 more)
 
 ### Community 54 - "selftest.js"
-Cohesion: 0.13
-Nodes (24): API, atrSeries(), backtest(), backtestLiveRules(), bandsAt(), DEFAULTS, FREE, gapInWindow() (+16 more)
+Cohesion: 0.10
+Nodes (30): API, atrSeries(), backtest(), backtestLiveRules(), bandsAt(), DEFAULTS, FREE, gapInWindow() (+22 more)
 
 ### Community 55 - "bb-trail/telegram.js"
 Cohesion: 0.12
 Nodes (30): call(), coinOf(), configured(), creds(), decimalsFor(), dur(), esc(), fmtEntry() (+22 more)
 
 ### Community 56 - "LEDGER/js/app.js"
-Cohesion: 0.07
-Nodes (34): activityRows(), auditCard(), auditText(), backupCard(), contactCard(), deskView(), dropCard(), feesCard() (+26 more)
+Cohesion: 0.05
+Nodes (51): activityRows(), applyHash(), applyTheme(), auditCard(), auditText(), backupCard(), contactBlock(), contactCard() (+43 more)
 
 ### Community 57 - "recorder.js"
 Cohesion: 0.12
@@ -1342,7 +1365,7 @@ Nodes (16): all, APP, APPCOST, bc, bot(), buck, COINS, fs (+8 more)
 
 ### Community 77 - "risk-dial.js"
 Cohesion: 0.07
-Nodes (14): APP, APPCOST, bot(), COINS, fs, FUND, g, MON (+6 more)
+Nodes (12): APP, APPCOST, COINS, fs, FUND, g, MON, out (+4 more)
 
 ### Community 78 - "topup-test.js"
 Cohesion: 0.07
@@ -1357,8 +1380,8 @@ Cohesion: 0.13
 Nodes (26): appendRecord(), appendSnapshot(), avg(), base(), CODE_FILES, codeHash(), configHash(), cp (+18 more)
 
 ### Community 81 - "helpers.js"
-Cohesion: 0.08
-Nodes (20): coins, fs, path, STATE, forming(), fs, load(), os (+12 more)
+Cohesion: 0.06
+Nodes (24): fs, JDIR, path, STATE, coins, fs, path, STATE (+16 more)
 
 ### Community 83 - "ema-scan.js"
 Cohesion: 0.08
@@ -1405,8 +1428,8 @@ Cohesion: 0.08
 Nodes (17): APP, APPCOST, bot(), cases, COINS, fs, FUND, go() (+9 more)
 
 ### Community 94 - "why-2026.js"
-Cohesion: 0.07
-Nodes (14): APP, APPCOST, bars, bot(), COINS, fs, FUND, MON (+6 more)
+Cohesion: 0.08
+Nodes (12): APP, APPCOST, bars, COINS, fs, FUND, MON, out (+4 more)
 
 ### Community 95 - "indicator-top10/report.js"
 Cohesion: 0.08
@@ -1469,8 +1492,8 @@ Cohesion: 0.10
 Nodes (19): ALLOWED_SYMBOLS, COINS, coinToSymbol(), ConfigError, DEFAULTS, FIELDS, FILE, fs (+11 more)
 
 ### Community 110 - "command.js"
-Cohesion: 0.07
-Nodes (37): limiter, makeHandler(), summaryOf(), limiter, aiLimiter, limiter, quotaLimiter, crypto (+29 more)
+Cohesion: 0.06
+Nodes (39): limiter, makeHandler(), summaryOf(), limiter, crypto, memo, respCache, trades (+31 more)
 
 ### Community 111 - "verify-4coins.js"
 Cohesion: 0.08
@@ -1502,7 +1525,7 @@ Nodes (14): actions(), card(), summary(), tradeStatus(), app, appl, dir, FILES (
 
 ### Community 118 - "aggregate.js"
 Cohesion: 0.16
-Nodes (32): build(), activity(), aggregate(), applyBooked(), botOfEv(), botView(), capital(), comparesOf() (+24 more)
+Nodes (31): activity(), aggregate(), applyBooked(), botOfEv(), botView(), capital(), comparesOf(), firstOf() (+23 more)
 
 ### Community 119 - "vs-sui-arb.js"
 Cohesion: 0.08
@@ -1511,10 +1534,6 @@ Nodes (21): BASE, BOTS, CAND, fs, H, J, K0, K1 (+13 more)
 ### Community 120 - "backtest-report-v2.mjs"
 Cohesion: 0.04
 Nodes (38): after, app, bestM, byCal, css, D, endL, endS (+30 more)
-
-### Community 121 - "u"
-Cohesion: 0.21
-Nodes (3): world(), ctx, u()
 
 ### Community 122 - "cand.js"
 Cohesion: 0.08
@@ -1553,8 +1572,8 @@ Cohesion: 0.11
 Nodes (21): Exit P7: 2 ATR(4h) stop + 7 ATR trail (I-CORE exit), Overlap vs bots: corr 0.93 with T-CORE, 89-96% trade overlap, No-look-ahead audit (45 random cut-offs, PASS), Cumulative R at year end per bot, Yearly R table 2020-2026 (BB +460.7, I +454.1, T +633.4, G +77.4), Portfolio Mix & Match Report (Nov 12, 2026), mix.js / mix.json, Equal-Capital Sleeve Subset Backtest (1,573 subsets) (+13 more)
 
 ### Community 131 - "rstrat.js"
-Cohesion: 0.09
-Nodes (15): COINS, combos, fs, r, r2, S, TIERS, ys (+7 more)
+Cohesion: 0.15
+Nodes (7): combos, fs, r, r2, S, TIERS, ys
 
 ### Community 132 - "stats.mjs"
 Cohesion: 0.11
@@ -1569,16 +1588,16 @@ Cohesion: 0.20
 Nodes (18): _cacheEntry(), _cacheKey(), _cacheSet(), _candleCache, clearCandleCache(), fetchCandles(), _fetchPages(), hydrateCandles() (+10 more)
 
 ### Community 135 - "onClick"
-Cohesion: 0.18
-Nodes (21): DataPage, act(), applyTheme(), backToManager(), backupDownload(), closeModal(), download(), holdDelete() (+13 more)
+Cohesion: 0.15
+Nodes (31): DataPage, act(), backToManager(), backupDownload(), call(), closeModal(), depPrev(), deskPrev() (+23 more)
 
 ### Community 136 - "replace-nov25/y2026.js"
 Cohesion: 0.10
 Nodes (19): A, at(), frictions(), fs, g(), gain(), M, mc (+11 more)
 
 ### Community 137 - "ref_os"
-Cohesion: 0.05
-Nodes (26): assert, fs, os, path, test, assert, fs, os (+18 more)
+Cohesion: 0.04
+Nodes (35): assert, book, candle(), fs, os, path, series(), spec (+27 more)
 
 ### Community 138 - "coin-walkforward/recent3.js"
 Cohesion: 0.10
@@ -1589,8 +1608,8 @@ Cohesion: 0.18
 Nodes (16): bookSlip(), createRealisticPaper(), close(), exitSlip(), fundingFor(), feeRates(), fs, fundingBetween() (+8 more)
 
 ### Community 140 - "bb-trail/test/realpaper-test.js"
-Cohesion: 0.09
-Nodes (33): assertAllowedSymbol(), createLiveExecutor(), close(), ensureProtection(), findClosed(), liveStops(), moveStop(), result() (+25 more)
+Cohesion: 0.16
+Nodes (17): bookSlip(), createRealisticPaper(), close(), exitSlip(), fundingFor(), feeRates(), fs, fundingBetween() (+9 more)
 
 ### Community 141 - "Settlement controls and backups"
 Cohesion: 0.18
@@ -1613,12 +1632,12 @@ Cohesion: 0.09
 Nodes (14): BASE, BOTS, fs, H, KEEP, names, out, path (+6 more)
 
 ### Community 146 - "ichi-ltf/eval.js"
-Cohesion: 0.10
-Nodes (15): ALL, anyBot, BOT, bots, BT, data, fs, LIB (+7 more)
+Cohesion: 0.07
+Nodes (28): cfgs, ALL, anyBot, BOT, bots, BT, data, fs (+20 more)
 
 ### Community 147 - "monthly-v7.js"
-Cohesion: 0.07
-Nodes (21): atrSeries(), backtest(), lo(), fs, T, fs, rows, V7 (+13 more)
+Cohesion: 0.09
+Nodes (16): fs, rows, V7, VARS, A, B, C, fs (+8 more)
 
 ### Community 148 - "ny-smc-iterations/binance.js"
 Cohesion: 0.11
@@ -1633,7 +1652,7 @@ Cohesion: 0.10
 Nodes (17): BOTS, coins, f(), fs, GATES, H, KEEP, keepTr (+9 more)
 
 ### Community 151 - "compare-live-vs-backtest.js"
-Cohesion: 0.13
+Cohesion: 0.16
 Nodes (17): args(), buildReport(), downloadCandles(), fs, iso(), main(), openFromState(), path (+9 more)
 
 ### Community 152 - "confirmed-fee.test.mjs"
@@ -1689,8 +1708,8 @@ Cohesion: 0.11
 Nodes (12): bot(), COINS, FEES, fs, funding(), load(), out, P() (+4 more)
 
 ### Community 165 - "yearly-dd.js"
-Cohesion: 0.06
-Nodes (26): cfgs, COINS, fs, rows, TRAIN_END, cfgs, COINS, END (+18 more)
+Cohesion: 0.10
+Nodes (15): all, APP, BB, COINS, ctx, fs, out, path (+7 more)
 
 ### Community 166 - "monthly-be.js"
 Cohesion: 0.10
@@ -1713,7 +1732,7 @@ Cohesion: 0.06
 Nodes (30): base, baseMoney, BOTS, cfg, data, days(), E, fs (+22 more)
 
 ### Community 171 - "Lucid'io Ledger: accounting model and integrity remediation"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (20): 10. Staging verification, 11. Assumptions and open questions, 12. What is still needed before real money, 1. Where every number comes from, 2. Unit accounting and its invariants, 3. The performance fee: a flat rate on each period's net trading profit, 4. Order of a valuation event, 5. Corrections (+12 more)
 
 ### Community 172 - "integrity.property.test.mjs"
@@ -1721,8 +1740,8 @@ Cohesion: 0.16
 Nodes (6): F8(), INV, Model, R6(), R8(), SEEN
 
 ### Community 173 - "perf-analysis.test.mjs"
-Cohesion: 0.06
-Nodes (50): esc(), getKey(), handleAiSettings(), parseBase(), parseKey(), QUOTA_ACTIONS, resp(), scrub() (+42 more)
+Cohesion: 0.11
+Nodes (37): esc(), getKey(), handleAiSettings(), parseBase(), parseKey(), QUOTA_ACTIONS, resp(), scrub() (+29 more)
 
 ### Community 174 - "hold-time/sweep.js"
 Cohesion: 0.11
@@ -1829,8 +1848,8 @@ Cohesion: 0.12
 Nodes (13): a, b, BB, C, fs, g, get(), IC (+5 more)
 
 ### Community 200 - "spine.js"
-Cohesion: 0.05
-Nodes (46): Hash chain rule (append-only logs), manifest.json format, build(), fs, path, run(), SCHEMA, fs (+38 more)
+Cohesion: 0.09
+Nodes (29): Column types, File formats, Hash chain rule (append-only logs), manifest.json format, Rules that apply to every dataset, candles(), Files, Inputs and outputs (+21 more)
 
 ### Community 201 - "search5.js"
 Cohesion: 0.13
@@ -1869,8 +1888,8 @@ Cohesion: 0.17
 Nodes (14): client, createClient(), get(), http(), pickKey(), crypto, currentKeys(), keyCache (+6 more)
 
 ### Community 210 - "journal-test.js"
-Cohesion: 0.09
-Nodes (19): crypto, fs, get(), JDIR, missing(), path, STATE, Data dictionary (+11 more)
+Cohesion: 0.12
+Nodes (15): crypto, fs, get(), JDIR, missing(), path, STATE, market (built by `ingest/candles.js`) (+7 more)
 
 ### Community 211 - "zec-replacement/deep.js"
 Cohesion: 0.12
@@ -1880,13 +1899,13 @@ Nodes (16): CAND, curve(), fs, GALA_START, KEEP, keepM, keepTr, month() (+8 more
 Cohesion: 0.11
 Nodes (11): _c, cfg, E, fs, INTEL, M, M0, out (+3 more)
 
-### Community 213 - "wallet-snapshots.test.mjs"
-Cohesion: 0.20
-Nodes (6): appl, dir, FILES, sha(), T0, world()
+### Community 213 - "pool-update.test.mjs"
+Cohesion: 0.18
+Nodes (13): f(), pend(), say(), snap(), check(), near(), rows, appl (+5 more)
 
 ### Community 214 - "returns.test.mjs"
-Cohesion: 0.10
-Nodes (15): addMoney(), call(), fundRows(), holder(), mexcTotal(), mig(), MIGRATIONS, R (+7 more)
+Cohesion: 0.24
+Nodes (13): addMoney(), call(), fundRows(), holder(), mexcTotal(), mig(), MIGRATIONS, R (+5 more)
 
 ### Community 215 - "recorder-test.js"
 Cohesion: 0.13
@@ -1909,8 +1928,8 @@ Cohesion: 0.07
 Nodes (25): B, base, baseRow, f0(), f1(), f2(), fs, head (+17 more)
 
 ### Community 220 - "perf.js"
-Cohesion: 0.14
-Nodes (23): COIN_LABS, analyze(), checks(), execution(), isRefused(), keyOf, MON, periods() (+15 more)
+Cohesion: 0.22
+Nodes (15): analyze(), checks(), execution(), isRefused(), keyOf, MON, periods(), PROFILES (+7 more)
 
 ### Community 221 - "replace-nov25/run.js"
 Cohesion: 0.04
@@ -1937,8 +1956,8 @@ Cohesion: 0.04
 Nodes (46): built_at, checks, bytes, rows, schema, sha256, dataset, files (+38 more)
 
 ### Community 227 - "w"
-Cohesion: 0.11
-Nodes (6): assert, short, test, t(), w, pos()
+Cohesion: 0.15
+Nodes (3): t(), w, pos()
 
 ### Community 228 - "landing-data-v2.mjs"
 Cohesion: 0.06
@@ -1952,9 +1971,9 @@ Nodes (23): APPLIED, END, books(), feeNet(), Nov30, settlements(), fund(), M (+1
 Cohesion: 0.13
 Nodes (8): bb, byYear(), fs, gen(), ic, ROOT, SIG, yr()
 
-### Community 231 - "targets/sweep.js"
-Cohesion: 0.14
-Nodes (12): bb, coins, D, fs, HOLDS, path, ROOT, rows (+4 more)
+### Community 231 - "swings.js"
+Cohesion: 0.05
+Nodes (42): after(), all, any(), anyN(), big, body, btc, bucket() (+34 more)
 
 ### Community 232 - "allaspects.js"
 Cohesion: 0.13
@@ -1981,7 +2000,7 @@ Cohesion: 0.05
 Nodes (43): built_at, checks, bytes, rows, schema, sha256, dataset, bytes (+35 more)
 
 ### Community 238 - "risk-fixes.test.mjs"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (12): buildRestoreSql(), KEYED, OPTIONAL, RESTORE_ORDER, splitTopLevel(), appl, APPLIED, dir (+4 more)
 
 ### Community 239 - "ETH on the three TRI-CORE bots — year by year"
@@ -2001,8 +2020,8 @@ Cohesion: 0.13
 Nodes (14): 1. PC: copy this file to the server, 2. VPS: rebuild the bundle from this file and check it, 3. VPS: unpack and install, 4. Work PC: stop the local copy, 5. Check it after the next hour, bb-core 1h paper bot: VPS instructions for later, Before 1h could ever go live, Embedded bundle (+6 more)
 
 ### Community 243 - "T-CORE paper lab: install on the VPS (prepared Nov 6, 2026, to run when the owner is home)"
-Cohesion: 0.06
-Nodes (28): 1. Re-check on this PC (2 minutes), 2. Deploy the dashboard FIRST (the server rejects unknown bot tags), 3. Install on the VPS, 4. Connect it to the dashboard and Telegram (copies values, prints nothing), 5. Verify (give it a minute), DONE - HANDOFF: install the BB-Trail paper lab (for Claude Code, from home), If something goes wrong, Later (+20 more)
+Cohesion: 0.14
+Nodes (13): 0. Is it already installed? (read-only, 1 minute), 1. Re-check on the PC (2 minutes, skip if nothing changed since Nov 6), 2. Dashboard: already deployed (verify only), 3. Install on the VPS, 4. Connect it to the dashboard and Telegram (copies values, prints nothing), 5. Verify (give it a minute), After the install, If something goes wrong (+5 more)
 
 ### Community 244 - "bb-trail/package.json"
 Cohesion: 0.13
@@ -2016,9 +2035,9 @@ Nodes (5): D, five, RULES, S3, Y
 Cohesion: 0.13
 Nodes (6): box(), draw_svg(), footer(), header(), image(), step_page()
 
-### Community 247 - "yearCard"
-Cohesion: 0.20
-Nodes (16): axis(), calBars, calCell(), cls(), dateL(), ddChart, f1(), growthChart() (+8 more)
+### Community 247 - "open-profit-swings/build-report.js"
+Cohesion: 0.09
+Nodes (32): a30, a90, afterChart(), BUCKETS, col(), deepest, entry, esc() (+24 more)
 
 ### Community 248 - "admin-report.js"
 Cohesion: 0.16
@@ -2056,9 +2075,9 @@ Nodes (17): BASE, BOTS, COINS, fs, H, mo(), NEW, out (+9 more)
 Cohesion: 0.13
 Nodes (14): BB-CORE, ETH vs the 5 bot coins — losing months and long-term consistency, I-CORE, Long-term quality, Long-term quality, Long-term quality, Losing months and streaks, Losing months and streaks (+6 more)
 
-### Community 257 - "ichi-ltf/strat.js"
-Cohesion: 0.22
-Nodes (13): cfgs, backtest(), build(), { COST }, darvas(), EXITS, I, ichi() (+5 more)
+### Community 257 - "test-fvg.js"
+Cohesion: 0.12
+Nodes (13): FOCUS, FROZEN, fs, have(), INF, LABEL, MODES, OTHERS (+5 more)
 
 ### Community 258 - "ORB Multi-Coin Findings"
 Cohesion: 0.13
@@ -2073,8 +2092,8 @@ Cohesion: 0.08
 Nodes (30): A, A1, ALL, base, blocks, BS, C, cagr() (+22 more)
 
 ### Community 261 - "lib/monthly.js"
-Cohesion: 0.12
-Nodes (27): build(), crypto, sendTelegram(), viewsOf(), balanceAt(), BOTS, dd(), ddu() (+19 more)
+Cohesion: 0.11
+Nodes (29): aiLimiter, limiter, quotaLimiter, build(), crypto, sendTelegram(), viewsOf(), balanceAt() (+21 more)
 
 ### Community 262 - "SUI and ARB against ENJ, ONE, GRT, KSM, UNI and ANKR (same window, same data)"
 Cohesion: 0.12
@@ -2085,7 +2104,7 @@ Cohesion: 0.11
 Nodes (18): 1. Base numbers, 1. Base numbers, 2. Reshuffled histories (10,000 draws of 3-month blocks, same months for both), 2. Reshuffled histories (10,000 draws of 3-month blocks, same months for both), 3. Random start dates and rolling windows, 3. Random start dates and rolling windows, 4. Randomly miss 20% of signals (120 runs; the same signals missed by both), 4. Randomly miss 20% of signals (120 runs; the same signals missed by both) (+10 more)
 
 ### Community 264 - "archive.js"
-Cohesion: 0.19
+Cohesion: 0.21
 Nodes (10): createArchive(), newestCandle(), fs, listSorted(), parseLines(), path, readFileLines(), STEP (+2 more)
 
 ### Community 265 - "c-robust.js"
@@ -2100,9 +2119,9 @@ Nodes (10): { backtest }, coins, DATA, fs, out, path, read(), run() (+2 more)
 Cohesion: 0.14
 Nodes (9): D, five, mon, other, pairs, ry, S3, Y (+1 more)
 
-### Community 268 - "bot-dashboard-revamp.test.mjs"
-Cohesion: 0.09
-Nodes (19): assert, fs, os, path, test, TMP, ts(), app (+11 more)
+### Community 268 - "ai-key.test.mjs"
+Cohesion: 0.07
+Nodes (16): crypto, makeBox(), createMemoryStore(), box, fakeReq(), fakeRes(), hit(), rep (+8 more)
 
 ### Community 269 - "coin-history-nov13/build-report.js"
 Cohesion: 0.10
@@ -2130,7 +2149,7 @@ Nodes (14): bar(), barChart(), esc(), groupedBars(), hbar(), hbars(), heatmap(),
 
 ### Community 275 - "fam.js"
 Cohesion: 0.05
-Nodes (24): BASE, COINS, END, SWEEP, COINS, END, rows, all (+16 more)
+Nodes (24): BASE, COINS, END, SWEEP, COINS, END, rows, allTrades (+16 more)
 
 ### Community 276 - "deep.js"
 Cohesion: 0.20
@@ -2145,8 +2164,8 @@ Cohesion: 0.12
 Nodes (9): ENV, { execFile }, fs, http, path, fs, http, path (+1 more)
 
 ### Community 279 - "ref_crypto"
-Cohesion: 0.20
-Nodes (12): alertText(), dueAlerts(), esc(), EVENTS, fmt(), crypto, leadOf(), whenMs() (+4 more)
+Cohesion: 0.23
+Nodes (11): alertText(), dueAlerts(), esc(), EVENTS, fmt(), leadOf(), whenMs(), atMs (+3 more)
 
 ### Community 280 - "scan.js"
 Cohesion: 0.15
@@ -2221,8 +2240,8 @@ Cohesion: 0.15
 Nodes (9): BB, coins, data, fs, modes, path, res, {signalFrom,stats,DEFAULTS} (+1 more)
 
 ### Community 298 - "recon-check.mjs"
-Cohesion: 0.13
-Nodes (21): args, cfgFile, flag(), load(), opt(), outDir, ROOT, sendTelegram() (+13 more)
+Cohesion: 0.12
+Nodes (23): viewUsers(), args, cfgFile, flag(), load(), opt(), outDir, ROOT (+15 more)
 
 ### Community 299 - "history.js"
 Cohesion: 0.14
@@ -2246,7 +2265,7 @@ Nodes (13): barChart(), gridHTML(), heat(), logChart(), N0(), PES(), riskRows(),
 
 ### Community 304 - "@electric-sql/pglite"
 Cohesion: 0.04
-Nodes (35): description, devDependencies, @electric-sql/pglite@0.5.10, name, private, scripts, rehearse, test (+27 more)
+Nodes (33): description, devDependencies, @electric-sql/pglite@0.5.10, name, private, scripts, rehearse, test (+25 more)
 
 ### Community 305 - "diag.js"
 Cohesion: 0.19
@@ -2268,9 +2287,9 @@ Nodes (8): DEFAULT_CONF, FILTERS, fs, path, run(), SMC, summarize(), vm
 Cohesion: 0.17
 Nodes (8): DEFAULT_CONF, FILTERS, fs, path, run(), SMC, summarize(), vm
 
-### Community 310 - "export-dash.js"
-Cohesion: 0.14
-Nodes (14): fs, half(), LEGS, months, o, path, ports, r1() (+6 more)
+### Community 310 - "strat-hunt-nov6/analyze.js"
+Cohesion: 0.07
+Nodes (17): fs, T, boot(), COINS, fs, keys, rnd(), T (+9 more)
 
 ### Community 311 - "Can anything beat bb-core or I-Core? 27 indicator strategies, 5 coins, 4h and 1h, 2020 to Nov 5 2026"
 Cohesion: 0.15
@@ -2281,8 +2300,8 @@ Cohesion: 0.16
 Nodes (15): adx(), bbTrades(), COINS, DATA, icTrades(), ii(), MEMO, mexcII() (+7 more)
 
 ### Community 313 - "tf-sweep.js"
-Cohesion: 0.08
-Nodes (17): label(), BASE, COINS, fs, out, summary, t0, TFS (+9 more)
+Cohesion: 0.07
+Nodes (19): cfgs, COINS, fs, rows, TRAIN_END, cfgs, COINS, END (+11 more)
 
 ### Community 314 - "big-swings/search.js"
 Cohesion: 0.14
@@ -2337,16 +2356,16 @@ Cohesion: 0.08
 Nodes (14): BOTC, COL, css, D, F(), fs, ORDER, OUT (+6 more)
 
 ### Community 328 - "Lucid'io Ledger"
-Cohesion: 0.12
-Nodes (16): Automatic settlement (two months), Bot keys, Disclaimer, Docs, Hard rules, How the price is made, Live switches (Nov 13 2026), Lucid'io Ledger (+8 more)
+Cohesion: 0.13
+Nodes (15): Automatic settlement (two months), Disclaimer, Docs, Hard rules, How the price is made, Live switches (Nov 13 2026), Lucid'io Ledger, Older notes (not re-checked on Nov 13 2026) (+7 more)
 
-### Community 329 - "store.js"
-Cohesion: 0.11
-Nodes (14): botQuery(), createMemoryStore(), TAGGED, TRADE_TYPES, botDir, require, entry(), exit() (+6 more)
+### Community 329 - "validator.test.js"
+Cohesion: 0.09
+Nodes (23): assert, fs, os, path, test, TMP, ts(), app (+15 more)
 
 ### Community 330 - "charts.py"
 Cohesion: 0.22
-Nodes (7): fmt(), load(), render(), ring(), runs(), tag(), window_idx()
+Nodes (6): fmt(), render(), ring(), runs(), tag(), window_idx()
 
 ### Community 332 - "compare-candles.js"
 Cohesion: 0.22
@@ -2389,8 +2408,8 @@ Cohesion: 0.15
 Nodes (12): atrSeries(), backtest(), cloudAt(), gapInWindow(), indicators(), mid(), signalAt(), C (+4 more)
 
 ### Community 342 - "ref_node_fs"
-Cohesion: 0.08
-Nodes (26): world(), freshDb(), mig(), num(), one(), psql(), race(), at() (+18 more)
+Cohesion: 0.05
+Nodes (24): bodies, fn(), read(), root, src, m1107, m1108, root (+16 more)
 
 ### Community 343 - "ny-smc-iterations/validate-app.js"
 Cohesion: 0.18
@@ -2493,20 +2512,20 @@ Cohesion: 0.20
 Nodes (9): 0. How this was tested (and why it cannot repaint or peek), 1. Benchmarks to beat (real bb-core and I-Core code, same 4 coins, same data), 2. Stage 1 - the plain indicator, no tweaks (always in market, 1x notional, equal-weight 4 coins), 3. Stage 2 - the tweaks (what made the difference), 4. Head-to-head: champion vs bb-core vs I-Core, 5. Verdict, Files (all in research/indicator-top10), First 10 list indicators - 4h BTC, ETH, SOL, ADA, ~7 years (2019-09 to 2026-11) (+1 more)
 
 ### Community 368 - "ref_path"
-Cohesion: 0.03
-Nodes (45): fs, load(), parse(), path, COINS, fs, path, COINS (+37 more)
+Cohesion: 0.04
+Nodes (32): fs, load(), parse(), path, { backtest, signalFrom, DEFAULTS }, D, fs, path (+24 more)
 
 ### Community 369 - "v7 on Binance USDT-M futures (15m) — $1 risk per trade"
 Cohesion: 0.20
 Nodes (9): 1. Is Binance data good? (vs Bybit on the overlap), 2. Core stats by period, 3. By year (Oct–Oct, $1 risk), 4a. Monthly — SOL ($1 risk, · = no trades), 4b. Monthly — ETH ($1 risk, · = no trades), 4c. Monthly — SOL + ETH combined ($1 risk, · = no trades), 5. Rolling 12-month P&L (both coins, $1 risk), 6. Next 12 months, simulated (~54 trades, $1 risk) (+1 more)
 
 ### Community 370 - "v1m.js"
-Cohesion: 0.15
-Nodes (13): Incremental behaviour (hard links), Inputs, Column types, File formats, Rules that apply to every dataset, cache, D0(), data() (+5 more)
+Cohesion: 0.20
+Nodes (10): Incremental behaviour (hard links), Inputs, cache, D0(), data(), fs, res, YRS (+2 more)
 
-### Community 371 - "call"
-Cohesion: 0.18
-Nodes (16): call(), depPrev(), depUsdt(), deskPrev(), eqPrev(), exactMove(), loadPreview(), moneyCall() (+8 more)
+### Community 371 - "bb-tweak-nov25/compare.js"
+Cohesion: 0.07
+Nodes (28): bot(), LEGACY, MAKE, DECAY, fs, PARITY, path, run() (+20 more)
 
 ### Community 372 - "orb-universe/fetch.js"
 Cohesion: 0.24
@@ -2712,9 +2731,9 @@ Nodes (14): f(), fs, all, ev(), file, fs, K, path (+6 more)
 Cohesion: 0.29
 Nodes (6): Access I need (the one thing blocking the VPS steps today), 🤖 What I can do (given the access in the next section), ⛔ What I do only after a fresh, explicit "go" from you, even with admin access, ❌ What I will not do, with or without access, 🧑 What only you can do, Who does what
 
-### Community 423 - "make-export.js"
-Cohesion: 0.40
-Nodes (4): build(), fs, path, scrub()
+### Community 423 - "hwm.test.mjs"
+Cohesion: 0.21
+Nodes (10): at(), close(), closeAt(), join(), pendIn(), post(), recv(), setPrice() (+2 more)
 
 ### Community 424 - "install-1h-paper.sh"
 Cohesion: 0.52
@@ -2741,8 +2760,8 @@ Cohesion: 0.29
 Nodes (3): lab, out, Y
 
 ### Community 431 - "ingest-headlines.test.js"
-Cohesion: 0.06
-Nodes (35): DECAY, fs, PARITY, path, run(), build(), CLUSTERS, DAYS (+27 more)
+Cohesion: 0.09
+Nodes (26): build(), CLUSTERS, DAYS, fs, path, rAt(), report(), ret() (+18 more)
 
 ### Community 432 - "vercel.json"
 Cohesion: 0.18
@@ -2816,9 +2835,9 @@ Nodes (6): 0. Harness check, 1. Exposure — trades with at least one ambiguous 
 Cohesion: 0.33
 Nodes (5): F, fs, jget(), path, sleep()
 
-### Community 450 - "Independent audit: 4h Bollinger breakout, SOL + ZEC (Lucid'io)"
-Cohesion: 0.13
-Nodes (14): 0. Verdict, 10. Smallest additional information needed to finish the audit, 1. Defects and risks, prioritized, 2. What I verified is CLEAN, 3. Year-by-year results (R units; 1R = amount risked per trade; closed in that year; no compounding), 4. Is it statistically and economically credible?, 5. Costs and risk model review, 6. Reproducible tests (all in `🔴BB-Core/audit/`) (+6 more)
+### Community 450 - "partial-test.js"
+Cohesion: 0.12
+Nodes (21): assertAllowedSymbol(), createLiveExecutor(), close(), ensureProtection(), findClosed(), liveStops(), moveStop(), reduce() (+13 more)
 
 ### Community 451 - "fvg-pullback-strategy.js"
 Cohesion: 0.19
@@ -2829,8 +2848,8 @@ Cohesion: 0.43
 Nodes (4): nthSundayUTC(), nyOpen(), onCandle(), usDST()
 
 ### Community 453 - "ref_vm"
-Cohesion: 0.05
-Nodes (34): APP, BB, cache, COINS, ctx, fs, FVG, MONTHS (+26 more)
+Cohesion: 0.07
+Nodes (21): APP, ctx, FROZEN, fs, path, prm, vm, APP (+13 more)
 
 ### Community 455 - "install-coin-lab.sh"
 Cohesion: 0.33
@@ -2876,13 +2895,13 @@ Nodes (31): built_at, checks, dataset, files, summary.json, trades.csv, generato
 Cohesion: 0.33
 Nodes (5): Coins that do NOT suit BB Breakout 4h (1:4) — park these for other strategies, Not evaluable, Notes, Rejected — loses or ~flat (try other strategies), Weak — positive but too thin / unstable (low priority)
 
-### Community 466 - "auto-settlement.test.mjs"
-Cohesion: 0.13
-Nodes (14): booksOk(), END, feeNet(), mark(), MIG, n(), RB, settlements() (+6 more)
+### Community 466 - "targets/sweep.js"
+Cohesion: 0.14
+Nodes (12): bb, coins, D, fs, HOLDS, path, ROOT, rows (+4 more)
 
 ### Community 467 - "ref_node_path"
-Cohesion: 0.15
-Nodes (8): here, out, root, app, Bot, box, here, P
+Cohesion: 0.06
+Nodes (22): here, out, root, app, Bot, box, here, P (+14 more)
 
 ### Community 468 - "SOL + ZEC + BTC + NEAR + ADA — yearly and monthly (realistic fees + real funding, $5 risk, BB Breakout 4h 1:4)"
 Cohesion: 0.33
@@ -2948,10 +2967,6 @@ Nodes (5): 1. Session window in America/New_York (DST check), 2. Results per coi
 Cohesion: 0.33
 Nodes (5): Files (data/, gitignored), Known limits, No-lookahead / no-repaint properties, ORB universe data (Binance USDT-M perpetuals), Re-run
 
-### Community 484 - "units-from-manager.test.mjs"
-Cohesion: 0.16
-Nodes (6): appl, dir, FILES, seeded(), world(), w
-
 ### Community 485 - "novdec.mjs"
 Cohesion: 0.15
 Nodes (9): all, coins, months, nd, pairs, rows, s, S0 (+1 more)
@@ -2965,8 +2980,8 @@ Cohesion: 0.07
 Nodes (29): 12 months (71 start dates), 1. History, complete stats (2020 to Nov 24 2026, R), 24 months (59 start dates), 2. PHP 1,000 account, 300 runs with missed signals (15%), random extra slippage and fees: 12 months from a random start date, 300 runs with missed signals (15%), random extra slippage and fees: Full run 2020-2026, 3. Randomness on the PHP 1,000 account, 4. Coin toss (+21 more)
 
 ### Community 488 - "json"
-Cohesion: 0.30
-Nodes (5): main(), indicators(), load(), main(), run()
+Cohesion: 0.27
+Nodes (6): main(), indicators(), load(), main(), run(), load()
 
 ### Community 489 - "ema-rsi-divergence-strategy.js"
 Cohesion: 0.47
@@ -3041,8 +3056,8 @@ Cohesion: 0.18
 Nodes (11): { backtest }, coins, DATA, fs, out, path, read(), run() (+3 more)
 
 ### Community 509 - "intel/README.md"
-Cohesion: 0.08
-Nodes (21): Backup and restore, Commands, Optional second copy, Verify the restore, What a snapshot contains, What is deliberately not backed up, Inputs, Limits (+13 more)
+Cohesion: 0.09
+Nodes (17): Correlation engine, How to run, Inputs, Limits, Method in plain words, What it answers, health: live against backtest, How to run (+9 more)
 
 ### Community 510 - "usd"
 Cohesion: 0.40
@@ -3072,9 +3087,9 @@ Nodes (4): BB Breakout (4h) vs NY SMC v7 (15m) — every year on SOL / DOGE / ZE
 Cohesion: 0.40
 Nodes (4): DOGE TRI +35.9/+8.0/+8.0 (total +51.8, DD 9.6R), Add one coin result: 0 coins improve any bot in both periods (rank corr -0.39 to +0.05), IS Oct 18 2021-2023 / OOS 2024-Nov 11 2026 split, Verdict: no new coin for any bot; re-test when coins reach 3+ years perp history
 
-### Community 517 - "pool-update.test.mjs"
-Cohesion: 0.18
-Nodes (13): f(), pend(), say(), snap(), check(), near(), rows, appl (+5 more)
+### Community 517 - "bot-test.js"
+Cohesion: 0.15
+Nodes (13): assert, COINS, COPY, fresh(), fs, liveCase(), load(), orig (+5 more)
 
 ### Community 518 - "1-hour timeframe search (Binance USDT-M futures 1h, Sep 2019 - 5 Nov 2026, 7 coins; reports use the 5 bot coins)"
 Cohesion: 0.40
@@ -3225,8 +3240,8 @@ Cohesion: 0.17
 Nodes (26): avg(), causality(), concentration(), costs2x(), DEFAULT_COINS, experimentCount(), fs, leaveOneCoinOut() (+18 more)
 
 ### Community 625 - "backtest/engine.js"
-Cohesion: 0.09
-Nodes (21): atrA(), atrB(), bbNativeCost(), freeCost(), icNativeCost(), run(), standardCost(), Cost models (+13 more)
+Cohesion: 0.12
+Nodes (15): atrA(), atrB(), bbNativeCost(), freeCost(), icNativeCost(), run(), standardCost(), Cost models (+7 more)
 
 ### Community 674 - "coinRows"
 Cohesion: 0.25
@@ -3301,8 +3316,8 @@ Cohesion: 0.40
 Nodes (5): SUI, SUI on BB-CORE (not in this bot now), SUI on I-CORE (not in this bot now), SUI on T-CORE (not in this bot now), SUI, TRI mix
 
 ### Community 692 - "schema.js"
-Cohesion: 0.08
-Nodes (32): Reconciliation, CMD_COINS, EXTEND_MODES, handleAsk(), handleCommand(), handlePoll(), parseExtend(), resp() (+24 more)
+Cohesion: 0.15
+Nodes (20): CMD_COINS, EXTEND_MODES, handleAsk(), handleCommand(), handlePoll(), parseExtend(), resp(), handleIngest() (+12 more)
 
 ### Community 693 - "replay-1m.js"
 Cohesion: 0.12
@@ -3313,12 +3328,12 @@ Cohesion: 0.50
 Nodes (3): Checks (Nov 12, 2026), Coin lab bots (BB-CORE on ARB, T-CORE on SUI + ARB), PAPER ONLY, Commands
 
 ### Community 699 - "lucidio-core.js"
-Cohesion: 0.09
-Nodes (19): API, backtest(), DEFAULTS, FREE, signalFrom(), paper, replay(), fs (+11 more)
+Cohesion: 0.14
+Nodes (9): API, backtest(), DEFAULTS, FREE, signalFrom(), paper, fs, path (+1 more)
 
 ### Community 700 - "regime/index.js"
-Cohesion: 0.11
-Nodes (28): build(), coinRegimeAt(), fs, HIST, idxAt(), marketAt(), mean(), MKT (+20 more)
+Cohesion: 0.15
+Nodes (23): build(), coinRegimeAt(), fs, HIST, idxAt(), marketAt(), mean(), MKT (+15 more)
 
 ### Community 701 - "2026 month by month: SUI / ARB against the best long-history replacements"
 Cohesion: 0.33
@@ -3337,20 +3352,20 @@ Cohesion: 0.14
 Nodes (10): A, analyse(), BOTS, COINS, fs, KEYS, lbl(), mi() (+2 more)
 
 ### Community 705 - "closed-trades.test.mjs"
-Cohesion: 0.10
-Nodes (13): adv(), appl, dir, FILES, lumpWorld(), ready(), rolling(), SCRIPT (+5 more)
+Cohesion: 0.16
+Nodes (12): adv(), appl, dir, FILES, lumpWorld(), ready(), rolling(), SCRIPT (+4 more)
 
 ### Community 706 - "events/index.js"
-Cohesion: 0.07
-Nodes (38): derived/event-reactions (`engines/events`, `buildReactions`), derived/event-study (`engines/events`, `buildStudy`), Outputs, baseCache, baseline(), buildLedger(), buildReactions(), buildStudy() (+30 more)
+Cohesion: 0.10
+Nodes (30): derived/event-reactions (`engines/events`, `buildReactions`), baseCache, baseline(), buildLedger(), buildReactions(), buildStudy(), candidates(), detectShocks() (+22 more)
 
 ### Community 707 - "schema"
 Cohesion: 0.08
 Nodes (24): bars, costs_kind, dir, entry_delay_s, entry_event_id, entry_price, entry_s, entry_slippage_r (+16 more)
 
 ### Community 708 - "correlation/index.js"
-Cohesion: 0.09
-Nodes (31): build(), buildMatrix(), CONTAGION, corrRange(), DAILY, endIndex(), fs, fullWindow() (+23 more)
+Cohesion: 0.10
+Nodes (30): build(), buildMatrix(), CONTAGION, corrRange(), DAILY, endIndex(), fs, fullWindow() (+22 more)
 
 ### Community 709 - "Profit-cause simulation, Oct 24 to Nov 15 2026"
 Cohesion: 0.17
@@ -3360,9 +3375,9 @@ Nodes (11): 10. Headlines Pulse saved (keyword-scored, market-impact flag only),
 Cohesion: 0.40
 Nodes (4): BB-CORE: R per year (2021-2026; the 2-3 month 2020 stubs left out), I-CORE: R per year (2021-2026; the 2-3 month 2020 stubs left out), T-CORE: R per year (2021-2026; the 2-3 month 2020 stubs left out), TRI mix (50% BB-CORE + 25% I-CORE + 25% T-CORE): R per year (2021-2026; the 2-3 month 2020 stubs left out)
 
-### Community 711 - "bot-test.js"
-Cohesion: 0.15
-Nodes (13): assert, COINS, COPY, fresh(), fs, liveCase(), load(), orig (+5 more)
+### Community 711 - "validator: the rule gatekeeper"
+Cohesion: 0.33
+Nodes (5): Inputs, Limits, Outputs, The 11 checks, validator: the rule gatekeeper
 
 ### Community 712 - "donchian-30/compare.js"
 Cohesion: 0.08
@@ -3372,9 +3387,9 @@ Nodes (23): cfg, E, fs, I, M, mk(), months, path (+15 more)
 Cohesion: 0.50
 Nodes (3): BB-CORE (current: SOL, NEAR, ADA, GALA; live pick ARB), Replacements for SUI and ARB with a long history, T-CORE (current: SOL, NEAR, ADA, GALA, ETH; live pick SUI + ARB)
 
-### Community 714 - "backup.test.js"
-Cohesion: 0.05
-Nodes (37): Restore on a different computer, CODE, fs, list(), path, plan(), restore(), root() (+29 more)
+### Community 714 - "zec-dd.js"
+Cohesion: 0.12
+Nodes (11): all, allC, b, eq, FD, fs, m, out (+3 more)
 
 ### Community 715 - "truth-check/manifest.json"
 Cohesion: 0.10
@@ -3385,8 +3400,8 @@ Cohesion: 0.14
 Nodes (10): CAND, f(), fs, IDEAS, IMPROVED, L(), NEIGH, out (+2 more)
 
 ### Community 717 - "viewHome"
-Cohesion: 0.14
-Nodes (15): derived/integrity (`integrity/monitor.js`), area(), chart(), contactBlock(), donut(), glanceCard(), lastClose(), liveCard() (+7 more)
+Cohesion: 0.12
+Nodes (19): derived/integrity (`integrity/monitor.js`), area(), chart(), chartMarks(), donut(), equityStrip(), glanceCard(), growthCard() (+11 more)
 
 ### Community 718 - "bottotal.test.mjs"
 Cohesion: 0.20
@@ -3433,7 +3448,7 @@ Cohesion: 0.50
 Nodes (3): BB-CORE, Replacement sets from the six coins vs SUI / ARB, T-CORE
 
 ### Community 730 - "ingest-recorder.test.js"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (16): BOOK, bookDaily(), fs, path, readLines(), run(), zlib, assert (+8 more)
 
 ### Community 731 - "schema"
@@ -3456,13 +3471,13 @@ Nodes (22): ALERT_URL, CRON_SECRET, TEST, test, jobs, ping, name, on (+14 more)
 Cohesion: 0.19
 Nodes (9): fs, hitR(), jitter(), ok(), out, path, rng(), runY() (+1 more)
 
-### Community 736 - "Derived datasets"
-Cohesion: 0.11
-Nodes (18): derived/correlation (`engines/correlation`), Derived datasets, derived/exposure (`engines/exposure`), derived/health (`engines/health`), derived/journal (`engines/journal`), derived/regime (`engines/regime`), events (built by `engines/events`, `buildLedger`), How to run (+10 more)
+### Community 736 - "journal: daily journal, streaks, clusters, entry stamps"
+Cohesion: 0.29
+Nodes (6): How to run, Inputs, journal: daily journal, streaks, clusters, entry stamps, Limits, Outputs, Tests
 
 ### Community 737 - "replay-1m.js"
-Cohesion: 0.15
-Nodes (8): D, fs, path, B, bin, F, fs, own
+Cohesion: 0.10
+Nodes (14): D, fs, path, D, fs, harsh, OUT, path (+6 more)
 
 ### Community 738 - "OPERATING-MANUAL.md"
 Cohesion: 0.23
@@ -3482,7 +3497,7 @@ Nodes (13): bytes, rows, sha256, bytes, rows, sha256, files, compares.csv (+5 mo
 
 ### Community 742 - "rehearse-cleanup.mjs"
 Cohesion: 0.16
-Nodes (9): derived/truth-check (`integrity/truthcheck.js`), docker(), info(), KEYS, psql(), results, sb, [schemaFile, dataFile] (+1 more)
+Nodes (7): docker(), KEYS, psql(), results, sb, [schemaFile, dataFile], stop()
 
 ### Community 743 - "truthcheck.test.js"
 Cohesion: 0.20
@@ -3492,9 +3507,9 @@ Nodes (10): check(), FIND, fs, path, run(), assert, at(), close() (+2 more)
 Cohesion: 0.18
 Nodes (11): { backtest }, coins, DATA, fs, out, path, read(), run() (+3 more)
 
-### Community 745 - "sndk-live.js"
-Cohesion: 0.17
-Nodes (9): APP, CFG, ctx, fs, mexcBars(), path, prm, sleep() (+1 more)
+### Community 745 - "bb-trail/partial.js"
+Cohesion: 0.20
+Nodes (15): fs, historyCoversAll(), inboxFile(), info(), lastLegPx(), parseCommand(), partialUsd(), partialVol() (+7 more)
 
 ### Community 746 - "schema"
 Cohesion: 0.17
@@ -3520,17 +3535,17 @@ Nodes (12): btc_24h, coin, context, entry_s, mood, mood_hindsight, r_now, reason
 Cohesion: 0.18
 Nodes (11): wallets.csv, equity_usdt, open_positions, suspect, t, unrealized_usdt, wallet, bytes (+3 more)
 
-### Community 752 - "split.cjs"
-Cohesion: 0.17
-Nodes (8): bb, C, E, IC, {loadCoin}, path, R, Y
+### Community 752 - "income.js"
+Cohesion: 0.13
+Nodes (13): body, { data, run, BOTS }, fs, M, nextK(), out, path, riskFor() (+5 more)
 
 ### Community 753 - "rr4.js"
 Cohesion: 0.13
 Nodes (10): APP, ctx, fs, out, path, sum, SYS, v7p (+2 more)
 
-### Community 754 - "combos.js"
-Cohesion: 0.18
-Nodes (10): b0, bm, cands, f1(), fs, line(), month(), monthly() (+2 more)
+### Community 754 - "Independent audit: 4h Bollinger breakout, SOL + ZEC (Lucid'io)"
+Cohesion: 0.11
+Nodes (18): 0. Verdict, 10. Smallest additional information needed to finish the audit, 11. Second pass, 2026-10-23: results of the eight follow-up items, 1. Defects and risks, prioritized, 2. What I verified is CLEAN, 3. Year-by-year results (R units; 1R = amount risked per trade; closed in that year; no compounding), 4. Is it statistically and economically credible?, 5. Costs and risk model review (+10 more)
 
 ### Community 755 - "correlation/manifest.json"
 Cohesion: 0.20
@@ -3564,9 +3579,9 @@ Nodes (9): built_at, checks, dataset, generator, inputs, notes, schema_version, 
 Cohesion: 0.09
 Nodes (22): default, description, type, ALERT_URL, CRON_SECRET, DRY, dry, jobs (+14 more)
 
-### Community 763 - "SUI + ARB on the live bots: steps for home (prepared Nov 12, 2026)"
+### Community 763 - "sndk-live.js"
 Cohesion: 0.17
-Nodes (11): Not needed any more?, Rollback, Rules for the session, Step 0: read-only checks (VPS), Step 1: database (already applied Nov 12, only re-check), Step 2: BB-CORE + ARB, Step 3: T-CORE + SUI + ARB, Step 4: after both (+3 more)
+Nodes (9): APP, CFG, ctx, fs, mexcBars(), path, prm, sleep() (+1 more)
 
 ### Community 764 - "schema"
 Cohesion: 0.20
@@ -3644,9 +3659,9 @@ Nodes (9): BTC shock down, BTC shock up, Correlation, contagion and lead-lag, Ea
 Cohesion: 0.22
 Nodes (9): A. Entry quality, B. Stop quality, C. Cost per trade (exchange records), D. Liquidity and its trend (Binance 1h bars), E. Capacity estimate (estimate from Binance volume, because MEXC order-book data is not available yet), Execution quality and capacity, F. Order-book capacity, Limits (+1 more)
 
-### Community 784 - "analysis-check.mjs"
-Cohesion: 0.17
-Nodes (10): A, app, co, fr, ic, m, n, nt (+2 more)
+### Community 784 - "last12.js"
+Cohesion: 0.12
+Nodes (13): APP, BB, cache, COINS, ctx, fs, FVG, MONTHS (+5 more)
 
 ### Community 785 - "stress.js"
 Cohesion: 0.16
@@ -3697,12 +3712,12 @@ Cohesion: 0.20
 Nodes (18): makeBBX(), arrow(), box(), calendarDays(), closeCalendar(), dayKey(), dec(), deepLink() (+10 more)
 
 ### Community 797 - "LEDGER/README.md"
-Cohesion: 0.11
+Cohesion: 0.13
 Nodes (9): Archive, Daily books-vs-MEXC check (and getting the backup running), Known limits, Set up (about 10 minutes, on any computer that stays on), Decision needed from you, Full exit and rounding: the edge, what was established, and the decision still needed, The edge, What was investigated (+1 more)
 
 ### Community 798 - "openrouter-free.test.mjs"
-Cohesion: 0.18
-Nodes (14): aiSummary(), factsOf(), plainSummary(), promptOf(), r1(), r2(), sgn(), bad() (+6 more)
+Cohesion: 0.24
+Nodes (7): bad(), err(), fake(), hdr(), LIST, rep, require
 
 ### Community 799 - "Pool performance since start (Oct 23 to Nov 17 23:50 UTC, 2026)"
 Cohesion: 0.25
@@ -3732,9 +3747,9 @@ Nodes (7): 1. Does the backtest make the same entries as the live bot?, 2. Live 
 Cohesion: 0.29
 Nodes (7): Changes in the last 7 days, Does the regime label explain bot results on unseen data?, How long each state lasts (all coins, since mid-2020), Limits, Market regime, Now, Volatility clustering (BTC)
 
-### Community 807 - "backtest/strategies.js"
-Cohesion: 0.09
-Nodes (35): Final line-up (owner, Nov 12, 2026): same 2.5% risk per trade for every coin, no special size for any coin, Added Nov 16, 2026: Intelligence System (research side, nothing on the VPS yet), Final checklist (tick when done), HOME TODO — everything not applied yet (VPS, Vercel, PC), Part 0 — Safety check (VPS, read-only), Part 1 — ~~Install the News Lab paper bots (VPS)~~ — REMOVED Nov 16, 2026, DO NOT RUN, Part 2 — ~~Check the News Lab on the dashboard (browser)~~ — tab removed Nov 16, 2026, SKIP, Part 3 — Monthly Telegram report: Vercel settings and dry run (+27 more)
+### Community 807 - "HOME TODO — everything not applied yet (VPS, Vercel, PC)"
+Cohesion: 0.14
+Nodes (13): Added Nov 16, 2026: Intelligence System (research side, nothing on the VPS yet), Final checklist (tick when done), HOME TODO — everything not applied yet (VPS, Vercel, PC), Part 0 — Safety check (VPS, read-only), Part 1 — ~~Install the News Lab paper bots (VPS)~~ — REMOVED Nov 16, 2026, DO NOT RUN, Part 2 — ~~Check the News Lab on the dashboard (browser)~~ — tab removed Nov 16, 2026, SKIP, Part 3 — Monthly Telegram report: Vercel settings and dry run, Part 4 — Remove the weekly digest on the VPS (only after Part 3 works) (+5 more)
 
 ### Community 808 - "event-scan.js"
 Cohesion: 0.14
@@ -3748,9 +3763,9 @@ Nodes (7): Baseline, Can an idea from the book beat BB-CORE? Rules fixed before 
 Cohesion: 0.20
 Nodes (11): A, app, base, BB, fx, load(), nt, peso() (+3 more)
 
-### Community 811 - "Commands, all in one place"
+### Community 811 - "icore"
 Cohesion: 0.18
-Nodes (10): Commands, all in one place, Emergency, Ledger / Vercel (Phase 8, PC), PC: test and build (Phase 1), PC to VPS, then on the VPS: upgrade BB-Core (Phase 4), PC to VPS, then on the VPS: upgrade I-Core (Phase 6), The 4-hour candle clock, VPS: pin the risk (Phase 3). Repeat with `icore` for I-Core. (+2 more)
+Nodes (21): Final line-up (owner, Nov 12, 2026): same 2.5% risk per trade for every coin, no special size for any coin, derived/reference-trades (`engines/backtest`), backtest: one engine for every strategy, How to run, Inputs and outputs, Limits, Method in plain words, Parity guarantee (+13 more)
 
 ### Community 812 - "replace-nov25/sim.js"
 Cohesion: 0.18
@@ -3888,13 +3903,13 @@ Nodes (6): B, fs, means, R, split, T
 Cohesion: 0.33
 Nodes (5): 1. BB-Core time-exit extensions (owner, via dashboard commands), 2. Manually closed or stopped BB-Core trades, 3. I-Core SOL short left in the T-Core MEXC account, 4. Other facts for the record, Manual actions log, Nov 17-18, 2026 (for records)
 
-### Community 850 - "sync-bbcore-core.mjs"
-Cohesion: 0.18
-Nodes (7): app, args, check, here, out, text, want
+### Community 850 - "split.cjs"
+Cohesion: 0.17
+Nodes (8): bb, C, E, IC, {loadCoin}, path, R, Y
 
-### Community 851 - "parity.js"
-Cohesion: 0.22
-Nodes (8): CORES, fs, H, path, { run }, { S, makeCtx, exitOf }, SB, ZERO
+### Community 851 - "export-dash.js"
+Cohesion: 0.14
+Nodes (14): fs, half(), LEGS, months, o, path, ports, r1() (+6 more)
 
 ### Community 852 - "contribution.js"
 Cohesion: 0.17
@@ -3932,9 +3947,9 @@ Nodes (6): adjusted(), inRange(), placeFlows(), svg(), timeAxis(), view()
 Cohesion: 0.21
 Nodes (13): analyzeNews(), BIAS, cache, CATS, fetchHeadlines(), IMPACT, mergeAnalyses(), normBias() (+5 more)
 
-### Community 861 - "strat-hunt-nov6/analyze.js"
+### Community 861 - "yearCard"
 Cohesion: 0.20
-Nodes (6): boot(), COINS, fs, keys, rnd(), T
+Nodes (16): axis(), calBars, calCell(), cls(), dateL(), ddChart, f1(), growthChart() (+8 more)
 
 ### Community 862 - "Admission spread: crediting pesos at a slightly higher rate, surplus stays the manager's"
 Cohesion: 0.14
@@ -3953,16 +3968,16 @@ Cohesion: 0.22
 Nodes (8): Green years, Losing months / months, Return at 1% risk per trade, compounded inside the year, Total R (closed trades), Trades, Worst drawdown R inside the year (closed trades), Worst drawdown R inside the year (with open trades), Year by year, every version (2020 to Nov 24 2026; 6 live coins; fees, slippage, funding)
 
 ### Community 866 - "Automatic two-month settlement"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (11): Automatic two-month settlement, How to apply it and how to roll it back (owner steps), If the window is missed, Tests, The fee rule, The Settle screen (manager), The two settings, What it does (+3 more)
 
 ### Community 867 - "record-help.test.mjs"
 Cohesion: 0.18
 Nodes (8): app, css, html, idx(), inOrder(), pu, RH, wf
 
-### Community 868 - "bot-symbols.test.mjs"
-Cohesion: 0.25
-Nodes (7): ALL_SYMBOLS, ETH_SYMBOLS, fresh(), GALA_SYMBOLS, NEW_SYMBOLS, require, sql()
+### Community 868 - "schema.js"
+Cohesion: 0.05
+Nodes (28): Reconciliation, ALLOWED_SYMBOLS, BOTS, DATA, ENVELOPE_KEYS, mismatch(), NEEDS_SYMBOL, num() (+20 more)
 
 ### Community 869 - "mc-zec.js"
 Cohesion: 0.15
@@ -3984,13 +3999,13 @@ Nodes (10): 1. What each option does (verified in the live code and by test), 2.
 Cohesion: 0.22
 Nodes (5): END, fs, L, SPLIT, START
 
-### Community 875 - "ref_node_fs"
-Cohesion: 0.03
-Nodes (43): m1107, m1108, root, { chatFree }, app, css, html, app (+35 more)
+### Community 875 - "divergence-nov26/partial.js"
+Cohesion: 0.12
+Nodes (11): body, { data, run, BOTS, YEARS, compound }, fs, out, path, pct, res, src (+3 more)
 
-### Community 876 - "load"
-Cohesion: 0.22
-Nodes (9): applyHash(), fromHash(), load(), loadFund(), loadFx(), loadLive(), loadReports(), rpc() (+1 more)
+### Community 876 - "pnlclose.js"
+Cohesion: 0.13
+Nodes (8): body, { data, run, BOTS, YEARS, compound }, fs, out, path, res, src, W
 
 ### Community 877 - "Situational early / late closes (Nov 24 2026)"
 Cohesion: 0.29
@@ -4012,13 +4027,13 @@ Nodes (6): Can the Bollinger book beat BB-CORE? (Nov 25, 2026), Limits, Next ste
 Cohesion: 0.36
 Nodes (10): bar(), coinHBars(), hbar(), lineChart(), nice(), svgOpen(), timeAxis(), txt() (+2 more)
 
-### Community 882 - "growthCard"
-Cohesion: 0.28
-Nodes (8): chartMarks(), equityStrip(), growthCard(), netHistory(), poolShareData(), series(), shareData(), shareSheet()
+### Community 882 - "withdraw.js"
+Cohesion: 0.15
+Nodes (11): body, { data, run, BOTS }, fs, lines, M, path, riskFor(), sim() (+3 more)
 
-### Community 883 - "f1"
-Cohesion: 0.22
-Nodes (15): axis(), calBars, calCell(), cls(), ddChart, f1(), growthChart(), monthBars() (+7 more)
+### Community 883 - "Derived datasets"
+Cohesion: 0.12
+Nodes (16): Data dictionary, derived/correlation (`engines/correlation`), Derived datasets, derived/event-study (`engines/events`, `buildStudy`), derived/exposure (`engines/exposure`), derived/health (`engines/health`), derived/journal (`engines/journal`), derived/regime (`engines/regime`) (+8 more)
 
 ### Community 884 - "Round 2 (post-hoc): sizing ideas suggested by round 1"
 Cohesion: 0.40
@@ -4068,9 +4083,9 @@ Nodes (6): fs, J, M, md, path, s
 Cohesion: 0.25
 Nodes (7): All trades, Donchian top 3 vs TRI-CORE: with and without the biggest wins, Fit with TRI-CORE, Without best 6 months, Without top 10 trades, Without top 5% of trades, Yearly R ÷ own max DD (all trades)
 
-### Community 897 - "sync-tcore-core.mjs"
-Cohesion: 0.18
-Nodes (7): app, args, check, here, out, text, want
+### Community 897 - "integrity.test.mjs"
+Cohesion: 0.16
+Nodes (7): world(), hwmWorld(), john1000(), BOT_KEY, build(), near(), r6()
 
 ### Community 898 - "d-tswitch.js"
 Cohesion: 0.17
@@ -4097,8 +4112,8 @@ Cohesion: 0.33
 Nodes (5): BB-CORE (SOL ZEC NEAR ADA GALA ARB), 1708 trades, Close-all-when-open-profit-is-big (account level, 4h closes), I-CORE (SOL ZEC NEAR ADA GALA), 816 trades, Live check (Supabase wallet_snapshots + closed_trades, Nov 24 2026), T-CORE (SOL ZEC NEAR ADA GALA ETH SUI ARB), 1150 trades
 
 ### Community 904 - "bb-tweak-nov25/compare.js"
-Cohesion: 0.05
-Nodes (29): bot(), noFuture(), parity(), bb, BBt(), fromIntel(), fromReplay(), fs (+21 more)
+Cohesion: 0.09
+Nodes (14): f, fs, full, K, md, old, path, fs (+6 more)
 
 ### Community 905 - "truevalue-ui.js"
 Cohesion: 0.70
@@ -4137,8 +4152,8 @@ Cohesion: 0.06
 Nodes (20): _bars, COST, ctx, DATA, fs, _htf, _ind, o (+12 more)
 
 ### Community 919 - "Pool Update: trading results never move the pool by themselves"
-Cohesion: 0.09
-Nodes (20): Bot dashboard, How long will the manager wait for a flat account?, Mistakes the design makes impossible or visible, Not covered here, Pool Update: trading results never move the pool by themselves, Settings (`ledger_settings`), The manager's routine, The rule (+12 more)
+Cohesion: 0.17
+Nodes (11): Bot dashboard, How long will the manager wait for a flat account?, Mistakes the design makes impossible or visible, Not covered here, Pool Update: trading results never move the pool by themselves, Settings (`ledger_settings`), The manager's routine, The rule (+3 more)
 
 ### Community 920 - "Close-all near the open-profit peak, every year since 2020"
 Cohesion: 0.40
@@ -4147,10 +4162,6 @@ Nodes (4): BB-CORE: 76 peaks, bot total today +707.5R, Close-all near the open-p
 ### Community 921 - "backtest-engine.test.js"
 Cohesion: 0.25
 Nodes (6): assert, bar(), flat(), H_, SERIES, test
-
-### Community 926 - "news-lab.test.mjs"
-Cohesion: 0.44
-Nodes (8): entry(), exit(), hb(), NEWS, pre(), require, skip(), tagOf()
 
 ### Community 927 - "Free AI on the bot dashboard (through the FreeAPIByMe gateway): bot summary, news analysis and performance analysis"
 Cohesion: 0.22
@@ -4172,53 +4183,49 @@ Nodes (9): Accrued fee and the settlement preview (in 1127), Confirmed-gain perf
 Cohesion: 0.20
 Nodes (7): BOTS, cp, fs, os, path, STRAT, summary
 
-### Community 932 - "settlement-workflow.test.mjs"
-Cohesion: 0.21
-Nodes (6): appl, dir, FILES, fresh(), world(), w
+### Community 932 - "capped-1h.js"
+Cohesion: 0.20
+Nodes (10): CFG, ALL, bots(), FIVE, fs, load(), S, sim() (+2 more)
 
-### Community 933 - "trail-parity.js"
-Cohesion: 0.29
-Nodes (6): fs, { load, COINS }, path, { run }, { S, makeCtx, exitOf }, strat
+### Community 933 - "TASK FOR CLAUDE: finish the Intelligence System setup on the home PC"
+Cohesion: 0.20
+Nodes (9): 0. What this is, 1. Rules (the owner's, do not break them), 2. State at hand-over (2026-11-16), 4. Everyday commands, 5. If something goes wrong, 6. Final report to the owner (short, plain words), TASK FOR CLAUDE: finish the Intelligence System setup on the home PC, selftest() (+1 more)
 
 ### Community 934 - "BB-CORE tweaks: more profit with a smaller drawdown? (Nov 25, 2026)"
 Cohesion: 0.22
 Nodes (8): BB-CORE tweaks: more profit with a smaller drawdown? (Nov 25, 2026), How it was tested, In its favour, Reasons for caution, Recommendation, Results, The tweak ("D1"), Year by year (R / worst closed-trade drawdown)
 
-### Community 935 - "TASK FOR CLAUDE: finish the Intelligence System setup on the home PC"
-Cohesion: 0.22
-Nodes (8): 0. What this is, 1. Rules (the owner's, do not break them), 2. State at hand-over (2026-11-16), 4. Everyday commands, 5. If something goes wrong, 6. Final report to the owner (short, plain words), TASK FOR CLAUDE: finish the Intelligence System setup on the home PC, selftest()
+### Community 935 - "DONE - HANDOFF: install the BB-Trail paper lab (for Claude Code, from home)"
+Cohesion: 0.11
+Nodes (17): 1. Re-check on this PC (2 minutes), 2. Deploy the dashboard FIRST (the server rejects unknown bot tags), 3. Install on the VPS, 4. Connect it to the dashboard and Telegram (copies values, prints nothing), 5. Verify (give it a minute), DONE - HANDOFF: install the BB-Trail paper lab (for Claude Code, from home), If something goes wrong, Later (+9 more)
 
 ### Community 936 - "analyze-1h.js"
 Cohesion: 0.33
 Nodes (5): by, fs, line(), P(), res
 
-### Community 937 - "Event watch: what it is and how to use it"
-Cohesion: 0.33
-Nodes (5): Event watch: what it is and how to use it, Rules for reading results, Status (Nov 19, 2026), The pieces (all four hold the same event list), What it does
-
-### Community 938 - "intel/run.js"
-Cohesion: 0.31
-Nodes (8): fs, main(), path, runSteps(), { spawnSync }, status(), STEPS, writeSummary()
+### Community 938 - "market.js"
+Cohesion: 0.07
+Nodes (28): build(), fs, path, run(), SCHEMA, fs, path, ROW (+20 more)
 
 ### Community 939 - "exp6.js"
 Cohesion: 0.29
 Nodes (5): fs, path, R, rows, Ys
 
-### Community 940 - "test-no-lookahead.js"
+### Community 940 - "f1"
 Cohesion: 0.22
-Nodes (4): { backtest, signalFrom, DEFAULTS }, D, fs, path
+Nodes (15): axis(), calBars, calCell(), cls(), ddChart, f1(), growthChart(), monthBars() (+7 more)
 
-### Community 941 - "Rollback: how to undo each phase"
-Cohesion: 0.29
-Nodes (6): By phase, If something looks wrong with live trades RIGHT NOW, If the state file is ever damaged, Rollback: how to undo each phase, Two things to know before any code rollback, What is safe to leave as is
+### Community 941 - "news-lab-bots/build.js"
+Cohesion: 0.20
+Nodes (7): BOTS, COINS, cp, fs, build-news-lab.sh script, path, STRAT
 
 ### Community 942 - "Fable task: clean up the ledger accounting"
 Cohesion: 0.29
 Nodes (6): Do this, Fable task: clean up the ledger accounting, Hard rules, Owner only (list these in the report, don't do them), Task, The flow we use (keep this, nothing else)
 
-### Community 943 - "server.mjs"
-Cohesion: 0.20
-Nodes (7): appl, db, files, mig, port, repo, TYPES
+### Community 943 - "backup: snapshots and restore"
+Cohesion: 0.22
+Nodes (10): Restore on a different computer, restore(), verify(), backup: snapshots and restore, How to run, Limits, Method in plain words, Outputs (+2 more)
 
 ### Community 944 - "Live bots and candidates, one basis (to Nov 24 2026)"
 Cohesion: 0.33
@@ -4232,9 +4239,9 @@ Nodes (4): edit(), fs, applyLab(), fs
 Cohesion: 0.47
 Nodes (5): fs, funding(), j(), klines(), U
 
-### Community 947 - "matrix2.js"
-Cohesion: 0.25
-Nodes (6): coins, out, S2, tot, V, Ys
+### Community 947 - "news-lab-bots/test/run-original-suites.js"
+Cohesion: 0.11
+Nodes (13): BOTS, cp, fs, os, path, STRAT, summary, dl() (+5 more)
 
 ### Community 948 - "fetch10.js"
 Cohesion: 0.50
@@ -4256,25 +4263,29 @@ Nodes (4): coin, fs, rows, t0
 Cohesion: 0.57
 Nodes (6): body, cell(), conv(), esc(), inline(), [out, title, ...files]
 
-### Community 953 - "walkforward.js"
-Cohesion: 0.18
-Nodes (9): fs, path, R, rows, rp, rq, T, top (+1 more)
-
-### Community 955 - "sw.js"
-Cohesion: 0.50
-Nodes (3): req(), CDN_HOSTS, SHELL
-
-### Community 956 - "news-lab-bots/build.js"
+### Community 953 - "st"
 Cohesion: 0.20
-Nodes (7): BOTS, COINS, cp, fs, build-news-lab.sh script, path, STRAT
+Nodes (10): COMP(), COSTS, G, IND, med(), MXY, NB, st() (+2 more)
+
+### Community 955 - "tandem.js"
+Cohesion: 0.14
+Nodes (13): bal(), D, FIVE, fs, go(), tier(), combos, cont() (+5 more)
+
+### Community 956 - "backup.js"
+Cohesion: 0.29
+Nodes (9): CODE, fs, list(), path, plan(), root(), snapshot(), TOP() (+1 more)
 
 ### Community 957 - "Is it better to add money when the equity curve is down? (Nov 25, 2026)"
 Cohesion: 0.50
 Nodes (3): Is it better to add money when the equity curve is down? (Nov 25, 2026), Next 30 days, Verdict
 
-### Community 958 - "mp"
-Cohesion: 0.67
-Nodes (3): allM, mp(), mv
+### Community 958 - "combos.js"
+Cohesion: 0.18
+Nodes (10): b0, bm, cands, f1(), fs, line(), month(), monthly() (+2 more)
+
+### Community 959 - "eth-vs-coins.js"
+Cohesion: 0.15
+Nodes (8): BOTS, COINS, fs, MONTHS, out, path, ROWS, T
 
 ### Community 960 - "Replace the live bots with BB tweak / T-CORE trail 12? (Nov 25, 2026)"
 Cohesion: 0.22
@@ -4288,49 +4299,49 @@ Nodes (4): fs, GRID, out, path
 Cohesion: 0.20
 Nodes (9): derived/execution (`engines/execution`), participation(), Execution engine, How to run, Inputs, Limits, Method in plain words, Outputs (+1 more)
 
-### Community 963 - "news-lab-bots/test/run-original-suites.js"
+### Community 963 - "backup.test.js"
 Cohesion: 0.20
-Nodes (7): BOTS, cp, fs, os, path, STRAT, summary
+Nodes (8): assert, FILES, fs, os, path, test, TMP, d2()
 
-### Community 964 - "Correlation engine"
-Cohesion: 0.29
-Nodes (6): Correlation engine, How to run, Inputs, Limits, Method in plain words, What it answers
+### Community 964 - "Production verification audit (read-only), 2026-11-23"
+Cohesion: 0.20
+Nodes (9): 0. Correction to the first audit, B. Applied vs unapplied migrations, C. Live workflows (traced from code and verified against production function sets), D. Findings from the first audit: status in production, E. Security findings (§7 of your brief), F. Critical risks needing attention now, G. Recommended changes, in priority order (none applied), H. Extra read-only queries for certainty (+1 more)
 
-### Community 965 - "dailySeries"
-Cohesion: 0.29
-Nodes (7): dailySeries(), day(), fullCoins, runPair(), vser, weekly(), wk
+### Community 965 - "SUI + ARB on the live bots: steps for home (prepared Nov 12, 2026)"
+Cohesion: 0.17
+Nodes (11): Not needed any more?, Rollback, Rules for the session, Step 0: read-only checks (VPS), Step 1: database (already applied Nov 12, only re-check), Step 2: BB-CORE + ARB, Step 3: T-CORE + SUI + ARB, Step 4: after both (+3 more)
 
-### Community 966 - "mean"
-Cohesion: 0.43
-Nodes (7): eigenvalues(), mean(), moments(), nEff(), pairT, sd(), vSR
+### Community 966 - "analysis-check.mjs"
+Cohesion: 0.17
+Nodes (10): A, app, co, fr, ic, m, n, nt (+2 more)
 
 ### Community 967 - "Chart Replay — TradingView-style + Trading Simulator"
 Cohesion: 0.29
 Nodes (6): Chart Replay — TradingView-style + Trading Simulator, Defaults (out of the box), Notes & limits, Project structure, Run it, Tweaking
 
-### Community 968 - "st"
-Cohesion: 0.20
-Nodes (10): COMP(), COSTS, G, IND, med(), MXY, NB, st() (+2 more)
+### Community 968 - "Commands, all in one place"
+Cohesion: 0.18
+Nodes (10): Commands, all in one place, Emergency, Ledger / Vercel (Phase 8, PC), PC: test and build (Phase 1), PC to VPS, then on the VPS: upgrade BB-Core (Phase 4), PC to VPS, then on the VPS: upgrade I-Core (Phase 6), The 4-hour candle clock, VPS: pin the risk (Phase 3). Repeat with `icore` for I-Core. (+2 more)
 
-### Community 969 - "bot-sync.test.mjs"
-Cohesion: 0.25
-Nodes (5): CHAIN, HASH, KEY, mig(), world()
+### Community 969 - "regime.test.js"
+Cohesion: 0.38
+Nodes (5): assert, row(), test, uptrend(), zigzag()
 
 ### Community 970 - "Should BB tweak 1.05x and T-CORE trail 12 replace the live bots? Rules fixed before running (Nov 25, 2026)"
 Cohesion: 0.33
 Nodes (5): Owner's priority, Pass mark to say "replace the live bot", Should BB tweak 1.05x and T-CORE trail 12 replace the live bots? Rules fixed before running (Nov 25, 2026), Tests, Versions
 
-### Community 971 - "pair-ex10.js"
+### Community 971 - "rowsTable"
+Cohesion: 0.25
+Nodes (9): cell(), cls(), N(), P(), pc(), rowsTable(), Rr(), th() (+1 more)
+
+### Community 972 - "Plan: monitoring profit and loss catalysts on the VPS (do this when home)"
 Cohesion: 0.29
-Nodes (4): fs, ks, out, T
+Nodes (6): Also useful before the VPS step, Goal, Plan: monitoring profit and loss catalysts on the VPS (do this when home), Safety rules for any VPS step, Steps when home, What the VPS can carry
 
-### Community 972 - "events: event ledger, reactions, event study"
+### Community 973 - "units-from-manager.test.mjs"
 Cohesion: 0.33
-Nodes (5): events: event ledger, reactions, event study, How to run, Inputs, Limits, Method in plain words
-
-### Community 973 - "deposit-pesos.test.mjs"
-Cohesion: 0.22
-Nodes (5): app, C, live(), MIG, RB
+Nodes (5): appl, dir, FILES, seeded(), world()
 
 ### Community 974 - "2025: PHP 1,000 started 1 January, current TRI-CORE against New"
 Cohesion: 0.33
@@ -4348,109 +4359,181 @@ Nodes (5): 2026: PHP 1,000 started 1 January, current TRI-CORE against New, 300 
 Cohesion: 0.33
 Nodes (5): 2026: PHP 1,000 started 1 January, current TRI-CORE against New, 300 replays of 2026 with 15% missed signals, random extra slippage and fees, Each bot in 2026 (R, own trades), Month by month, Starting in a different month of 2026 (to the end of the period)
 
-### Community 978 - "Phi"
+### Community 978 - "Backup and restore"
 Cohesion: 0.33
-Nodes (6): chi2p(), dsr(), erf(), Phi(), PhiInv(), pOf()
+Nodes (6): Backup and restore, Commands, Optional second copy, Verify the restore, What a snapshot contains, What is deliberately not backed up
 
-### Community 979 - "build-rollback-live-nav.mjs"
-Cohesion: 0.47
-Nodes (5): bodies, fn(), read(), root, src
-
-### Community 980 - "d-parity.js"
+### Community 979 - "_world.mjs"
 Cohesion: 0.33
-Nodes (3): fs, per, tot
+Nodes (9): freshDb(), mig(), num(), one(), psql(), race(), INTEGRITY, LATER (+1 more)
+
+### Community 980 - "wallet-snapshots.test.mjs"
+Cohesion: 0.20
+Nodes (6): appl, dir, FILES, sha(), T0, world()
 
 ### Community 981 - "Independent validation of "New" TRI-CORE (Opus, Nov 25, 2026)"
 Cohesion: 0.33
 Nodes (5): Conditions, Findings, Independent validation of "New" TRI-CORE (Opus, Nov 25, 2026), Not checked, Verdict
 
-### Community 982 - "ref_child_process"
-Cohesion: 0.25
-Nodes (6): dl(), { execFileSync }, fs, OUT, path, sleep()
+### Community 982 - "bb-deep-risk.js"
+Cohesion: 0.33
+Nodes (4): fs, head, m, src
 
-### Community 983 - "rowsTable"
-Cohesion: 0.25
-Nodes (9): cell(), cls(), N(), P(), pc(), rowsTable(), Rr(), th() (+1 more)
+### Community 983 - "parity.js"
+Cohesion: 0.22
+Nodes (8): CORES, fs, H, path, { run }, { S, makeCtx, exitOf }, SB, ZERO
 
-### Community 985 - "rank-ex10.js"
-Cohesion: 0.40
-Nodes (4): dd(), fs, rows, T
+### Community 985 - "walkforward.js"
+Cohesion: 0.18
+Nodes (9): fs, path, R, rows, rp, rq, T, top (+1 more)
 
 ### Community 986 - "Order object"
 Cohesion: 0.50
 Nodes (5): Indicators passed to onCandle, Order object, Strategy Mode (automated backtesting), Writing a strategy, takeProfit()
 
-### Community 988 - "responsive-report.mjs"
-Cohesion: 0.40
-Nodes (4): makeResponsive(), RESP_CSS, RESP_JS, RESP_MARK
+### Community 988 - "settlement-workflow.test.mjs"
+Cohesion: 0.29
+Nodes (5): appl, dir, FILES, fresh(), world()
 
-### Community 989 - "health: live against backtest"
-Cohesion: 0.25
-Nodes (7): health: live against backtest, How to run, Inputs, Limits, Outputs, Parity cold-start rule, Tests
+### Community 989 - "server.mjs"
+Cohesion: 0.20
+Nodes (7): appl, db, files, mig, port, repo, TYPES
 
-### Community 990 - "Operating manual"
-Cohesion: 0.25
-Nodes (8): 2. What each report answers, 3. Reading "blocked" and "failed", 4. Add an owner event tag, 6. Change thresholds, 8. What the alerts mean, 9. Troubleshooting, Daily automatic run (moved to the home PC), Operating manual
+### Community 990 - "intel/run.js"
+Cohesion: 0.31
+Nodes (8): fs, main(), path, runSteps(), { spawnSync }, status(), STEPS, writeSummary()
 
-### Community 991 - "dump-core-trades.js"
-Cohesion: 0.25
-Nodes (6): D, fs, harsh, OUT, path, SCEN
-
-### Community 992 - "bb1h-robust.js"
-Cohesion: 0.38
-Nodes (6): bal(), D, FIVE, fs, go(), tier()
-
-### Community 993 - "matchkey.js"
-Cohesion: 0.60
-Nodes (4): matchKey(), sideName(), symbolOf(), tradeId()
-
-### Community 994 - "selfcheck"
-Cohesion: 0.47
-Nodes (6): 11. Second pass, 2026-10-23: results of the eight follow-up items, 8. Shadow-trading (live parity) test design (rewritten 2026-10-23), Paper-trading acceptance checklist (statistically sized), bookStats(), httpGet(), selfcheck()
-
-### Community 995 - "acct"
+### Community 991 - "Monthly income from a 1,000,000 PHP account (TRI-CORE, trades untouched, to Nov 2026; backtest, not expected income)"
 Cohesion: 0.33
-Nodes (6): ACC, acct(), d23, hiT, loT, tier()
+Nodes (5): Monthly income from a 1,000,000 PHP account (TRI-CORE, trades untouched, to Nov 2026; backtest, not expected income), Start Jan 2022, results as backtested, Start Jan 2022, results half as good, Start Jan 2025, results as backtested, Start Jan 2025, results half as good
 
-### Community 996 - "a-repro.js"
+### Community 992 - "Withdraw a share of new profit each month, trades untouched (start 50,000 PHP, to Nov 25 2026; backtest, not expected income)"
 Cohesion: 0.40
-Nodes (4): f(), line(), P, V
+Nodes (4): From Jan 2022 (weak start), From Jan 2025, From Jan 2026, Withdraw a share of new profit each month, trades untouched (start 50,000 PHP, to Nov 25 2026; backtest, not expected income)
 
-### Community 997 - "f"
-Cohesion: 0.33
-Nodes (3): fs, T, f()
+### Community 995 - "How often big swings happen, and in which months (TRI-CORE backtest)"
+Cohesion: 0.25
+Nodes (7): Calendar months, Check against live, Every month, Falls from the account high, by depth, How often big swings happen, and in which months (TRI-CORE backtest), Per year, What came after a sharp fall (measured from the bar it first reached 15%)
+
+### Community 996 - "dailySeries"
+Cohesion: 0.29
+Nodes (7): dailySeries(), day(), fullCoins, runPair(), vser, weekly(), wk
+
+### Community 997 - "mean"
+Cohesion: 0.43
+Nodes (7): eigenvalues(), mean(), moments(), nEff(), pairT, sd(), vSR
 
 ### Community 998 - "fetchmexc.js"
 Cohesion: 0.50
 Nodes (4): fs, get(), path, sleep()
 
-### Community 999 - "trades"
-Cohesion: 0.40
-Nodes (5): all(), candles(), fund(), IC4, trades()
+### Community 999 - "coin-lab.test.mjs"
+Cohesion: 0.39
+Nodes (8): COIN_LABS, COIN, entry(), exit(), hb(), pre(), require, tagOf()
 
 ### Community 1000 - "BTC higher-timeframe trendline exit vs no interference (all three bots, live coins, v3 rules, to Nov 25 2026)"
 Cohesion: 0.50
 Nodes (3): BTC higher-timeframe trendline exit vs no interference (all three bots, live coins, v3 rules, to Nov 25 2026), Every touch: Weekly, swing = 3 weeks each side, within 2%, Per year (shorts-only versions)
 
+### Community 1002 - "ai-summary.js"
+Cohesion: 0.42
+Nodes (8): aiSummary(), factsOf(), plainSummary(), promptOf(), r1(), r2(), sgn(), monthTitle()
+
+### Community 1003 - "Phi"
+Cohesion: 0.33
+Nodes (6): chi2p(), dsr(), erf(), Phi(), PhiInv(), pOf()
+
+### Community 1004 - "acct"
+Cohesion: 0.33
+Nodes (6): ACC, acct(), d23, hiT, loT, tier()
+
+### Community 1005 - "a-repro.js"
+Cohesion: 0.40
+Nodes (4): f(), line(), P, V
+
+### Community 1006 - "d-parity.js"
+Cohesion: 0.33
+Nodes (3): fs, per, tot
+
+### Community 1007 - "trades"
+Cohesion: 0.40
+Nodes (5): all(), candles(), fund(), IC4, trades()
+
+### Community 1008 - "bot-sync.test.mjs"
+Cohesion: 0.25
+Nodes (5): CHAIN, HASH, KEY, mig(), world()
+
+### Community 1009 - "contribution.test.mjs"
+Cohesion: 0.22
+Nodes (6): C, james, live, NOW, raf1, raf2
+
+### Community 1010 - "statements.test.mjs"
+Cohesion: 0.22
+Nodes (6): appl, C, dir, FILES, NOW, R
+
+### Community 1011 - "Operating manual"
+Cohesion: 0.25
+Nodes (8): 2. What each report answers, 3. Reading "blocked" and "failed", 4. Add an owner event tag, 6. Change thresholds, 8. What the alerts mean, 9. Troubleshooting, Daily automatic run (moved to the home PC), Operating manual
+
+### Community 1012 - "matrix2.js"
+Cohesion: 0.25
+Nodes (6): coins, out, S2, tot, V, Ys
+
+### Community 1013 - "Rollback: how to undo each phase"
+Cohesion: 0.29
+Nodes (6): By phase, If something looks wrong with live trades RIGHT NOW, If the state file is ever damaged, Rollback: how to undo each phase, Two things to know before any code rollback, What is safe to leave as is
+
+### Community 1014 - "integrity: monitor and truth check"
+Cohesion: 0.29
+Nodes (6): How to run, integrity: monitor and truth check, Limits, Monitor: inputs and method, Tests, Truth check: inputs and method
+
+### Community 1015 - "bot-trail.test.mjs"
+Cohesion: 0.57
+Nodes (6): entry(), exit(), hb(), pre(), require, tagOf()
+
+### Community 1016 - "events: event ledger, reactions, event study"
+Cohesion: 0.33
+Nodes (5): events: event ledger, reactions, event study, How to run, Inputs, Limits, Method in plain words
+
+### Community 1017 - "Event watch: what it is and how to use it"
+Cohesion: 0.33
+Nodes (5): Event watch: what it is and how to use it, Rules for reading results, Status (Nov 19, 2026), The pieces (all four hold the same event list), What it does
+
+### Community 1018 - "fetchtf.js"
+Cohesion: 0.33
+Nodes (4): fs, OUT, path, [tf, ...coins]
+
+### Community 1019 - "build-data.js"
+Cohesion: 0.33
+Nodes (5): COINS, fs, OUT, path, SRC
+
+### Community 1020 - "responsive-report.mjs"
+Cohesion: 0.40
+Nodes (4): makeResponsive(), RESP_CSS, RESP_JS, RESP_MARK
+
+### Community 1021 - "sw.js"
+Cohesion: 0.50
+Nodes (3): req(), CDN_HOSTS, SHELL
+
 ## Knowledge Gaps
 - **49 isolated node(s):** `RFC-4180`, `Exit P7: 2 ATR(4h) stop + 7 ATR trail (I-CORE exit)`, `BB-CORE 1h (band 80, trend 800, time exit 192; PAPER bb1h; DD -31R past -26R line)`, `bb-core v2 / v3 contenders (INFO)`, `Big swings: frozen swing strategies, bb-core + Ichimoku blends (INFO)` (+44 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 9973 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **151 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 10119 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **159 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Operating manual` connect `Operating manual` to `events/index.js`, `OPERATING-MANUAL.md`, `backtest/strategies.js`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **Why does `Folder map` connect `schema.js` to `Lucid'io Ledger`, `bot-dashboard/app.js`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **What connects `RFC-4180`, `Exit P7: 2 ATR(4h) stop + 7 ATR trail (I-CORE exit)`, `BB-CORE 1h (band 80, trend 800, time exit 192; PAPER bb1h; DD -31R past -26R line)` to the rest of the system?**
   _49 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `runMerged` be split into smaller, more focused modules?**
   _Cohesion score 0.025974025974025976 - nodes in this community are weakly interconnected._
-- **Why does `Folder map` connect `schema.js` to `Lucid'io Ledger`, `bot-dashboard/app.js`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+- **Why does `health()` connect `bot-dashboard/app.js` to `schema.js`, `intel/README.md`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **Should `coins` be split into smaller, more focused modules?**
   _Cohesion score 0.09157509157509157 - nodes in this community are weakly interconnected._
-- **Why does `7. Run a replay as of an earlier date` connect `events/index.js` to `Operating manual`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `worst-30k.js` be split into smaller, more focused modules?**
   _Cohesion score 0.08045977011494253 - nodes in this community are weakly interconnected._
+- **Should `build-four-coin-report.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.02937625754527163 - nodes in this community are weakly interconnected._
