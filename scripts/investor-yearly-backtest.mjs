@@ -1,7 +1,7 @@
 // investor-yearly-backtest.mjs - the data behind the investor page's "If you had put in ..." section (ledger/js/backtestyears.js).
 // Source: the REAL bot code (BB-CORE, I-CORE, T-CORE) with the VPS settings (bot-tester/vps.json), one separate run per year, each starting flat on 1 January:
 //   for y in 2020 .. 2026:  node bot-tester/run.js --from y-01-01 --to (y+1)-01-01 --capital 1000 --name yr-y
-//   node scripts/investor-yearly-backtest.mjs          -> writes ../ledger/js/backtestyears-data.js and prints the check table
+//   node scripts/investor-yearly-backtest.mjs          -> writes ../🔴LEDGER/js/backtestyears-data.js and prints the check table
 // A year's path = closed-trade balance (MEXC realised result: after trading costs and funding; trades still open are not counted) at each month end, start = 1.
 // The investor's own profit share is NOT applied here: the page applies it with that investor's rate.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const app = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(app, '..', 'ledger', 'js', 'backtestyears-data.js');
+const OUT = join(app, '..', '🔴LEDGER', 'js', 'backtestyears-data.js');
 export const LIVE_START = '2026-10-24', CAPITAL = 1000, YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
 const ms = (s) => Date.parse(s.replace(' ', 'T') + (s.length === 10 ? 'T00:00:00Z' : ':00Z'));
 const csv = (file) => { const [h, ...rows] = readFileSync(file, 'utf8').trim().split(/\r?\n/), k = h.split(','); return rows.map((r) => Object.fromEntries(r.split(',').map((v, i) => [k[i], v]))); };
@@ -31,10 +31,16 @@ for (const y of YEARS) {
     months.push(+((CAPITAL + closed.filter((t) => ms(t.tExit) < b).reduce((s, t) => s + Number(t.usd), 0)) / CAPITAL).toFixed(6));
   }
   // deepest fall on the way, open trades included
-  let peak = 0, fall = 0;
-  for (const e of eq) { if (ms(e.time) > cut) break; const v = Number(e.total); peak = Math.max(peak, v); fall = Math.max(fall, 1 - v / peak); }
+  // peak / peakAt = the highest level that deepest fall started from, so the page can show it in money
+  let top = 0, topAt = '', peak = 0, peakAt = '', fall = 0;
+  for (const e of eq) {
+    if (ms(e.time) > cut) break;
+    const v = Number(e.total);
+    if (v > top) { top = v; topAt = e.time; }
+    if (1 - v / top > fall) { fall = 1 - v / top; peak = top; peakAt = topAt; }
+  }
   const to = new Date(cut - 1).toISOString().slice(0, 10);
-  years.push({ y, from: `${y}-01-01`, to, months, fall: +fall.toFixed(4), trades: closed.length });
+  years.push({ y, from: `${y}-01-01`, to, months, fall: +fall.toFixed(4), peak: +(peak / CAPITAL).toFixed(6), peakAt: peakAt.slice(0, 10), trades: closed.length });
   const total = report.split('\n').find((l) => l.startsWith('| Total |') && l.split('|').length > 10).split('|').map((s) => s.trim());
   check.push({ y, to, trades: closed.length, end: months.at(-1), fall, errors: total[13] });
 }
