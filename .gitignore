@@ -32,3 +32,9 @@ research/bollinger/cache-1m/
 
 # 1m candle cache: 120-170 MB per coin, over GitHub's 100 MB file limit (hard-linked to research/orb-universe/data, rebuilt by candles/update.js)
 candles/binance-futures/1m/
+
+
+# SQLite temp files of the report index: only exist while rq.py is writing, never commit them
+report-index/reports.db-journal
+report-index/reports.db-wal
+report-index/reports.db-shm
