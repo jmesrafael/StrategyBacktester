@@ -1,7 +1,7 @@
 {
  "2026-11": [
-  "BB-CORE SOL, Nov 17: the owner set the target by hand on MEXC, so live closed at +3.55R and the replay (no hand actions) at +4.28R.",
-  "I-CORE SOL short opened Oct 29 at 99.79: it sits in T-CORE's MEXC account after the Nov 2 account swap, so I-CORE does not manage it. The replay, which does manage it, closed it on Nov 23 for +6.44R. Live has no exit booked.",
+  { "match": "BB-CORE exit SOL 2026-11-17", "cause": "the owner set the target by hand on MEXC, so live closed at +3.55R and the replay (no hand actions) at +4.28R." },
+  { "match": "I-CORE exit SOL 2026-11-23", "cause": "I-CORE SOL short opened Oct 29 at 99.79 sits in T-CORE's MEXC account after the Nov 2 account swap, so I-CORE does not manage it. The replay, which does manage it, closed it on Nov 23 for +6.44R. Live has no exit booked." },
   "Nov 1 to 13 is left out of the same-trades replay: the bots then ran older rules and coin lists. It is still counted in the result tables."
  ]
 }

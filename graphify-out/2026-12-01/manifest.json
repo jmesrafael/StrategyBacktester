@@ -4926,9 +4926,9 @@
     "semantic_hash": ""
   },
   "report-index/INDEX.md": {
-    "mtime": 1796102392.5672224,
-    "seen": 1796104796.6141095,
-    "ast_hash": "2d090f0cb02f6ddc53b9086fdbd7eab6",
+    "mtime": 1796104953.5999622,
+    "seen": 1796104997.4659448,
+    "ast_hash": "9eeff7a25007a4e11b2661b2ebf5cf35",
     "semantic_hash": ""
   },
   "research/bb-core/hold-time/out-no-target.txt": {
@@ -16587,6 +16587,18 @@
     "mtime": 1796104739.962484,
     "seen": 1796104796.6376722,
     "ast_hash": "57d4fc98cdfe2b32fedfbc4b3d2be51e",
+    "semantic_hash": ""
+  },
+  "research/dec-jan-seasonal/sides.mjs": {
+    "mtime": 1796104952.7775197,
+    "seen": 1796104997.3499036,
+    "ast_hash": "e4257b53fa3d4c048bd31ba1728a1032",
+    "semantic_hash": ""
+  },
+  "research/dec-jan-seasonal/SIDES.md": {
+    "mtime": 1796104953.4023116,
+    "seen": 1796104997.49044,
+    "ast_hash": "2cd6f7f846b20ad64f18dc4580e683c4",
     "semantic_hash": ""
   },
   "LEDGER/package-lock.json": {

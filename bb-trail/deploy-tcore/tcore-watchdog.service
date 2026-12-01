@@ -1,0 +1,30 @@
+# "No bot run in 4h20m" + "running but its last 3 runs had errors" + MEXC key expiry alerts. Triggered every 10 minutes by tcore-watchdog.timer. Exit code 2 = an alert could not be delivered.
+# Runs as user tcore (read-only on the code in /opt/tcore; it only writes its mark files watchdog*.json / key-alerts.json in /var/lib/tcore). Telegram comes from /etc/tcore.env or the key file.
+[Unit]
+Description=T-CORE watchdog (alerts when no run was recorded for 4h20m or the last 3 runs had errors)
+
+[Service]
+Type=oneshot
+User=tcore
+Group=tcore
+WorkingDirectory=/opt/tcore
+Environment=TZ=UTC
+Environment=ICORE_STATE_DIR=/var/lib/tcore
+Environment=ICORE_KEYS=/var/lib/tcore/mexc-keys.json
+Environment="WATCHDOG_LABEL=T-CORE WATCHDOG"
+EnvironmentFile=-/etc/tcore.env
+ExecStart=/usr/bin/node /opt/tcore/deploy-tcore/watchdog.js
+TimeoutStartSec=120
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/tcore
+InaccessiblePaths=-/opt/lucidio -/opt/icore -/opt/lucidio-1h -/opt/bbtrail -/var/lib/bbtrail -/etc/lucidio -/etc/icore -/etc/lucidio-1h.env -/etc/bbtrail.env -/var/backups

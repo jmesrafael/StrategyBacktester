@@ -258,7 +258,7 @@ async function scenario(name, knobs, fn, pick) {
   // Runs in a throw-away copy of the bot (fake Telegram token, stubbed fetch), so nothing real is read, sent or written.
   {
     const os = require('os'), BOX = fs.mkdtempSync(path.join(os.tmpdir(), 'icore-blocked-')), SD = path.join(BOX, 'state');
-    for (const f of ['icore.js', 'icore-core.js', 'realpaper.js', 'live.js', 'partial.js', 'mexc.js', 'config.js', 'ledger-sync.js', 'telegram.js', 'journal.js', 'dashboard-push.js', 'envfile.js', 'shared-sizing.js', 'keyinfo.js']) fs.copyFileSync(path.join(__dirname, '..', f), path.join(BOX, f));
+    for (const f of ['icore.js', 'icore-core.js', 'realpaper.js', 'live.js', 'partial.js', 'mexc.js', 'config.js', 'ledger-sync.js', 'telegram.js', 'problem-alert.js', 'journal.js', 'dashboard-push.js', 'envfile.js', 'shared-sizing.js', 'keyinfo.js']) fs.copyFileSync(path.join(__dirname, '..', f), path.join(BOX, f));
     fs.writeFileSync(path.join(BOX, 'mexc-keys.json'), JSON.stringify({ telegramToken: '123456789' + ':' + 'FAKE_TOKEN_' + 'FOR_TEST_ONLY_0123456789', telegramChatId: '42' }));
     fs.writeFileSync(path.join(BOX, 'bot-config.json'), JSON.stringify({ mode: 'paper', coins: ['SOL'], heartbeatUrl: '' }));
     fs.mkdirSync(SD);
@@ -283,7 +283,7 @@ async function scenario(name, knobs, fn, pick) {
     const afterRun1 = mexcCalls(); await bot.runOnce(); await new Promise((r) => setTimeout(r, 50));
     const st = JSON.parse(fs.readFileSync(path.join(SD, 'state.json'), 'utf8'));
     ok(mexcCalls() - afterRun1 === 1, 'blocked run: a single MEXC request, no retry loop (451 now, region text)');
-    ok(tgCalls() === 0, `two blocked runs sent no Telegram message: errors are logged only (${tgCalls()})`);
+    ok(tgCalls() === 1, `two blocked runs sent ONE problem alert (throttled 60 min per problem) (${tgCalls()})`);
     ok(JSON.stringify(st.coins.SOL) === JSON.stringify(coin0) && st.coins.SOL.pos && st.accessLost, 'open position in state left unchanged (accessLost flag recorded, nothing else touched)');
     global.fetch = saved.fetch; process.env.ICORE_STATE_DIR = saved.dir; fs.rmSync(BOX, { recursive: true, force: true });
   }
@@ -294,7 +294,7 @@ async function scenario(name, knobs, fn, pick) {
   {
     const os = require('os'), cp = require('child_process'), cfgMod = require('../config.js');
     const BOX = fs.mkdtempSync(path.join(os.tmpdir(), 'icore-allow-'));
-    for (const f of ['icore.js', 'icore-core.js', 'realpaper.js', 'live.js', 'partial.js', 'mexc.js', 'config.js', 'ledger-sync.js', 'telegram.js', 'journal.js', 'dashboard-push.js', 'envfile.js', 'shared-sizing.js', 'keyinfo.js']) fs.copyFileSync(path.join(__dirname, '..', f), path.join(BOX, f));
+    for (const f of ['icore.js', 'icore-core.js', 'realpaper.js', 'live.js', 'partial.js', 'mexc.js', 'config.js', 'ledger-sync.js', 'telegram.js', 'problem-alert.js', 'journal.js', 'dashboard-push.js', 'envfile.js', 'shared-sizing.js', 'keyinfo.js']) fs.copyFileSync(path.join(__dirname, '..', f), path.join(BOX, f));
     const cfgFile = (coins) => fs.writeFileSync(path.join(BOX, 'bot-config.json'), JSON.stringify({ mode: 'paper', coins }));
     // layer 1: config load
     cfgFile(['SOL', 'BTC']);

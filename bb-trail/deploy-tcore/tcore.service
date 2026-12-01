@@ -5,6 +5,8 @@
 Description=T-CORE LIVE bot (MEXC futures, real orders)
 After=network-online.target time-sync.target
 Wants=network-online.target
+# crash loop / failed state: tcore-failed.service sends one Telegram message (watchdog.js --notify)
+OnFailure=tcore-failed.service
 StartLimitIntervalSec=600
 StartLimitBurst=20
 

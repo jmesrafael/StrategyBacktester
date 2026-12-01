@@ -94,3 +94,7 @@ It refuses without keys, without the ledger wallet key, without the passed test,
 
 - Stop trading: `sudo bash /opt/tcore/deploy-tcore/install-tcore-live.sh --stop` (open positions stay on MEXC with their stop: close them in the app if you want out completely).
 - Remove: `--uninstall` (keeps `/var/lib/tcore`). The paper lab, BB-Core and I-Core are never touched by any of these.
+
+## Safety net (watchdog, failure alert, daily backup)
+
+Installed by every run of `install-tcore-live.sh` (also the update path: build with `build-tcore-live.sh`, copy the bundle, run the installer again). `tcore-watchdog.timer` (every 10 min: no run for 4h20m, last 3 runs had errors, MEXC key expiry; switched on while the bot is enabled, off after `--stop`), `tcore-failed.service` (via `OnFailure=` of tcore.service), `tcore-backup.timer` (03:40 UTC, /var/backups/tcore, 14 kept, no keys). Check: `systemctl list-timers "tcore*"`; test the watchdog: `sudo -u tcore env ICORE_STATE_DIR=/var/lib/tcore ICORE_KEYS=/var/lib/tcore/mexc-keys.json node /opt/tcore/deploy-tcore/watchdog.js --status`.

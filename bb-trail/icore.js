@@ -288,13 +288,38 @@ async function fetchCandles(coin, o = {}) {
 //   state/runs.jsonl   one line per run: execution time, MEXC latency, candle lag/gaps, clock drift, errors, MEXC balance snapshot
 //   state/events.jsonl one line per event: enter / exit / skip / warn / error / start
 //   state/bot.pid      written while `loop` is running, so the dashboard can tell whether the bot is alive
-const loadState = () => { try { return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch { return { coins: {}, startedAt: new Date().toISOString() }; } };
-const saveState = (s) => { fs.mkdirSync(STATE_DIR, { recursive: true }); const tmp = STATE_FILE + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(s, null, 1)); fs.renameSync(tmp, STATE_FILE); };
+// Problem alerts (problem-alert.js): a Telegram message when something is wrong, at most one per problem per 60 min; "back to normal" once at the end of a clean run.
+const alerts = require('./problem-alert.js').create({ name: 'T-CORE', dir: STATE_DIR, send: (t) => tg.send(t) });
+const emptyState = () => ({ coins: {}, startedAt: new Date().toISOString() });
+let corruptSeen = null;   // size+mtime of the damaged state.json already copied aside (loadState runs many times: one copy per damaged file)
+// A MISSING state.json = a fresh start (empty state, no alert). One that EXISTS but cannot be read / parsed is kept as state.json.corrupt-<time> (the next save overwrites state.json),
+// an alert goes out, and the bot carries on with the same empty state as before.
+const loadState = () => {
+  if (!fs.existsSync(STATE_FILE)) return emptyState();
+  try { return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); }
+  catch (e) {
+    try { const st = fs.statSync(STATE_FILE), id = st.size + ':' + st.mtimeMs; if (corruptSeen !== id) { corruptSeen = id; fs.copyFileSync(STATE_FILE, STATE_FILE + '.corrupt-' + new Date().toISOString().replace(/[:.]/g, '-')); } } catch {}
+    try { log('ERROR state.json is damaged (' + e.message + '): copied to state.json.corrupt-*, starting from an empty state'); } catch {}
+    alerts.problem('state_damaged', 'state file damaged — open trades may not be managed; see WHEN-SOMETHING-BREAKS.md "damaged state"', { cat: 'state_damaged' });
+    return emptyState();
+  }
+};
+// .prev = the state as it was before this run's FIRST save (a one-run-old copy for a manual restore). Only copied while the current file is itself readable, so a damaged file never replaces a good .prev.
+// It can never stop a save: every failure of the copy is swallowed.
+let prevCopied = false; const startRun = () => { alerts.beginRun(); prevCopied = false; };
+const saveState = (s) => {
+  fs.mkdirSync(STATE_DIR, { recursive: true });
+  if (!prevCopied && !corruptSeen) { try {   // after a damaged state.json was seen, .prev stays FROZEN (the last good state) until the bot is restarted
+    if (fs.existsSync(STATE_FILE)) { JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); fs.copyFileSync(STATE_FILE, STATE_FILE + '.prev'); } prevCopied = true; } catch {} }
+  const tmp = STATE_FILE + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(s, null, 1)); fs.renameSync(tmp, STATE_FILE);
+};
 const appendJsonl = (name, obj) => { try { fs.mkdirSync(STATE_DIR, { recursive: true }); fs.appendFileSync(path.join(STATE_DIR, name), JSON.stringify(obj) + '\n'); } catch {} };
 function event(type, coin, msg) {
   log(type === 'error' && !msg.startsWith('ERROR') ? `${coin} ERROR ${msg}` : type === 'warn' && !msg.startsWith('WARNING') ? `${coin} WARNING ${msg}` : msg);
   appendJsonl('events.jsonl', { ts: new Date().toISOString(), type, coin, msg });
-  // Telegram carries trade alerts only: the entry and exit messages from the hooks (telegram.js fmtEntry / fmtExit). Errors and skipped signals are logged, not sent.
+  // Telegram: trade messages come from the hooks (telegram.js fmtEntry / fmtExit / fmtMissed). PROBLEMS (every 'error' plus a few named warnings: MEXC access blocked, stop/target missing, close failed,
+  // candle missing / gave up, config refused, crash) go through problem-alert.js: throttled to one message per problem per hour. Other skipped signals are logged only.
+  alerts.fromEvent(type, coin, msg);   // never throws, never waits
 }
 const typeOf = (msg) => (msg.startsWith('ENTER') ? 'enter' : msg.startsWith('EXIT') ? 'exit' : msg.startsWith('ERROR') ? 'error' : msg.startsWith('WARNING') ? 'warn' : /skip/i.test(msg) ? 'skip' : 'info');
 
@@ -378,8 +403,9 @@ push.setLogger((m) => log(m));
 // healthchecks.io style ping after EVERY run: plain URL = the run succeeded, URL/fail = errors or a candle that never showed up.
 // With the check set to period 4h + grace 20 min, healthchecks.io alerts when no run has pinged for 4h20m (deploy/watchdog.js does the same on the box).
 function heartbeat(ok) {
-  if (!CFG.heartbeatUrl) return;
-  fetch(CFG.heartbeatUrl.replace(/\/+$/, '') + (ok ? '' : '/fail'), { signal: AbortSignal.timeout(10000) }).catch(() => {});
+  const url = process.env.HEARTBEAT_URL || CFG.heartbeatUrl;   // the env file on the VPS survives git pulls; bot-config.json is tracked
+  if (!url) return;
+  fetch(url.replace(/\/+$/, '') + (ok ? '' : '/fail'), { signal: AbortSignal.timeout(10000) }).catch(() => {});
 }
 
 let liveExec = null, lastRun = null;
@@ -405,6 +431,7 @@ function noteBlocked(run, state, e, where) {
 }
 
 async function runOnce(opt = {}) {
+  startRun();   // a new run: problems reported from now on keep 'back to normal' away; the first save below refreshes state.json.prev
   let changed = [];
   try { changed = reloadConfig(); }
   catch (e) { event('error', 'BOT', `ERROR config refused: ${e.message} — no trading this run (fix bot-config.json)`); heartbeat(false); return; }
@@ -421,11 +448,16 @@ async function runOnce(opt = {}) {
   const finishRun = () => {
     run.balance = state.balance;
     run.durationMs = Date.now() - t0; lastRun = run;
+    try { // drawdown halt: ONE alert when it starts (state.haltAlerted), none on later runs, flag cleared when the account is no longer halted. Alerting only, the halt itself is processCoin's.
+      if ((state.peakR || 0) - (state.totalR || 0) >= -CFG.haltAtR) { if (!state.haltAlerted) { state.haltAlerted = true; alerts.problem('drawdown_halt', `trading is HALTED: the account is ${((state.peakR || 0) - (state.totalR || 0)).toFixed(1)}R below its best point (limit ${-CFG.haltAtR}R), no new entries`, { cat: 'drawdown_halt', track: false }); } }
+      else if (state.haltAlerted) delete state.haltAlerted;
+    } catch {}
     state.lastRun = { ts: run.ts, durationMs: run.durationMs, errors: run.errors.length, warnings: run.warnings.length };
     saveState(state);
     appendJsonl('runs.jsonl', run);
     log(`run finished in ${run.durationMs} ms · ${run.errors.length} error(s) · ${run.warnings.length} warning(s)`);
     heartbeat(!run.errors.length && !run.stale.length);
+    if (!run.errors.length && !run.stale.length) alerts.resolvedIfAny();   // a clean run closes any open problem with one 'back to normal'
   };
   const fail = (msg) => { run.errors.push(msg); event('error', 'BOT', msg); finishRun(); };
 
@@ -628,6 +660,11 @@ async function loop() {
   process.on('exit', cleanup);
   process.on('SIGINT', () => { event('info', 'BOT', 'stopped (Ctrl+C)'); process.exit(0); });
   process.on('SIGTERM', () => { event('info', 'BOT', 'stopped (service stop)'); process.exit(0); });
+  // An unhandled rejection / exception already killed the process (systemd restarts it); now it is also logged and sent to Telegram first. Exit after 3 s at the latest.
+  let dying = false;
+  const fatal = (kind, e) => { if (dying) return; dying = true; try { event('error', 'BOT', `${kind}: ${(e && e.stack) || e}`); } catch {} setTimeout(() => process.exit(1), 3000); alerts.settle(2500).then(() => process.exit(1), () => process.exit(1)); };
+  process.on('unhandledRejection', (e) => fatal('unhandled rejection', e));
+  process.on('uncaughtException', (e) => fatal('uncaught exception', e));
   try { makeHooks().session({ coins: CFG.coins, note: 'loop started' }); } catch (e) { event('error', 'BOT', `ERROR journal write failed: ${e.message}`); }
   event('start', 'BOT', `started loop · ${CFG.mode.toUpperCase()} · pid ${process.pid} · coins ${CFG.coins.join(', ')} · ${CFG.riskPct > 0 || (CFG.riskTiers && CFG.riskTiers.length) ? riskText(loadState()) : `risk $${CFG.riskUsd}`}`);
   push.startAskPoll({ provider: () => pushStatus(loadState()), busy: () => inRun, onCommands: (cmds) => receiveCommands(cmds) });   // the dashboard's "Ask bot now": asks outbound, answers with a heartbeat, never during a run
@@ -755,7 +792,7 @@ async function replay(coins) {
   }
 }
 
-module.exports = { getRealPaper: () => getRealPaper(), vsStart, processCoin, paper, CFG, riskFor, reloadConfig, fetchCandles, runOnce, liveAllowed, heartbeat, event, balance, makeHooks, pushStatus, notify };
+module.exports = { getRealPaper: () => getRealPaper(), vsStart, processCoin, paper, CFG, riskFor, reloadConfig, fetchCandles, runOnce, liveAllowed, heartbeat, event, balance, makeHooks, pushStatus, loadState, saveState, alerts, startRun, notify };
 // one sync right now: reads the MEXC futures equity and posts it. --dry shows what would be sent and sends nothing.
 async function ledgerNow(dry) {
   await mexc.client.syncTime();

@@ -1,6 +1,6 @@
 // Monthly parity check: do the live bots do what the backtest does? One run per month, same method every time.
 //   node research/live-parity/parity.js 2026-12 [--replay-from 2026-12-01]
-// Before running (see README.md): refresh bot-tester/data/live/live-trades.csv, fetch MEXC candles, check bot-tester/vps.json, add the month to live-usd.json.
+// Easiest: double-click run-month.cmd (does all the steps, see README.md). By hand: refresh bot-tester/data/live/live-trades.csv, fetch MEXC candles, check bot-tester/vps.json, add the month to live-usd.json.
 'use strict';
 const fs = require('fs'), path = require('path');
 const V = require('../../bot-tester/lib/verify.js');
@@ -66,14 +66,30 @@ async function run(month, replayFrom) {
 }
 
 const total = (b) => { const o = { mismatches: [] }; for (const k of ['entries', 'sameEntries', 'replayOnly', 'replayOnlyExits', 'exits', 'sameExits', 'pairs', 'liveR', 'replayR', 'winLive', 'winReplayTrades', 'winReplay']) o[k] = sum(BOTS, (n) => b[n][k]); return o; };
+// each pass mark on its own: { name, ok, text }. Marks that cannot be judged yet (no trades) count as passed, as before.
+function marks(m) {
+  const t = total(m.bots), pc1 = (a, b) => (b ? pc(a / b) : '-');
+  return [
+    { name: 'entries', ok: !(t.entries && t.sameEntries / t.entries < PASS.match), text: `same entries ${pc1(t.sameEntries, t.entries)} (needs ${pc(PASS.match)})` },
+    { name: 'exits', ok: !(t.exits + t.replayOnlyExits && t.sameExits / (t.exits + t.replayOnlyExits) < PASS.match), text: `same exits ${pc1(t.sameExits, t.exits + t.replayOnlyExits)} (needs ${pc(PASS.match)})` },
+    { name: 'result gap', ok: !(t.pairs && Math.abs(t.liveR - t.replayR) / t.pairs > PASS.gapR), text: `gap ${t.pairs ? (Math.abs(t.liveR - t.replayR) / t.pairs).toFixed(2) : '-'}R per shared trade (at most ${PASS.gapR}R)` },
+    { name: 'live far below backtest', ok: !(m.sinceStart.total.n && m.sinceStart.total.below < PASS.odds), text: `chance of a result this low ${m.sinceStart.total.n ? pc(m.sinceStart.total.below) : '-'} (at least ${pc(PASS.odds)})` },
+  ];
+}
 function verdict(m) {
-  const t = total(m.bots), why = [];
-  if (t.entries && t.sameEntries / t.entries < PASS.match) why.push('entries');
-  if (t.exits + t.replayOnlyExits && t.sameExits / (t.exits + t.replayOnlyExits) < PASS.match) why.push('exits');
-  if (t.pairs && Math.abs(t.liveR - t.replayR) / t.pairs > PASS.gapR) why.push('result gap');
-  if (m.sinceStart.total.n && m.sinceStart.total.below < PASS.odds) why.push('live far below backtest');
+  const why = marks(m).filter((x) => !x.ok).map((x) => x.name);
   if (!m.complete) return 'Month not complete';
   return why.length ? 'CHECK: ' + why.join(', ') : 'Parity holds';
+}
+// notes.json, per month: a list of items. A text item is a general remark. An object {"match": "...", "cause": "..."} explains the difference whose line
+// (as shown in PARITY.md, e.g. "BB-CORE exit SOL 2026-11-17") contains the match text (capitals do not matter). Differences with no such item are shown as unexplained.
+function differences(m) {
+  const items = NOTES[m.month] || [], causes = items.filter((x) => x && typeof x === 'object' && x.match && x.cause), used = new Set();
+  const list = BOTS.flatMap((b) => m.bots[b].mismatches.map((s) => `${NAME[b]} ${s}`)).map((line) => {
+    const c = causes.find((x) => line.toLowerCase().includes(String(x.match).toLowerCase())); if (c) used.add(c);
+    return { line, cause: c ? c.cause : null };
+  });
+  return { list, general: items.filter((x) => typeof x === 'string'), unmatched: causes.filter((c) => !used.has(c)), unexplained: list.filter((d) => !d.cause).length };
 }
 const table = (head, rows) => ['| ' + head.join(' | ') + ' |', '|' + head.map((_, i) => (i ? '---:' : '---')).join('|') + '|', ...rows.map((r, j) => '| ' + (j === rows.length - 1 ? r.map((c) => `**${c}**`) : r).join(' | ') + ' |')].join('\n');
 
@@ -100,16 +116,18 @@ function report() {
       L.push(title, '', table(['Bot', 'Closed live trades', 'Live R', 'Backtest middle', '9 in 10 range', 'Chance backtest does this badly or worse'], [...BOTS, 'total'].map((b) => { const x = o[b]; return [NAME[b] || 'Total', x.n, R(x.R), x.n ? R(x.p50) : '-', x.n ? `${R(x.p5)} to ${R(x.p95)}` : '-', x.n ? pc(x.below) : '-']; })), '');
     if (m.usd) { const u = BOTS.map((b) => m.usd[b] || { trades: 0, usd: 0, fees: 0, funding: 0 }), $ = (v) => (v < 0 ? '−$' : '+$') + Math.abs(v).toFixed(2);
       L.push('### Live money (ledger closed trades, MEXC figures)', '', table(['Bot', 'Trades', 'Result', 'Fees', 'Funding'], [...BOTS.map((b, i) => [NAME[b], u[i].trades, $(u[i].usd), $(u[i].fees), $(u[i].funding)]), ['Total', sum(u, (x) => x.trades), $(sum(u, (x) => x.usd)), $(sum(u, (x) => x.fees)), $(sum(u, (x) => x.funding))]]), ''); }
-    const miss = BOTS.flatMap((b) => m.bots[b].mismatches.map((s) => `- ${NAME[b]} ${s}`));
-    L.push('### Differences', '', ...(miss.length ? miss : ['- None.']), '');
-    const why = NOTES[m.month];
-    if (why) L.push('### Known causes', '', ...why.map((s) => `- ${s}`), '');
+    const d = differences(m);
+    L.push('### Differences', '', ...(d.list.length ? d.list.map((x) => `- ${x.line}${x.cause ? ` (cause: ${x.cause})` : ' (**unexplained, no note**)'}`) : ['- None.']), '');
+    if (d.list.length) L.push(`${d.list.length - d.unexplained} of ${d.list.length} differences have a written cause; ${d.unexplained} unexplained.`, '');
+    const rest = [...d.general, ...d.unmatched.map((c) => `${c.match}: ${c.cause}`)];
+    if (rest.length) L.push('### Known causes', '', ...rest.map((s) => `- ${s}`), '');
   }
   fs.writeFileSync(path.join(HERE, 'PARITY.md'), L.join('\n'));
   return L.join('\n');
 }
 
-(async () => {
+module.exports = { marks, verdict, differences, total, run, report, HERE, PASS };
+if (require.main === module) (async () => {
   const month = process.argv[2], i = process.argv.indexOf('--replay-from');
   if (month) { if (!/^\d{4}-\d{2}$/.test(month)) throw new Error('month is YYYY-MM'); await run(month, i > 0 ? process.argv[i + 1] : null); }
   console.log(report());

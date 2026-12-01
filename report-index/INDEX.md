@@ -157,7 +157,7 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 ## bb-trail
 - LIVE-READINESS-TCORE.md — T-CORE: path from paper to live (plan only, nothing here enables live) (2026-11-12)
 - README-TRAIL.md — BB-Trail paper lab (2026-11-06)
-- TCORE-LIVE-GO.md — T-CORE LIVE: go-live steps (prepared Nov 6, 2026) (2026-11-16)
+- TCORE-LIVE-GO.md — T-CORE LIVE: go-live steps (prepared Nov 6, 2026) (2026-12-01)
 - VPS-TRAIL-INSTALL.md — BB-Trail paper lab on the VPS (2026-11-06)
 - VPS-TRAIL-INSTALL.template.md — BB-Trail paper lab on the VPS (2026-11-06)
 - bot-config.json — bot-config.json (2026-11-13)

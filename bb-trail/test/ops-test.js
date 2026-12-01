@@ -7,7 +7,7 @@ const fs = require('fs'), os = require('os'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const FAKE_TOKEN = '123456789' + ':' + 'FAKE_TOKEN_' + 'FOR_TEST_ONLY_0123456789';   // built in pieces so deploy/package.sh's secret scan has nothing to match
 const BOX = fs.mkdtempSync(path.join(os.tmpdir(), 'icore-ops-')), STATE = path.join(BOX, 'state');
-for (const f of ['icore.js', 'icore-core.js', 'realpaper.js', 'live.js', 'partial.js', 'mexc.js', 'config.js', 'ledger-sync.js', 'telegram.js', 'journal.js', 'dashboard-push.js', 'envfile.js', 'shared-sizing.js', 'keyinfo.js']) fs.copyFileSync(path.join(ROOT, f), path.join(BOX, f));
+for (const f of ['icore.js', 'icore-core.js', 'realpaper.js', 'live.js', 'partial.js', 'mexc.js', 'config.js', 'ledger-sync.js', 'telegram.js', 'problem-alert.js', 'journal.js', 'dashboard-push.js', 'envfile.js', 'shared-sizing.js', 'keyinfo.js']) fs.copyFileSync(path.join(ROOT, f), path.join(BOX, f));
 fs.mkdirSync(path.join(BOX, 'deploy'));
 fs.copyFileSync(path.join(ROOT, 'deploy', 'watchdog.js'), path.join(BOX, 'deploy', 'watchdog.js'));
 fs.writeFileSync(path.join(BOX, 'mexc-keys.json'), JSON.stringify({ telegramToken: FAKE_TOKEN, telegramChatId: '42' }));
@@ -51,7 +51,7 @@ mexc.serverTime = async () => { timeCalls++; return { data: Date.now(), ms: 10 }
   const st1 = JSON.parse(fs.readFileSync(path.join(STATE, 'state.json'), 'utf8'));
   ok(st1.lastRun.errors === 1 && events().some((e) => e.type === 'error' && /live trading is not enabled on this machine/.test(e.msg)), 'mode "live" in bot-config.json WITHOUT the flag: the run is refused with an error');
   ok(timeCalls === 0 && !calls.some((c) => c.url.includes('mexc.com')), 'refused before any MEXC call (not even the clock check) and no order path was reached');
-  ok(hb().length === 1 && hb()[0].endsWith('/fail') && tg().length === 0, 'the refusal pings the heartbeat /fail; it is logged, not sent to Telegram (trade alerts only)');
+  ok(hb().length === 1 && hb()[0].endsWith('/fail') && tg().length === 1 && /PROBLEM: .*live trading is not enabled/.test(tg()[0]), 'the refusal pings the heartbeat /fail and sends ONE problem alert to Telegram');
 
   // ---------- 3. heartbeat after every successful run; /fail otherwise ----------
   writeCfg({}); reset(); timeCalls = 0;
@@ -109,8 +109,7 @@ mexc.serverTime = async () => { timeCalls++; return { data: Date.now(), ms: 10 }
   ok(tg().length === 0, `skipped signals (late / halted / gap) are logged, not sent to Telegram (${tg().length} sent)`);
   calls.length = 0; bot.event('info', 'BOT', 'settings reloaded: riskPct'); bot.event('warn', 'SOL', 'WARNING SOL: 1 gap(s) in MEXC 4h candles');
   ok(tg().length === 0, 'routine info/warn events do not spam Telegram');
-  ok(tg().length === 0 && (bot.event('error', 'SOL', 'ERROR SOL: boom'), tg().length === 0), 'errors are logged, not sent to Telegram');
-
+  ok(tg().length === 0 && (bot.event('error', 'SOL', 'ERROR SOL: boom'), tg().length === 1 && /PROBLEM: SOL: boom/.test(tg()[0])) && (bot.event('error', 'SOL', 'ERROR SOL: boom'), tg().length === 1), 'an error sends ONE problem alert to Telegram; the same error again within the hour is not repeated');
   // ---------- 5. watchdog: no run in 4h20m ----------
   const T0 = Date.UTC(2026, 9, 24, 12, 0, 0), min = 60000;
   const setLast = (ms) => { fs.mkdirSync(STATE, { recursive: true }); fs.writeFileSync(path.join(STATE, 'state.json'), JSON.stringify({ lastRun: { ts: new Date(ms).toISOString() } })); };
@@ -125,6 +124,26 @@ mexc.serverTime = async () => { timeCalls++; return { data: Date.now(), ms: 10 }
   ok(!r.silent && tg().length === 3 && /running again/.test(tg()[2]), 'bot back: one "running again" message');
   r = await wd.check({ now: T0 + 6 * 3600000 + 20 * min }); ok(tg().length === 3, 'and nothing more afterwards');
   ok(wd.MAX_SILENCE_MS === 260 * min, 'threshold is exactly 4h20m');
+  // ---------- 5b. watchdog: running but failing (last 3 runs all had errors) ----------
+  const putRuns = (arr) => { fs.mkdirSync(STATE, { recursive: true }); fs.writeFileSync(path.join(STATE, 'runs.jsonl'), arr.map((e) => JSON.stringify({ ts: new Date(T0).toISOString(), mode: 'live', warnings: [], errors: e, stale: [] })).join('\n') + '\n'); };
+  const LONG = 'SOL: ' + 'x'.repeat(400);
+  reset(); setLast(T0 + 3600000); putRuns([[], ['old'], ['b'], ['c']]);
+  let f = await wd.failingCheck({ now: T0 + 4000000 });
+  ok(f.failing && tg().length === 1 && /bot is running but its last 3 runs had errors: c$/.test(tg()[0]), `3 failing runs: ONE alert -> "${tg()[0]}"`);
+  f = await wd.failingCheck({ now: T0 + 4000000 + 20 * min }); ok(tg().length === 1, 'still failing 20 min later: no repeat');
+  f = await wd.failingCheck({ now: T0 + 4000000 + 61 * min }); ok(tg().length === 2, 'still failing after 1h: alert repeated');
+  putRuns([['a'], ['b'], []]); f = await wd.failingCheck({ now: T0 + 4000000 + 70 * min });
+  ok(!f.failing && tg().length === 3 && /clean again/.test(tg()[2]), 'a clean latest run: one recovery message');
+  f = await wd.failingCheck({ now: T0 + 4000000 + 80 * min }); ok(tg().length === 3, 'and nothing more afterwards');
+  reset(); putRuns([['a'], [], ['c']]); f = await wd.failingCheck({ now: T0 }); ok(!f.failing && tg().length === 0, 'errors in 2 of 3 runs: quiet');
+  reset(); putRuns([['a'], ['b']]); f = await wd.failingCheck({ now: T0 }); ok(!f.failing && tg().length === 0, 'only 2 runs recorded: quiet');
+  reset(); f = await wd.failingCheck({ now: T0 }); ok(!f.failing && tg().length === 0, 'no runs.jsonl: quiet, no crash');
+  reset(); putRuns([[LONG], [LONG], [LONG]]); await wd.failingCheck({ now: T0 });
+  ok(tg().length === 1 && tg()[0].split('errors: ')[1].length === 200, 'first error is trimmed to 200 characters');
+  reset(); putRuns([['a'], ['b'], ['c']]); f = await wd.failingCheck({ now: T0, statusOnly: true }); ok(f.failing && tg().length === 0, '--status decides but sends nothing');
+  process.env.WATCHDOG_LABEL = 'TEST-LABEL'; reset(); putRuns([['a'], ['b'], ['c']]); await wd.failingCheck({ now: T0 });
+  ok(/^TEST-LABEL: /.test(tg()[0]), 'WATCHDOG_LABEL sets who is speaking'); delete process.env.WATCHDOG_LABEL;
+  reset(); putRuns([['a'], ['b'], ['c']]); await wd.failingCheck({ now: T0 }); ok(/^[^:]*WATCHDOG: /.test(tg()[0]), 'default label is kept without WATCHDOG_LABEL');
   // no state at all, and no Telegram configured: loud on stderr, exit code 2, no crash, token never printed
   reset(); fs.writeFileSync(process.env.ICORE_KEYS, '{}');
   const errs = []; const oe = console.error; console.error = (...a) => errs.push(a.join(' '));

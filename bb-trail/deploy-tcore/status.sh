@@ -13,7 +13,7 @@ case "${1:-}" in
   report)  run lab-report.js; exit $? ;;
   compare) run compare-live-vs-backtest.js --mode live --tolerance 0.15 --rel-tolerance 0.05 --out-dir /var/lib/tcore/audit; exit $? ;;
 esac
-echo "service: $(systemctl is-active tcore) · enabled: $(systemctl is-enabled tcore 2>/dev/null) · daily comparison timer: $(systemctl is-active tcore-compare.timer)"
+echo "service: $(systemctl is-active tcore) · enabled: $(systemctl is-enabled tcore 2>/dev/null) · daily comparison timer: $(systemctl is-active tcore-compare.timer) · watchdog timer: $(systemctl is-active tcore-watchdog.timer) · backup timer: $(systemctl is-active tcore-backup.timer)"
 run icore.js status
 echo; echo "--- last log lines"; tail -n 8 /var/lib/tcore/bot.log 2>/dev/null
 echo; echo "--- last comparison with its own backtest"; ls -t /var/lib/tcore/audit/compare-*.txt 2>/dev/null | head -1 | xargs -r head -n 12

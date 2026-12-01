@@ -62,11 +62,11 @@ Pass marks (fixed Dec 1, 2026): same entries and same exits at least 90% (an exi
 
 ### Differences
 
-- BB-CORE exit SOL 2026-11-17: live target +3.55R, replay time +4.28R
-- I-CORE exit SOL 2026-11-23: replay closed it (stop +6.44R), live has no exit
+- BB-CORE exit SOL 2026-11-17: live target +3.55R, replay time +4.28R (cause: the owner set the target by hand on MEXC, so live closed at +3.55R and the replay (no hand actions) at +4.28R.)
+- I-CORE exit SOL 2026-11-23: replay closed it (stop +6.44R), live has no exit (cause: I-CORE SOL short opened Oct 29 at 99.79 sits in T-CORE's MEXC account after the Nov 2 account swap, so I-CORE does not manage it. The replay, which does manage it, closed it on Nov 23 for +6.44R. Live has no exit booked.)
+
+2 of 2 differences have a written cause; 0 unexplained.
 
 ### Known causes
 
-- BB-CORE SOL, Nov 17: the owner set the target by hand on MEXC, so live closed at +3.55R and the replay (no hand actions) at +4.28R.
-- I-CORE SOL short opened Oct 29 at 99.79: it sits in T-CORE's MEXC account after the Nov 2 account swap, so I-CORE does not manage it. The replay, which does manage it, closed it on Nov 23 for +6.44R. Live has no exit booked.
 - Nov 1 to 13 is left out of the same-trades replay: the bots then ran older rules and coin lists. It is still counted in the result tables.
