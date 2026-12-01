@@ -2,7 +2,7 @@
  "dataset": "headlines",
  "schema_version": 1,
  "status": "ok",
- "built_at": "2026-11-19T09:38:50.455Z",
+ "built_at": "2026-12-01T05:58:23.614Z",
  "generator": "ingest/headlines.js",
  "source": {
   "kind": "Pulse daily briefs (crypto-news repo)",
@@ -12,9 +12,9 @@
  "inputs": [],
  "files": {
   "headlines.jsonl": {
-   "rows": 108,
-   "sha256": "268ca3428219624e0eb28be91914aa040c5bbb044b26e1f459288067003609e8",
-   "bytes": 102709,
+   "rows": 240,
+   "sha256": "13e715610a028bb41869346136a5657d3a27ac0190285d7ba6411213d15fc664",
+   "bytes": 233785,
    "schema": {
     "key": "string",
     "id": "string",
@@ -43,8 +43,8 @@
   },
   "coverage.json": {
    "rows": null,
-   "sha256": "3947bbdcdd1551799d13ef4652a23d20820ab07a330e3b2d183384fbff3108af",
-   "bytes": 225,
+   "sha256": "e3ccddb292ef2d39f6aa8d8109dc831a0f008849e87288e9e7f757a37861f950",
+   "bytes": 401,
    "schema": null
   }
  },
@@ -52,17 +52,17 @@
   {
    "name": "archive intact (hash chain)",
    "ok": true,
-   "detail": "96 stored rows verified"
+   "detail": "108 stored rows verified"
   },
   {
    "name": "source folder found",
    "ok": true,
-   "detail": "9 briefs read from ../../crypto-news/data/briefs"
+   "detail": "20 briefs read from ../../crypto-news/data/briefs"
   }
  ],
  "notes": [
-  "12 new rows appended",
-  "brief dates 2026-11-11 to 2026-11-19",
+  "132 new rows appended",
+  "brief dates 2026-11-11 to 2026-11-30",
   "no brief date missing inside the range",
   "coverage starts when Pulse began saving briefs; nothing earlier can be recovered with honest first-seen times"
  ]

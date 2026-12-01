@@ -2,7 +2,7 @@
  "dataset": "market",
  "schema_version": 1,
  "status": "ok",
- "built_at": "2026-11-19T09:38:50.389Z",
+ "built_at": "2026-12-01T05:58:23.496Z",
  "generator": "ingest/candles.js",
  "source": {
   "kind": "local candle library",
@@ -14,7 +14,7 @@
  "files": {
   "registry.json": {
    "rows": null,
-   "sha256": "504b937b759512d8b3e8c18f0ba1008f568d966879005acd6f42629a4e2202c1",
+   "sha256": "f78907c9ece2bd4726875ac65b731803e1901aaa220f548d317c8ed780d3f9b8",
    "bytes": 64780,
    "schema": null
   }
@@ -48,6 +48,6 @@
  ],
  "notes": [
   "faulty series excluded from use: KNC/1h",
-  "last BTC 1h bar opens 2026-11-19 08:00 UTC"
+  "last BTC 1h bar opens 2026-12-01 00:00 UTC"
  ]
 }

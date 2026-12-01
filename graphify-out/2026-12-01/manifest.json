@@ -4926,9 +4926,9 @@
     "semantic_hash": ""
   },
   "report-index/INDEX.md": {
-    "mtime": 1796083824.7333193,
-    "seen": 1796091065.9523556,
-    "ast_hash": "b4e9263dfd6590d6d145be7d6382c437",
+    "mtime": 1796102392.5672224,
+    "seen": 1796104796.6141095,
+    "ast_hash": "2d090f0cb02f6ddc53b9086fdbd7eab6",
     "semantic_hash": ""
   },
   "research/bb-core/hold-time/out-no-target.txt": {
@@ -8820,9 +8820,9 @@
     "semantic_hash": ""
   },
   "research/TESTED-STRATEGIES.md": {
-    "mtime": 1796093185.1466093,
-    "seen": 1796093227.231622,
-    "ast_hash": "d21d83623d9cd09f9e6111236751ec86",
+    "mtime": 1796104748.4024575,
+    "seen": 1796104796.6141095,
+    "ast_hash": "f2288635a1c2d59014f7e097a9b7eadf",
     "semantic_hash": ""
   },
   "research/orb-sol/compare-bots.txt": {
@@ -10536,39 +10536,39 @@
     "semantic_hash": ""
   },
   "intel/data/headlines/coverage.json": {
-    "mtime": 1795081130.454876,
-    "seen": 1796083627.3399894,
-    "ast_hash": "e475dcac97f09e3c0a48e697ea41fc05",
+    "mtime": 1796104703.614017,
+    "seen": 1796104796.4334197,
+    "ast_hash": "1b322ef4610f0e9143d963d846e18baf",
     "semantic_hash": ""
   },
   "intel/data/headlines/manifest.json": {
-    "mtime": 1795081130.4558694,
-    "seen": 1796083627.3399894,
-    "ast_hash": "2c0dff79e0699937d4f7541e9d21b557",
+    "mtime": 1796104703.614017,
+    "seen": 1796104796.4334197,
+    "ast_hash": "62b435af75ca2aa1895e4a72c341f0fb",
     "semantic_hash": ""
   },
   "intel/data/market/manifest.json": {
-    "mtime": 1795081130.388813,
-    "seen": 1796083627.3399894,
-    "ast_hash": "4b36097f409dac914ffdad0c0c1ea0e6",
+    "mtime": 1796104703.4970756,
+    "seen": 1796104796.4334197,
+    "ast_hash": "17d218e7ba3561210818ef78911ae7f0",
     "semantic_hash": ""
   },
   "intel/data/market/registry.json": {
-    "mtime": 1795081130.388813,
-    "seen": 1796083627.3399894,
-    "ast_hash": "d98935fff66dd9f67d765f4859c6619b",
+    "mtime": 1796104703.4960763,
+    "seen": 1796104796.4334197,
+    "ast_hash": "c68b44729e14c647af2037982bc1c2f2",
     "semantic_hash": ""
   },
   "intel/data/mexc/manifest.json": {
-    "mtime": 1795081130.4608195,
-    "seen": 1796083627.3399894,
-    "ast_hash": "547942623b60e8396dfd06046663d240",
+    "mtime": 1796104703.6160192,
+    "seen": 1796104796.4334197,
+    "ast_hash": "738c5712e144159a6b909418102b65c3",
     "semantic_hash": ""
   },
   "intel/data/trades/manifest.json": {
-    "mtime": 1795081130.4383473,
-    "seen": 1796083627.3399894,
-    "ast_hash": "97fd9a5d5eaf0c2a7100cbaf8c44a8c1",
+    "mtime": 1796104703.5413513,
+    "seen": 1796104796.4334197,
+    "ast_hash": "034389161aa1010e46dbc484f9e6bda5",
     "semantic_hash": ""
   },
   "intel/engines/backtest/engine.js": {
@@ -16338,9 +16338,9 @@
     "semantic_hash": ""
   },
   "bot-tester/lib/verify.js": {
-    "mtime": 1796085116.4989579,
-    "seen": 1796091065.768481,
-    "ast_hash": "b102169b15d0934d68ef9840f4458841",
+    "mtime": 1796102098.3845935,
+    "seen": 1796102372.9577293,
+    "ast_hash": "908b4f8d39b5111b1c4022ad344890f0",
     "semantic_hash": ""
   },
   "bot-tester/run.js": {
@@ -16350,9 +16350,9 @@
     "semantic_hash": ""
   },
   "bot-tester/specs.json": {
-    "mtime": 1796084899.5887246,
-    "seen": 1796091065.768481,
-    "ast_hash": "fa00845ebe0f8caf85b5e941a10b5695",
+    "mtime": 1796093524.7057214,
+    "seen": 1796102372.958732,
+    "ast_hash": "16bb851af0502208c7db9409c63aaf20",
     "semantic_hash": ""
   },
   "bot-tester/test/tester.test.js": {
@@ -16458,9 +16458,9 @@
     "semantic_hash": ""
   },
   "research/tricore-30k-dec01/report.js": {
-    "mtime": 1796093132.145401,
-    "seen": 1796093227.1818502,
-    "ast_hash": "9ef7f30949834a9b4717f3d4be4ae13b",
+    "mtime": 1796100903.6591578,
+    "seen": 1796102373.0972881,
+    "ast_hash": "b7fbf3bc2fb179ca2c082b1edc5e8089",
     "semantic_hash": ""
   },
   "research/tricore-30k-dec01/run.js": {
@@ -16476,9 +16476,9 @@
     "semantic_hash": ""
   },
   "research/tricore-30k-dec01/REPORT.md": {
-    "mtime": 1796093141.836851,
-    "seen": 1796093227.2923648,
-    "ast_hash": "adeeac9df96513ff7007ce1ac2f6182f",
+    "mtime": 1796100908.546232,
+    "seen": 1796102373.2006588,
+    "ast_hash": "1a12efaf9921770d1485aa60d357b00b",
     "semantic_hash": ""
   },
   "research/tricore-30k-dec01/out/log.txt": {
@@ -16491,6 +16491,102 @@
     "mtime": 1796092968.078394,
     "seen": 1796093227.1818502,
     "ast_hash": "c12e0fa5fc24ed5b68665017f879512e",
+    "semantic_hash": ""
+  },
+  "research/live-parity/baseline-R.json": {
+    "mtime": 1796102102.2573948,
+    "seen": 1796102373.0691211,
+    "ast_hash": "3ab4687a6a965cfae983fb04421d2290",
+    "semantic_hash": ""
+  },
+  "research/live-parity/live-usd.json": {
+    "mtime": 1796102102.2573948,
+    "seen": 1796102373.0691211,
+    "ast_hash": "a162768cfecfac271c7c8decdf9914b5",
+    "semantic_hash": ""
+  },
+  "research/live-parity/months/2026-11.json": {
+    "mtime": 1796102151.167742,
+    "seen": 1796102373.0691211,
+    "ast_hash": "e0ceed3bf8b07fc5f2b68b55a80ea5a8",
+    "semantic_hash": ""
+  },
+  "research/live-parity/notes.json": {
+    "mtime": 1796102145.1182344,
+    "seen": 1796102373.0691211,
+    "ast_hash": "c283cb754f4fe15a6fe9e0e80e3435dc",
+    "semantic_hash": ""
+  },
+  "research/live-parity/parity.js": {
+    "mtime": 1796102145.1182344,
+    "seen": 1796102373.0691211,
+    "ast_hash": "ad2af875e055be8c9a379ab12620a20a",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/live-check.js": {
+    "mtime": 1796100917.186803,
+    "seen": 1796102373.0952885,
+    "ast_hash": "3b10cd0b4b9ec28851295b81f36575f1",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/live-check.json": {
+    "mtime": 1796100917.4004605,
+    "seen": 1796102373.0962882,
+    "ast_hash": "7291671fdadbda7c920ff3acb4b0bdb5",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/verify-2026-10-24T0000Z.json": {
+    "mtime": 1796093538.9960783,
+    "seen": 1796102373.0962882,
+    "ast_hash": "22487aa022721ce8b735e5e8900ae6d1",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/verify-2026-11-01T0000Z.json": {
+    "mtime": 1796093550.7704768,
+    "seen": 1796102373.0962882,
+    "ast_hash": "2901a99af9b62cef7cffe6856ac54c1c",
+    "semantic_hash": ""
+  },
+  "research/live-parity/PARITY.md": {
+    "mtime": 1796102151.1687434,
+    "seen": 1796102373.184461,
+    "ast_hash": "e8dcb629cddb92f5c42881ff5f1492c9",
+    "semantic_hash": ""
+  },
+  "research/live-parity/README.md": {
+    "mtime": 1796102145.1594,
+    "seen": 1796102373.184461,
+    "ast_hash": "4253551f9c9375d41f086922d9d86a25",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/LIVE-VS-BACKTEST.md": {
+    "mtime": 1796100917.1952343,
+    "seen": 1796102373.2006588,
+    "ast_hash": "3adc68f45f5ba7ffedc38f41dc56c59d",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/verify-2026-10-24T0000Z.md": {
+    "mtime": 1796093538.9856405,
+    "seen": 1796102373.2006588,
+    "ast_hash": "ce1f1400178810d089561bb6ccf41cd9",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/verify-2026-11-01T0000Z.md": {
+    "mtime": 1796093550.769471,
+    "seen": 1796102373.2006588,
+    "ast_hash": "8c091d5706b0b871a3974bf421664729",
+    "semantic_hash": ""
+  },
+  "research/dec-jan-seasonal/study.mjs": {
+    "mtime": 1796104737.172316,
+    "seen": 1796104796.5074909,
+    "ast_hash": "631cf804ecb4a3ebb74689d8dc22b08c",
+    "semantic_hash": ""
+  },
+  "research/dec-jan-seasonal/RESULTS.md": {
+    "mtime": 1796104739.962484,
+    "seen": 1796104796.6376722,
+    "ast_hash": "57d4fc98cdfe2b32fedfbc4b3d2be51e",
     "semantic_hash": ""
   },
   "LEDGER/package-lock.json": {

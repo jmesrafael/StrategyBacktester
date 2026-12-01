@@ -919,6 +919,10 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 ## research/dd-nov27
 - shuffle-results.md — | Setting | Block | Profit in | Median end | 5th pct end | Median fall | 95th pct fall | (2026-12-01)
 
+## research/dec-jan-seasonal
+- RESULTS.md — December and January, year by year (backtest) (2026-12-01)
+- SIDES.md — December and January: size of the market moves, long vs short (backtest) (2026-12-01)
+
 ## research/dip-timing
 - REPORT.md — Is it better to add money when the equity curve is down? (Nov 25, 2026) (2026-11-25)
 
