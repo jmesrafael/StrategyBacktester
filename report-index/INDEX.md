@@ -38,6 +38,7 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - auto-settlement.md — Automatic two-month settlement (2026-11-23)
 - confirmed-gain-fee.md — Confirmed-gain performance fee (`fee_timing = 'confirmed'`) (2026-11-23)
 - daily-recon.md — Daily books-vs-MEXC check (and getting the backup running) (2026-11-23)
+- event-history.md — Economic events record (Market Events) (2026-11-26)
 - full-exit-rounding.md — Full exit and rounding: the edge, what was established, and the decision still needed (2026-11-06)
 - hwm-settlement.md — High-water mark, loss carry-forward and the two-month settlement (`investor_hwm_v2`) (2026-10-27)
 - live-nav.md — Live NAV: the price follows MEXC, and your routine is four steps (2026-11-23)
@@ -59,11 +60,14 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - true-value-pricing.md — True-value pricing for deposits and withdrawals (2026-11-23)
 - wallet-snapshots.md — Per-wallet snapshots, combined NAV and the payout cap (2026-11-23)
 
+## LEDGER/lib
+- macro-history.json — macro-history.json (2026-11-26)
+
 ## LEDGER/reports
-- index.json — index.json (2026-11-23)
+- index.json — index.json (2026-11-26)
 
 ## LEDGER
-- vercel.json — vercel.json (2026-11-23)
+- vercel.json — vercel.json (2026-11-26)
 
 ## .
 - MONTHLY-REPORT-INSTALL-WHEN-HOME.md — Monthly Telegram report: install when home (2026-11-12)
@@ -569,7 +573,7 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - bot-config.json — bot-config.json (2026-11-11)
 
 ## research
-- TESTED-STRATEGIES.md — Tested strategies: registry (read before testing anything new) (2026-11-26)
+- TESTED-STRATEGIES.md — Tested strategies: registry (read before testing anything new) (2026-11-27)
 
 ## research/bb-book-nov25
 - BOOK-NOTES.md — Study notes: "Bollinger Bands, the methods" (bollinger_band.pdf), compared with BB-CORE (Nov 25, 2026) (2026-11-25)
@@ -1155,6 +1159,9 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - REPORT.md — Why TRI-CORE loses in streaks, and where it makes its money (Nov 19, 2026) (2026-11-19)
 - RESULTS.md — Why we lose in streaks, and where we make the money (2026-11-19)
 - results.json — results.json (2026-11-19)
+
+## research/trail11-nov27
+- NOTE.md — T-CORE trailing stop 14 -> 11 ATR (recorded 2026-11-27) (2026-11-27)
 
 ## research/tweak-lab-nov13
 - coin-worth.json — coin-worth.json (2026-11-16)
