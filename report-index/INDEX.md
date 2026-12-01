@@ -172,6 +172,27 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - report.md — Bot tester run (2026-12-01)
 - verify.md — Tester against the real VPS trades (2026-12-01)
 
+## bot-tester/out/yr-2020
+- report.md — Bot tester run (2026-12-01)
+
+## bot-tester/out/yr-2021
+- report.md — Bot tester run (2026-12-01)
+
+## bot-tester/out/yr-2022
+- report.md — Bot tester run (2026-12-01)
+
+## bot-tester/out/yr-2023
+- report.md — Bot tester run (2026-12-01)
+
+## bot-tester/out/yr-2024
+- report.md — Bot tester run (2026-12-01)
+
+## bot-tester/out/yr-2025
+- report.md — Bot tester run (2026-12-01)
+
+## bot-tester/out/yr-2026
+- report.md — Bot tester run (2026-12-01)
+
 ## bot-tester
 - specs.json — specs.json (2026-12-01)
 - vps.json — vps.json (2026-12-01)

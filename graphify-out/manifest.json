@@ -4926,9 +4926,9 @@
     "semantic_hash": ""
   },
   "report-index/INDEX.md": {
-    "mtime": 1796104953.5999622,
-    "seen": 1796104997.4659448,
-    "ast_hash": "9eeff7a25007a4e11b2661b2ebf5cf35",
+    "mtime": 1796115365.1755521,
+    "seen": 1796115579.8891976,
+    "ast_hash": "bf5267500fb7a8055c281e2c1d05772d",
     "semantic_hash": ""
   },
   "research/bb-core/hold-time/out-no-target.txt": {
@@ -8820,9 +8820,9 @@
     "semantic_hash": ""
   },
   "research/TESTED-STRATEGIES.md": {
-    "mtime": 1796104998.4461195,
-    "seen": 1796110218.335617,
-    "ast_hash": "8a7f80a970323d320da97f2c86fe4b9a",
+    "mtime": 1796115364.9691,
+    "seen": 1796115579.8891976,
+    "ast_hash": "271ffefb1c7a1b12de0f934a187b83b3",
     "semantic_hash": ""
   },
   "research/orb-sol/compare-bots.txt": {
@@ -16647,6 +16647,12 @@
     "mtime": 1796107996.4123716,
     "seen": 1796110218.2477102,
     "ast_hash": "fc32584e7a62390f7250d99c0c8dd3a0",
+    "semantic_hash": ""
+  },
+  "scripts/investor-yearly-backtest.mjs": {
+    "mtime": 1796114354.806374,
+    "seen": 1796115357.7375503,
+    "ast_hash": "8fa1cd2776c7c40e20dad79ff60fe564",
     "semantic_hash": ""
   },
   "LEDGER/package-lock.json": {

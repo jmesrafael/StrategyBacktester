@@ -4926,9 +4926,9 @@
     "semantic_hash": ""
   },
   "report-index/INDEX.md": {
-    "mtime": 1796104953.5999622,
-    "seen": 1796104997.4659448,
-    "ast_hash": "9eeff7a25007a4e11b2661b2ebf5cf35",
+    "mtime": 1796110220.0980494,
+    "seen": 1796115357.7594626,
+    "ast_hash": "c6d8b5e603ba0f5dcca01bdfe3cb3c21",
     "semantic_hash": ""
   },
   "research/bb-core/hold-time/out-no-target.txt": {
@@ -6126,15 +6126,15 @@
     "semantic_hash": ""
   },
   "bb-trail/build-tcore-live.sh": {
-    "mtime": 1795663976.4186225,
-    "seen": 1796083627.3389738,
-    "ast_hash": "c38b9de768cc5e00bf4884753e902767",
+    "mtime": 1796107888.4516518,
+    "seen": 1796110218.1204708,
+    "ast_hash": "9ad93434e678991598fde511322ed821",
     "semantic_hash": ""
   },
   "bb-trail/build-trail-bundle.sh": {
-    "mtime": 1795663976.420205,
-    "seen": 1796083627.3389738,
-    "ast_hash": "876efc9461ff87265405b65b3d92c147",
+    "mtime": 1796107888.5143003,
+    "seen": 1796110218.1204708,
+    "ast_hash": "7b3bdc412f538dee1a19e54d9c8954c2",
     "semantic_hash": ""
   },
   "bb-trail/compare-live-vs-backtest.js": {
@@ -6186,9 +6186,9 @@
     "semantic_hash": ""
   },
   "bb-trail/deploy-tcore/install-tcore-live.sh": {
-    "mtime": 1795663976.4212756,
-    "seen": 1796083627.3389738,
-    "ast_hash": "ad2ef12054d7965476b0508d6d5a1f49",
+    "mtime": 1796107903.816856,
+    "seen": 1796110218.1204708,
+    "ast_hash": "af1b40bb70ab83f0fbe8d0f8a1b34209",
     "semantic_hash": ""
   },
   "bb-trail/deploy-tcore/make-keys.sh": {
@@ -6198,9 +6198,9 @@
     "semantic_hash": ""
   },
   "bb-trail/deploy-tcore/status.sh": {
-    "mtime": 1794204408.2200549,
-    "seen": 1796083627.3389738,
-    "ast_hash": "f7acfc2070da6897ab45bd2119182b72",
+    "mtime": 1796107688.3148506,
+    "seen": 1796110218.1204708,
+    "ast_hash": "404de7af824dec05e219a7959e4595d2",
     "semantic_hash": ""
   },
   "bb-trail/deploy-tcore/track-old-position.js": {
@@ -6210,9 +6210,9 @@
     "semantic_hash": ""
   },
   "bb-trail/deploy-trail/install-trail-paper.sh": {
-    "mtime": 1795663976.4474285,
-    "seen": 1796083627.3389738,
-    "ast_hash": "80471f1d8e5ed022ac631bf03769d230",
+    "mtime": 1796107888.3861701,
+    "seen": 1796110218.1204708,
+    "ast_hash": "93274c084b4f2f2ae2573110f5a27da8",
     "semantic_hash": ""
   },
   "bb-trail/deploy-trail/status.sh": {
@@ -6222,9 +6222,9 @@
     "semantic_hash": ""
   },
   "bb-trail/deploy/watchdog.js": {
-    "mtime": 1793093583.0,
-    "seen": 1796083627.3389738,
-    "ast_hash": "5797f460efe37d0813a60cdef3056cb2",
+    "mtime": 1796107738.3277895,
+    "seen": 1796110218.1204708,
+    "ast_hash": "25f58706ac813f84253beb361d9f595d",
     "semantic_hash": ""
   },
   "bb-trail/envfile.js": {
@@ -6240,9 +6240,9 @@
     "semantic_hash": ""
   },
   "bb-trail/icore.js": {
-    "mtime": 1795664001.0691855,
-    "seen": 1796083627.3389738,
-    "ast_hash": "cc3c3a91bc513ff7414e56f996bcc3ee",
+    "mtime": 1796109875.4414618,
+    "seen": 1796110218.1204708,
+    "ast_hash": "f945777baf06ec09f346ff8c59d26eb1",
     "semantic_hash": ""
   },
   "bb-trail/journal.js": {
@@ -6288,9 +6288,9 @@
     "semantic_hash": ""
   },
   "bb-trail/package.json": {
-    "mtime": 1795664062.0817044,
-    "seen": 1796083627.3389738,
-    "ast_hash": "4964b8a501b62f748812acdf9ffc122a",
+    "mtime": 1796107981.617678,
+    "seen": 1796110218.1204708,
+    "ast_hash": "89750a5fde3c8b52b46b888a56bc424c",
     "semantic_hash": ""
   },
   "bb-trail/realpaper.js": {
@@ -6348,9 +6348,9 @@
     "semantic_hash": ""
   },
   "bb-trail/test/ops-test.js": {
-    "mtime": 1795663976.3676295,
-    "seen": 1796083627.3389738,
-    "ast_hash": "de09511ff8765a9c52e6397d08e082fc",
+    "mtime": 1796108671.6526413,
+    "seen": 1796110218.130327,
+    "ast_hash": "8d8755ea94e163070f0500fa4ba48c94",
     "semantic_hash": ""
   },
   "bb-trail/test/realpaper-test.js": {
@@ -6366,9 +6366,9 @@
     "semantic_hash": ""
   },
   "bb-trail/test/selftest.js": {
-    "mtime": 1795663976.3858907,
-    "seen": 1796083627.3389738,
-    "ast_hash": "9b703e2d9388c498098bca1e5c037045",
+    "mtime": 1796108647.1028862,
+    "seen": 1796110218.130327,
+    "ast_hash": "9111f55a9290507c507d76a662e498ba",
     "semantic_hash": ""
   },
   "bb-trail/test/telegram-test.js": {
@@ -6540,9 +6540,9 @@
     "semantic_hash": ""
   },
   "bb-trail/TCORE-LIVE-GO.md": {
-    "mtime": 1794783886.64122,
-    "seen": 1796083627.3438857,
-    "ast_hash": "2abea041a6ee9d3b068f99462fb94554",
+    "mtime": 1796107822.748412,
+    "seen": 1796110218.334533,
+    "ast_hash": "07ffd81ec5fb69e665a1b131d695401b",
     "semantic_hash": ""
   },
   "bb-trail/VPS-TRAIL-INSTALL.md": {
@@ -8820,9 +8820,9 @@
     "semantic_hash": ""
   },
   "research/TESTED-STRATEGIES.md": {
-    "mtime": 1796104748.4024575,
-    "seen": 1796104796.6141095,
-    "ast_hash": "f2288635a1c2d59014f7e097a9b7eadf",
+    "mtime": 1796115306.6955738,
+    "seen": 1796115357.7594626,
+    "ast_hash": "8da22efb44090c7170d2ed030735ba26",
     "semantic_hash": ""
   },
   "research/orb-sol/compare-bots.txt": {
@@ -16350,9 +16350,9 @@
     "semantic_hash": ""
   },
   "bot-tester/specs.json": {
-    "mtime": 1796093524.7057214,
-    "seen": 1796102372.958732,
-    "ast_hash": "16bb851af0502208c7db9409c63aaf20",
+    "mtime": 1796108053.563199,
+    "seen": 1796110218.1323328,
+    "ast_hash": "5e7f28b24e8c4201a4b811afa1798104",
     "semantic_hash": ""
   },
   "bot-tester/test/tester.test.js": {
@@ -16506,21 +16506,21 @@
     "semantic_hash": ""
   },
   "research/live-parity/months/2026-11.json": {
-    "mtime": 1796102151.167742,
-    "seen": 1796102373.0691211,
+    "mtime": 1796108070.7559502,
+    "seen": 1796110218.2477102,
     "ast_hash": "e0ceed3bf8b07fc5f2b68b55a80ea5a8",
     "semantic_hash": ""
   },
   "research/live-parity/notes.json": {
-    "mtime": 1796102145.1182344,
-    "seen": 1796102373.0691211,
-    "ast_hash": "c283cb754f4fe15a6fe9e0e80e3435dc",
+    "mtime": 1796108075.6528063,
+    "seen": 1796110218.2477102,
+    "ast_hash": "3e2f9371b9f69e37c49f15db7133ed49",
     "semantic_hash": ""
   },
   "research/live-parity/parity.js": {
-    "mtime": 1796102145.1182344,
-    "seen": 1796102373.0691211,
-    "ast_hash": "ad2af875e055be8c9a379ab12620a20a",
+    "mtime": 1796108060.9293323,
+    "seen": 1796110218.2477102,
+    "ast_hash": "ed76914a37594a2f1eae760dcc555952",
     "semantic_hash": ""
   },
   "research/tricore-30k-dec01/live-check.js": {
@@ -16548,15 +16548,15 @@
     "semantic_hash": ""
   },
   "research/live-parity/PARITY.md": {
-    "mtime": 1796102151.1687434,
-    "seen": 1796102373.184461,
-    "ast_hash": "e8dcb629cddb92f5c42881ff5f1492c9",
+    "mtime": 1796108075.774263,
+    "seen": 1796110218.3591664,
+    "ast_hash": "0fb6dc01318563990cc56e5e89ea1e14",
     "semantic_hash": ""
   },
   "research/live-parity/README.md": {
-    "mtime": 1796102145.1594,
-    "seen": 1796102373.184461,
-    "ast_hash": "4253551f9c9375d41f086922d9d86a25",
+    "mtime": 1796108087.6288295,
+    "seen": 1796110218.3591664,
+    "ast_hash": "51ec09b00b18435785b40a62cbebeac5",
     "semantic_hash": ""
   },
   "research/tricore-30k-dec01/LIVE-VS-BACKTEST.md": {
@@ -16599,6 +16599,60 @@
     "mtime": 1796104953.4023116,
     "seen": 1796104997.49044,
     "ast_hash": "2cd6f7f846b20ad64f18dc4580e683c4",
+    "semantic_hash": ""
+  },
+  "bb-trail/deploy-tcore/backup-state.sh": {
+    "mtime": 1796107813.1208267,
+    "seen": 1796110218.1204708,
+    "ast_hash": "2dfe950351d7043d243728a78454183e",
+    "semantic_hash": ""
+  },
+  "bb-trail/deploy-tcore/watchdog.js": {
+    "mtime": 1796107738.3287873,
+    "seen": 1796110218.1204708,
+    "ast_hash": "382d8f438bcdf763a559202e488cebf2",
+    "semantic_hash": ""
+  },
+  "bb-trail/problem-alert.js": {
+    "mtime": 1796109102.4741504,
+    "seen": 1796110218.1204708,
+    "ast_hash": "6445c40e6a027617d74bae6b849fa49b",
+    "semantic_hash": ""
+  },
+  "bb-trail/test/problem-alert-test.js": {
+    "mtime": 1796109910.3264112,
+    "seen": 1796110218.130327,
+    "ast_hash": "3615e314f95f0c1aee2f0d3cce5718a8",
+    "semantic_hash": ""
+  },
+  "bb-trail/test/tcore-deploy-test.js": {
+    "mtime": 1796107813.1376693,
+    "seen": 1796110218.130327,
+    "ast_hash": "36b10273cd84935036df33fd8af184ce",
+    "semantic_hash": ""
+  },
+  "research/live-parity/ledger-month.mjs": {
+    "mtime": 1796107996.3716729,
+    "seen": 1796110218.2477102,
+    "ast_hash": "ebdd3227deea72bc3f0ad7ea031d849b",
+    "semantic_hash": ""
+  },
+  "research/live-parity/run-month.mjs": {
+    "mtime": 1796108046.4382577,
+    "seen": 1796110218.2477102,
+    "ast_hash": "7035c41225abe26c0906829a81670df8",
+    "semantic_hash": ""
+  },
+  "research/live-parity/test/ledger-month.test.mjs": {
+    "mtime": 1796107996.4123716,
+    "seen": 1796110218.2477102,
+    "ast_hash": "fc32584e7a62390f7250d99c0c8dd3a0",
+    "semantic_hash": ""
+  },
+  "scripts/investor-yearly-backtest.mjs": {
+    "mtime": 1796114354.806374,
+    "seen": 1796115357.7375503,
+    "ast_hash": "8fa1cd2776c7c40e20dad79ff60fe564",
     "semantic_hash": ""
   },
   "LEDGER/package-lock.json": {
