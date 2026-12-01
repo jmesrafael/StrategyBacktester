@@ -558,6 +558,10 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 ## lucidio-recorder
 - README.md — Lucid'io data recorder (2026-11-06)
 
+## new-strat-lab
+- README.md — New strategy lab: BB-1H-WIDE and ICHI-X4, PAPER ONLY (Nov 26, 2026) (2026-12-01)
+- VPS-INSTALL.md — Putting the two new paper bots on the VPS (2026-12-01)
+
 ## news-lab-bots
 - NEWS-LAB-INSTALL.md — News lab on the VPS: three paper bots with the news gate (2026-11-11)
 - NEWS-LAB-INSTALL.template.md — News lab on the VPS: three paper bots with the news gate (2026-11-11)
@@ -573,7 +577,8 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - bot-config.json — bot-config.json (2026-11-11)
 
 ## research
-- TESTED-STRATEGIES.md — Tested strategies: registry (read before testing anything new) (2026-11-27)
+- LEAD-tcore-trail11.md — Quick look: T-CORE trailing stop 11 ATR (live 14) - Nov 27, 2026 (2026-12-01)
+- TESTED-STRATEGIES.md — Tested strategies: registry (read before testing anything new) (2026-12-01)
 
 ## research/bb-book-nov25
 - BOOK-NOTES.md — Study notes: "Bollinger Bands, the methods" (bollinger_band.pdf), compared with BB-CORE (Nov 25, 2026) (2026-11-25)
@@ -743,6 +748,11 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - locked.json — locked.json (2026-11-25)
 - results.json — results.json (2026-11-25)
 
+## research/bb-versions-nov26
+- RESULTS.md — BB-CORE 4H vs 1H: every version side by side, and with I-CORE + T-CORE (Nov 26, 2026) (2026-12-01)
+- results.json — results.json (2026-12-01)
+- verdict.json — verdict.json (2026-12-01)
+
 ## research/big-swings
 - RESULTS-5coins-tuned.md — Frozen strategies on SOL · ZEC · NEAR · ADA · GALA — Binance USDT-M 4h, 2020 → Oct 2026 (2026-10-27)
 - RESULTS-5coins.md — Frozen strategies on SOL · ZEC · NEAR · ADA · GALA — Binance USDT-M 4h, 2020 → Oct 2026 (2026-10-27)
@@ -816,6 +826,27 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - results-yearly-compare.md — Year by year on SOL / DOGE / ZEC — $5 risk per trade (whole dollars) (2026-10-20)
 - results-yearly-dd.md — BB Breakout (4h) vs NY SMC v7 (15m) — every year on SOL / DOGE / ZEC, $5 risk per trade (2026-10-20)
 
+## research/both-nov27
+- PLAN.md — More return AND smaller fall (written Nov 27, 2026 before running) (2026-12-01)
+- RESULTS.md — T-CORE trailing stop 10-11 ATR (live 14): more return, smaller fall? (Nov 27, 2026) (2026-12-01)
+- base.json — base.json (2026-12-01)
+- f1-results.md — F1 exits results (Nov 27, 2026) (2026-12-01)
+- f2-results.md — F2 signal-quality sizing results (2026-12-01)
+- f3-results.md — F3 allocation results (causalF3 engine, reproduces baseline 0/6 exactly) (2026-12-01)
+- f4-results.md — F4 coins results (Nov 27, 2026) (2026-12-01)
+- score-bb.json — score-bb.json (2026-12-01)
+- score-ic.json — score-ic.json (2026-12-01)
+- score-tc.json — score-tc.json (2026-12-01)
+- score.json — score.json (2026-12-01)
+- shuf10.txt — block 1 live      profit 100% median end 894113 p5 end 833971 median fall 15.9 p95 fall 24.9 (2026-12-01)
+- surv-f1.json — surv-f1.json (2026-12-01)
+- surv-f1.txt — T-CORE trail 10: 12-month starts higher return 58/71, smaller fall 62/71, both 52/71; worst 12-month fall 53.5 vs 54.3; losing windows 0 vs 0 (2026-12-01)
+- tc.txt — 1) standalone T-CORE, live 8 coins, flat 1x (2026-12-01)
+
+## research/capital-race-nov26
+- RESULTS.md — Every strategy, one identical setup: ending capital (Nov 26, 2026) (2026-12-01)
+- results.json — results.json (2026-12-01)
+
 ## research/capital-split
 - REPORT.md — Self-compounding vs rebalancing the three bots (Nov 19, 2026) (2026-11-19)
 - RESULTS.md — How to share the money between the three bots: self-compounding vs rebalancing (Nov 19, 2026) (2026-11-19)
@@ -827,6 +858,10 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - peaks.md — Close-all near the open-profit peak, every year since 2020 (2026-11-24)
 - results.md — Close-all-when-open-profit-is-big (account level, 4h closes) (2026-11-24)
 - yearly-pesos.md — TRI-CORE (50/25/25) per year: bot as is vs a human closing everything near each top (2026-11-24)
+
+## research/coin-fit-nov27
+- RESULTS.md — Which coins suit each strategy (Nov 27, 2026) (2026-12-01)
+- results.json — results.json (2026-12-01)
 
 ## research/coin-history-nov13
 - history.json — history.json (2026-11-16)
@@ -841,6 +876,34 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - recent3.txt — 68 coins with full 2024-2026 history. TRI mix positive in all 3 years: 23; of those liquid on MEXC (>= $1M/day): 14. * = a bot already trades it. (2026-11-12)
 - sui-arb-live.json — sui-arb-live.json (2026-11-12)
 - wf.json — wf.json (2026-11-12)
+
+## research/dd-nov27
+- PLAN.md — Smaller fall, still profitable when trades are shuffled (written Nov 27, 2026 before running) (2026-12-01)
+- RESULTS.md — Smaller fall, still profitable when shuffled (Nov 27, 2026) (2026-12-01)
+- famA-results.md — Family A - fall throttle results (2026-12-01)
+- famA-trades.json — famA-trades.json (2026-12-01)
+- famB-results.md — Family B: portfolio heat (results) (2026-12-01)
+- famB-trades.json — famB-trades.json (2026-12-01)
+- famC-results.md — Family C results (streak / day limits) (2026-12-01)
+- famC-trades.json — famC-trades.json (2026-12-01)
+
+## research/dd-nov27/opus
+- REVIEW.md — Independent review of Family B rule S8 (Opus, Nov 27 2026) (2026-12-01)
+- out-BASE.json — out-BASE.json (2026-12-01)
+- out-BASE_itb.json — out-BASE_itb.json (2026-12-01)
+- out-BASE_tib.json — out-BASE_tib.json (2026-12-01)
+- out-COMBO.json — out-COMBO.json (2026-12-01)
+- out-S8.json — out-S8.json (2026-12-01)
+- out-S8_bti.json — out-S8_bti.json (2026-12-01)
+- out-S8_coinrev.json — out-S8_coinrev.json (2026-12-01)
+- out-S8_ibt.json — out-S8_ibt.json (2026-12-01)
+- out-S8_itb.json — out-S8_itb.json (2026-12-01)
+- out-S8_nopend.json — out-S8_nopend.json (2026-12-01)
+- out-S8_tbi.json — out-S8_tbi.json (2026-12-01)
+- out-S8_tib.json — out-S8_tib.json (2026-12-01)
+
+## research/dd-nov27
+- shuffle-results.md — | Setting | Block | Profit in | Median end | 5th pct end | Median fall | 95th pct fall | (2026-12-01)
 
 ## research/dip-timing
 - REPORT.md — Is it better to add money when the equity curve is down? (Nov 25, 2026) (2026-11-25)
@@ -868,10 +931,109 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - trades.json — trades.json (2026-11-12)
 - verdict.json — verdict.json (2026-11-12)
 
+## research/four-bot-nov26
+- RESULTS.md — 3 live bots vs 4 new strategies, and a 4th bot at 25% each (Nov 26, 2026) (2026-12-01)
+- results.json — results.json (2026-12-01)
+
+## research/harness-nov27
+- README.md — harness-nov27 (2026-12-01)
+- trials.log.jsonl — trials.log.jsonl (2026-12-01)
+
+## research/hunt-1h-nov26
+- METRICS-COPY.txt — STRATEGY PERFORMANCE: 6 live coins (SOL NEAR ADA GALA ZEC ARB), Binance perp data (2026-12-01)
+- REPORT.md — 1h hunt: a strategy positive in every year 2020 to Nov 2026 (Nov 26, 2026) (2026-12-01)
+- SCORECARD.md — 1h strategy hunt: scorecard (Nov 26, 2026) (2026-12-01)
+- baseline.json — baseline.json (2026-12-01)
+- baseline.txt — bb-core|BBX            n=4208 R=1594 exp=0.379 pf=1.56 dd=89 r/dd=17.9 yrs=7/7 worst=163 ex10=1198 coins+=12 | 20:163 21:391 22:240 23:170 24:201 25:1 (2026-12-01)
+- compare3.md — Yearly: fresh PHP 1,000 each Jan 1 → year end (worst fall inside the year) (2026-12-01)
+- fam-trend-results.txt — 1 ema{"kind":"ema","fast":100,"slow":400} tr=0 q=adx20 x=sig(4,0) (2026-12-01)
+- fam-vol-results.txt — 1 len80 x2.6 tr800 ms0.3 adx30 | M-trail20  IS: n=1156 R=1102 dd=57 R/DD=19.49  [7/7 @1x] [7/7 @2x] (2026-12-01)
+- hold-trend.txt — years:                                                2020  2021  2022  2023  2024  2025  2026 (2026-12-01)
+- hold-vol.txt — len60 x2.2 tr400 trail16     MAIN 7/7 r/dd=12.1 | HOLD1x 5/7 2x 5/7 coins+=10 r/dd=3.7 :: n=4005 R=724 exp=0.181 pf=1.24 dd=198 r/dd=3.7 yrs=5/7 worst (2026-12-01)
+- metrics-2026.md — No order minimums (ideal sizing) (2026-12-01)
+- metrics.md — No order minimums (ideal sizing) (2026-12-01)
+- months-core1h.md — Trades per year (live coins, closed trades) (2026-12-01)
+- months.md — Trades per year (live coins, closed trades) (2026-12-01)
+- pesos.md — BB-1H-WIDE per coin (R, 1x costs) (2026-12-01)
+- strict-baseline.txt — bb-core|BBX        main1x r/dd=17.9 | main2x 7/7 worst=128 r/dd=14.3 | hold1x 6/7 worst=-44 r/dd=5.9 coins+=10/12 | hold2x 5/7 worst=-69 (2026-12-01)
+- validate.txt — == 1. look-ahead audit (truncation, 12 random cuts on 4 coins) (2026-12-01)
+
+## research/hunt-4h-nov26
+- REPORT.md — 4h hunt (Nov 26, 2026): non-Bollinger strategy positive in every year 2020-2026 (2026-12-01)
+- hold.json — hold.json (2026-12-01)
+- plateau.txt — {"t":9,"k":26,"s":52,"mode":"cross"} k1.5 b8 M7 M2xok H7 Rm=399 Rh=316 worstM2=2 worstH=9 (2026-12-01)
+- scan.json — scan.json (2026-12-01)
+- validate-b12.txt — CAND {"fam":"ichi","p":{"t":9,"k":26,"s":52,"mode":"cross"},"trend":0,"exit":{"k":2,"bars":12}} (2026-12-01)
+- validate-b15.txt — CAND {"fam":"ichi","p":{"t":9,"k":26,"s":52,"mode":"cross"},"trend":0,"exit":{"k":2,"bars":15}} (2026-12-01)
+
+## research/hunt-intraday-nov26
+- REPORT.md — Intraday hunt (2h), Nov 26 2026 (2026-12-01)
+- plateau2.txt — fail kv2.5 kr1 tr300 ki1.5 kt6 M 7 H 6 2x 7 ex10 603/222 Mexp 0.34 Hexp 0.23 Hyrs 150,53,138,9,289,73,-2 (2026-12-01)
+- scan.json — scan.json (2026-12-01)
+- validate.txt — year            2020  2021  2022  2023  2024  2025  2026 (2026-12-01)
+
+## research/hunt-money-nov26
+- money-fullrisk.md — Risk and PHP 1,000 accounts: ICHI-X4, VOL-MOM-2H (+ BB-1H-WIDE reference), Nov 26 2026 (2026-12-01)
+- money-scaled.md — Risk and PHP 1,000 accounts: ICHI-X4, VOL-MOM-2H (+ BB-1H-WIDE reference), Nov 26 2026 (2026-12-01)
+- money.md — Risk and PHP 1,000 accounts: ICHI-X4, VOL-MOM-2H (+ BB-1H-WIDE reference), Nov 26 2026 (2026-12-01)
+
+## research/hunt-regime-nov26
+- REPORT.md — Regime hunt (Nov 26, 2026): NONE FOUND (2026-12-01)
+- bbcore-monthly-14400.json — bbcore-monthly-14400.json (2026-12-01)
+- bbcore-monthly-3600.json — bbcore-monthly-3600.json (2026-12-01)
+- grid-gates.json — grid-gates.json (2026-12-01)
+- out-bb-1h.txt — fam=bb TF=3600 configs=160 IS4/4 positive=0 (2026-12-01)
+- out-bb-4h.txt — fam=bb TF=14400 configs=160 IS4/4 positive=0 (2026-12-01)
+- out-donch-1h.txt — fam=donch TF=3600 configs=120 IS4/4 positive=0 (2026-12-01)
+- out-donch-4h.txt — fam=donch TF=14400 configs=120 IS4/4 positive=0 (2026-12-01)
+- out-rsi-1h.txt — fam=rsi TF=3600 configs=120 IS4/4 positive=0 (2026-12-01)
+- out-rsi-4h.txt — fam=rsi TF=14400 configs=120 IS4/4 positive=0 (2026-12-01)
+- out-spike-1h.txt — fam=spike TF=3600 configs=72 IS4/4 positive=0 (2026-12-01)
+- out-spike-4h.txt — fam=spike TF=14400 configs=72 IS4/4 positive=0 (2026-12-01)
+- out-wk-1h.txt — fam=wk TF=3600 configs=96 IS4/4 positive=3 (2026-12-01)
+- out-wk-4h.txt — fam=wk TF=14400 configs=96 IS4/4 positive=1 (2026-12-01)
+- out-wk2-1h.txt — IS4/4: 60 of 576 (2026-12-01)
+- out-wk2-4h.txt — IS4/4: 57 of 432 (2026-12-01)
+
+## research/hunt-xsec-nov26
+- REPORT.md — Cross-sectional hunt (Nov 26, 2026): NONE FOUND (2026-12-01)
+- scan-main.json — scan-main.json (2026-12-01)
+- scan-main.txt — mom 24 24 2 -74 40 -24 -41 17 -11 -37 IS+ 1 (2026-12-01)
+- scan2.json — scan2.json (2026-12-01)
+- scan3.json — scan3.json (2026-12-01)
+- scan4.json — scan4.json (2026-12-01)
+
 ## research/ichi-ltf
 - REPORT.md — Lower-TF Ichimoku / EMA cross / Darvas box inside a 4h Ichimoku trend (Nov 12, 2026) (2026-11-12)
 - eval.json — eval.json (2026-11-12)
 - mix.json — mix.json (2026-11-12)
+
+## research/improve-nov27
+- PLAN.md — Improve TRI-CORE: more return AND a smaller worst fall (plan, written Nov 27, 2026 before the first run) (2026-12-01)
+- RESULTS.md — Improve TRI-CORE: more return and a smaller worst fall (Nov 27, 2026) (2026-12-01)
+- control.json — control.json (2026-12-01)
+
+## research/improve-nov27/opus-validate
+- REPORT.md — Independent check of the crowded-side rule (Opus, Nov 27, 2026) (2026-12-01)
+- control.json — control.json (2026-12-01)
+- lookahead.json — lookahead.json (2026-12-01)
+- measure.json — measure.json (2026-12-01)
+- parity.json — parity.json (2026-12-01)
+- stress.json — stress.json (2026-12-01)
+- walkforward.json — walkforward.json (2026-12-01)
+
+## research/improve-nov27
+- results-round1.json — results-round1.json (2026-12-01)
+- results-round2.json — results-round2.json (2026-12-01)
+- results-round3.json — results-round3.json (2026-12-01)
+- verify.json — verify.json (2026-12-01)
+
+## research/improve2-nov27
+- PLAN.md — Second search: more return AND a smaller worst fall, on the strict engine (written Nov 27, 2026 before running) (2026-12-01)
+- RESULTS.md — Second search for more return AND a smaller worst fall (Nov 27, 2026) (2026-12-01)
+- allaspects.json — allaspects.json (2026-12-01)
+- nocap.json — nocap.json (2026-12-01)
+- results.json — results.json (2026-12-01)
 
 ## research/indicator-top10
 - REPORT-1H-1000PESOS.md — 1h bb-core (x4 lengths) · 5 bot coins · start ₱1,000 on 1 Jan 2020 (₱63/$1; live risk tiers; ₱3,150 total risk cap per trade) (2026-11-05)
@@ -949,6 +1111,10 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - screen.txt — === ALL years positive on the TRI mix (needs 5+ calendar years; * = a bot trades it): 9 of 89 === (2026-11-12)
 - ticker.json — ticker.json (2026-11-12)
 - vs-sui-arb.json — vs-sui-arb.json (2026-11-12)
+
+## research/month-end-close-nov26
+- RESULTS.md — Close every open trade at the monthly settlement? (Nov 26 2026) (2026-12-01)
+- results.json — results.json (2026-12-01)
 
 ## research/mtf-confluence
 - REPORT.md — Multi-timeframe confluence ("Triple Screen") vs the live bots (Nov 12, 2026) (2026-11-12)
@@ -1078,6 +1244,10 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - events.json — events.json (2026-11-16)
 - results.json — results.json (2026-11-16)
 
+## research/pyramid-nov27
+- PLAN.md — Pyramid add-on: PLAN (written before any run, 2026-11-27) (2026-12-01)
+- RESULTS.md — Pyramid add-on, RESULTS (2026-11-27) (2026-12-01)
+
 ## research/replace-nov25
 - 2025-then.md — 2025: PHP 1,000 started 1 January, current TRI-CORE against New (2026-11-25)
 - 2025.md — 2025: PHP 1,000 started 1 January, current TRI-CORE against New (2026-11-25)
@@ -1124,6 +1294,65 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - v3-SOL-1m.json — v3-SOL-1m.json (2026-10-19)
 - v3-SOL-1m.txt — SOL 1m | Original rules (2026-10-19)
 
+## research/strat-finds-nov26/1-ICHI-X4-4h
+- README.md — ICHI-X4 (4h Ichimoku cross). Status: LEAD, best new find (2026-12-01)
+- REPORT.md — 4h hunt (Nov 26, 2026): non-Bollinger strategy positive in every year 2020-2026 (2026-12-01)
+- hold.json — hold.json (2026-12-01)
+- plateau.txt — {"t":9,"k":26,"s":52,"mode":"cross"} k1.5 b8 M7 M2xok H7 Rm=399 Rh=316 worstM2=2 worstH=9 (2026-12-01)
+- scan.json — scan.json (2026-12-01)
+- validate-b12.txt — CAND {"fam":"ichi","p":{"t":9,"k":26,"s":52,"mode":"cross"},"trend":0,"exit":{"k":2,"bars":12}} (2026-12-01)
+- validate-b15.txt — CAND {"fam":"ichi","p":{"t":9,"k":26,"s":52,"mode":"cross"},"trend":0,"exit":{"k":2,"bars":15}} (2026-12-01)
+
+## research/strat-finds-nov26/2-VOL-MOM-2H
+- README.md — VOL-MOM-2H (2h volume-surge momentum). Status: LEAD, weak, do not run (2026-12-01)
+- REPORT.md — Intraday hunt (2h), Nov 26 2026 (2026-12-01)
+- plateau2.txt — fail kv2.5 kr1 tr300 ki1.5 kt6 M 7 H 6 2x 7 ex10 603/222 Mexp 0.34 Hexp 0.23 Hyrs 150,53,138,9,289,73,-2 (2026-12-01)
+- scan.json — scan.json (2026-12-01)
+- validate.txt — year            2020  2021  2022  2023  2024  2025  2026 (2026-12-01)
+
+## research/strat-finds-nov26/3-BB-1H-WIDE-reference
+- README.md — BB-1H-WIDE (reference, found earlier the same day) (2026-12-01)
+- REPORT.md — 1h hunt: a strategy positive in every year 2020 to Nov 2026 (Nov 26, 2026) (2026-12-01)
+- hold-vol.txt — len60 x2.2 tr400 trail16     MAIN 7/7 r/dd=12.1 | HOLD1x 5/7 2x 5/7 coins+=10 r/dd=3.7 :: n=4005 R=724 exp=0.181 pf=1.24 dd=198 r/dd=3.7 yrs=5/7 worst (2026-12-01)
+- pesos.md — BB-1H-WIDE per coin (R, 1x costs) (2026-12-01)
+- validate.txt — == 1. look-ahead audit (truncation, 12 random cuts on 4 coins) (2026-12-01)
+
+## research/strat-finds-nov26/4-rejected-regime-fades
+- README.md — Regime / mean-reversion fades. Status: REJECTED (2026-12-01)
+- REPORT.md — Regime hunt (Nov 26, 2026): NONE FOUND (2026-12-01)
+- bbcore-monthly-14400.json — bbcore-monthly-14400.json (2026-12-01)
+- bbcore-monthly-3600.json — bbcore-monthly-3600.json (2026-12-01)
+- grid-gates.json — grid-gates.json (2026-12-01)
+- out-bb-1h.txt — fam=bb TF=3600 configs=160 IS4/4 positive=0 (2026-12-01)
+- out-bb-4h.txt — fam=bb TF=14400 configs=160 IS4/4 positive=0 (2026-12-01)
+- out-donch-1h.txt — fam=donch TF=3600 configs=120 IS4/4 positive=0 (2026-12-01)
+- out-donch-4h.txt — fam=donch TF=14400 configs=120 IS4/4 positive=0 (2026-12-01)
+- out-rsi-1h.txt — fam=rsi TF=3600 configs=120 IS4/4 positive=0 (2026-12-01)
+- out-rsi-4h.txt — fam=rsi TF=14400 configs=120 IS4/4 positive=0 (2026-12-01)
+- out-spike-1h.txt — fam=spike TF=3600 configs=72 IS4/4 positive=0 (2026-12-01)
+- out-spike-4h.txt — fam=spike TF=14400 configs=72 IS4/4 positive=0 (2026-12-01)
+- out-wk-1h.txt — fam=wk TF=3600 configs=96 IS4/4 positive=3 (2026-12-01)
+- out-wk-4h.txt — fam=wk TF=14400 configs=96 IS4/4 positive=1 (2026-12-01)
+- out-wk2-1h.txt — IS4/4: 60 of 576 (2026-12-01)
+- out-wk2-4h.txt — IS4/4: 57 of 432 (2026-12-01)
+
+## research/strat-finds-nov26/5-rejected-cross-sectional
+- README.md — Cross-sectional / market-neutral rotation. Status: REJECTED (2026-12-01)
+- REPORT.md — Cross-sectional hunt (Nov 26, 2026): NONE FOUND (2026-12-01)
+- scan-main.json — scan-main.json (2026-12-01)
+- scan-main.txt — mom 24 24 2 -74 40 -24 -41 17 -11 -37 IS+ 1 (2026-12-01)
+- scan2.json — scan2.json (2026-12-01)
+- scan3.json — scan3.json (2026-12-01)
+- scan4.json — scan4.json (2026-12-01)
+
+## research/strat-finds-nov26
+- SUMMARY.md — Strategy finds, Nov 26, 2026: "positive in every year 2020-2026" (2026-12-01)
+
+## research/strat-finds-nov26/_money-and-risk
+- README.md — Max drawdown, profit factor, Sharpe, Sortino, trade counts, yearly PHP 1,000 accounts (2026-12-01)
+- money-fullrisk.md — Risk and PHP 1,000 accounts: ICHI-X4, VOL-MOM-2H (+ BB-1H-WIDE reference), Nov 26 2026 (2026-12-01)
+- money-scaled.md — Risk and PHP 1,000 accounts: ICHI-X4, VOL-MOM-2H (+ BB-1H-WIDE reference), Nov 26 2026 (2026-12-01)
+
 ## research/strat-hunt-nov6
 - REPORT-FULL-TABLES.md — All 118 variants, full tables (5 coins pooled, R = units of the amount risked per trade) (2026-11-06)
 - REPORT.md — Can anything beat bb-core or I-Core? 27 indicator strategies, 5 coins, 4h and 1h, 2020 to Nov 5 2026 (2026-11-06)
@@ -1163,6 +1392,10 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 ## research/trail11-nov27
 - NOTE.md — T-CORE trailing stop 14 -> 11 ATR (recorded 2026-11-27) (2026-11-27)
 
+## research/tri-vs-four-nov27
+- RESULTS.md — TRI-CORE vs 4 bots (+ BB 1H WIDE): ₱1,000 from Jan 2020 (Nov 27, 2026) (2026-12-01)
+- results.json — results.json (2026-12-01)
+
 ## research/tweak-lab-nov13
 - coin-worth.json — coin-worth.json (2026-11-16)
 - combos.json — combos.json (2026-11-16)
@@ -1177,6 +1410,10 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - study.json — study.json (2026-11-16)
 - verify-out.txt — ================ A. REPLAY TEST: bot rerun with only the candles up to a random cut ================ (2026-11-16)
 - verify.json — verify.json (2026-11-16)
+
+## research/wide-coins-nov27
+- RESULTS.md — BB 1H WIDE: add DOT, LINK, ONE, XTZ to GALA SOL ADA NEAR ZEC? (Nov 27, 2026) (2026-12-01)
+- results.json — results.json (2026-12-01)
 
 ## research/zec-replacement-2
 - DEEP.md — 5th coin for BB-CORE and I-CORE — finalists, judged like ETH (Nov 12, 2026) (2026-11-12)

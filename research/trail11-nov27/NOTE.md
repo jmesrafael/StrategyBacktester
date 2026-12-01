@@ -5,6 +5,8 @@
 Recorded from a summary the owner pasted. The test code and raw results are not in this folder yet
 (the owner said they will be in StrategyBacktester later), so the numbers below have not been re-run here.
 
+**Update (Dec 1 merge):** the study files arrived in commit `b3b1354`: `../LEAD-tcore-trail11.md` (same figures as below) and `../both-nov27/`.
+
 Changing T-CORE's trailing stop from 14 to 11 ATR improves the current setup modestly: a bit more profit and
 a slightly smaller drawdown.
 
