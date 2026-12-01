@@ -13,8 +13,9 @@
   const DEP_TXT = { week: 'every Monday', month: 'every month', year: 'every 1 January' };
   const PARAM_UI = {
     targetR: { label: 'Target (R)', min: 0.5, max: 20, step: 0.5 },
+    v4: { label: 'Rules v4, as on the VPS (1) / off (0)', min: 0, max: 1, step: 1 },
     maxBars: { label: 'Time exit (candles)', min: 0, max: 1000, step: 1 },
-    kInit: { label: 'First stop (×ATR)', min: 0.5, max: 10, step: 0.5 },
+    kInit: { label: 'First stop (×ATR)', min: 0.5, max: 10, step: 0.25 },
     kTrail: { label: 'Trail (×ATR)', min: 1, max: 20, step: 0.5 },
     trendLen: { label: 'Trend SMA (0 = off)', min: 0, max: 400, step: 10 },
     maKind: { label: 'MA type (1 SMA · 2 EMA · 3 WMA · 4 VWMA · 5 SMMA · 6 HMA · 7 DEMA · 8 TEMA · 9 KAMA · 10 ALMA)', min: 1, max: 10, step: 1 },
@@ -29,7 +30,7 @@
   };
 
   // ---- settings (URL hash) -------------------------------------------------------------------------------------------------
-  const DEF = { s: 'icore', tf: '240', coins: A.COINS.join(','), costs: 1, ...A.PARAMS, start: 10000, cur: '₱', risk: 2.5, cap: 0, from: '', to: '', view: 'total', tab: 'overview', tg: '1.5,2,3,4,5,6,8',
+  const DEF = { s: 'icore', tf: '240', coins: '', costs: 1, ...A.PARAMS, start: 10000, cur: '₱', risk: 2.5, cap: 0, from: '', to: '', view: 'total', tab: 'overview', tg: '1.5,2,3,4,5,6,8',
     sy0: 0, sy1: 0, sm: 'year', dep: 0, de: 'month' };   // simulator: first / last year (0 = all), sizing rule, deposit amount and how often
   delete DEF.costs; DEF.costs = 1;
   const S = { ...DEF };
@@ -48,8 +49,9 @@
     for (const k of Object.keys(DEF)) if (String(S[k]) !== String(DEF[k])) h.set(k, S[k]);
     history.replaceState(null, '', '#' + h.toString());
   }
-  const coinsOn = () => S.coins.split(',').filter((c) => A.COINS.includes(c));
-  const params = () => ({ targetR: S.targetR, maxBars: S.maxBars, kInit: S.kInit, kTrail: S.kTrail, trendLen: S.trendLen, maKind: S.maKind, maLen: S.maLen, mInit: S.mInit, mTrail: S.mTrail, mTrend: S.mTrend, mLong: S.mLong, tInit: S.tInit, tTrail: S.tTrail, tTrend: S.tTrend, costs: !!S.costs });
+  const allCoins = () => A.STRATS[S.s].coins;   // the coins of the chosen strategy's live bot
+  const coinsOn = () => { const on = S.coins.split(',').filter((c) => allCoins().includes(c)); return on.length ? on : [...allCoins()]; };   // '' = all of them
+  const params = () => ({ targetR: S.targetR, v4: S.v4, maxBars: S.maxBars, kInit: S.kInit, kTrail: S.kTrail, trendLen: S.trendLen, maKind: S.maKind, maLen: S.maLen, mInit: S.mInit, mTrail: S.mTrail, mTrend: S.mTrend, mLong: S.mLong, tInit: S.tInit, tTrail: S.tTrail, tTrend: S.tTrend, costs: !!S.costs });
   const money = () => ({ start: Math.max(1, S.start), risk: Math.max(0, S.risk) / 100, cap: Math.max(0, S.cap) });
 
   // ---- data: Binance USDT-M futures (CORS-open), cached in IndexedDB ------------------------------------------------------------
@@ -85,14 +87,14 @@
   }
   // rows [[time, open, high, low, close]], closed candles only
   async function candles(coin, tf, force, onPage) {
-    const key = `C|${coin}|${tf}`, iv = A.TF[tf], have = await idbGet(key);
+    const key = `C2|${coin}|${tf}`, iv = A.TF[tf], have = await idbGet(key);
     const rows = have ? have.rows : [];
     if (have && !force && Date.now() - have.savedAt < FRESH_MS) return rows;
     let start = rows.length ? (rows[rows.length - 1][0] + iv) * 1000 : FIRST, page = 0;
     for (;;) {
       onPage(++page);
       const j = await getJSON(`${API}/klines?symbol=${coin}USDT&interval=${NATIVE[tf]}&limit=1500&startTime=${start}`);
-      for (const k of j) rows.push([k[0] / 1000, +k[1], +k[2], +k[3], +k[4]]);
+      for (const k of j) rows.push([k[0] / 1000, +k[1], +k[2], +k[3], +k[4], +k[5]]);   // volume: rules v4
       if (j.length < 1500) break;
       start = j[j.length - 1][0] + 1;
       await sleep(80);
@@ -129,21 +131,22 @@
   }
   async function ensureData(force) {
     const need = A.STRATS[S.s].funding && S.costs;
-    for (let k = 0; k < A.COINS.length; k++) {
-      const c = A.COINS[k], key = `${c}|${S.tf}`;
+    const list = allCoins();
+    for (let k = 0; k < list.length; k++) {
+      const c = list[k], key = `${c}|${S.tf}`;
       if (DATA[key] && !force && (!need || DATA[key].F)) continue;
       const tag = `${c} ${A.TF_LABEL[S.tf]}`;
-      const rows = await candles(c, S.tf, force, (p) => status(`Downloading ${tag} candles · page ${p}…`, false, k / A.COINS.length));
-      const F = need ? await funding(c, force, (p) => status(`Downloading ${c} funding · page ${p}…`, false, (k + 0.8) / A.COINS.length)) : (DATA[key] && DATA[key].F) || null;
+      const rows = await candles(c, S.tf, force, (p) => status(`Downloading ${tag} candles · page ${p}…`, false, k / list.length));
+      const F = need ? await funding(c, force, (p) => status(`Downloading ${c} funding · page ${p}…`, false, (k + 0.8) / list.length)) : (DATA[key] && DATA[key].F) || null;
       DATA[key] = { B: rows.map((r) => ({ time: r[0], open: r[1], high: r[2], low: r[3], close: r[4], volume: r[5] })), F };
     }
   }
   function computeTrades() {
-    const key = [S.s, S.tf, S.targetR, S.maxBars, S.kInit, S.kTrail, S.trendLen, S.maKind, S.maLen, S.mInit, S.mTrail, S.mTrend, S.mLong, S.tInit, S.tTrail, S.tTrend, S.costs].join('|');
+    const key = [S.s, S.tf, S.targetR, S.v4, S.maxBars, S.kInit, S.kTrail, S.trendLen, S.maKind, S.maLen, S.mInit, S.mTrail, S.mTrend, S.mLong, S.tInit, S.tTrail, S.tTrend, S.costs].join('|');
     if (TR && key === trKey) return;
     const iv = A.TF[S.tf], out = {};
     lastCandle = 0; firstCandle = Infinity;
-    for (const c of A.COINS) {
+    for (const c of allCoins()) {
       const d = DATA[`${c}|${S.tf}`];
       if (!d || d.B.length < 300) { out[c] = { trades: [], open: null }; continue; }
       out[c] = A.coinTrades(S.s, c, d.B, d.F, params(), iv);
@@ -515,7 +518,7 @@
       <p><b>Costs.</b> ${S.costs ? (ic ? 'Fee 0.05% + slippage 0.02% each way and 0.005% funding per 4 hours held, in both directions (pessimistic).' : 'Fee 0.05% + slippage 0.02% on entry and exit, and the real Binance funding rates the trade was open through.') : 'Switched off: results are before fees, slippage and funding.'}</p>
       <p><b>Size.</b> ${S.risk}% of the closed-trade balance at the moment of entry${S.cap > 0 ? `, never more than ${fM(S.cap)}` : ''}; one position per coin, so up to ${V.coins.length} at once in the shared account. Trades are credited to the day, month and year they close. "Fresh" restarts the account at ${fM(S.start)} every 1 January; "compounding" never restarts it; "no compounding" risks ${S.risk}% of the start balance on every trade.</p>
       <p><b>Limits.</b> A test on past prices: the coins and settings were chosen with hindsight. Real fills (gaps, thin books, contract-size limits on small accounts) can be worse than the assumed costs. Not included: the Lucid'io fee, deposits and withdrawals, taxes. Past performance does not guarantee future results.</p>
-      <p class="foot">With the default settings this page reproduces the admin reports (I-Core: 760 trades, +658R to late Oct 2026; Version 1 2021 = +₱109,790). Newer candles add the trades closed since.</p>`;
+      <p class="foot">Default settings = the rules running on the VPS (Dec 2026), applied to the whole history, so the numbers differ from reports made with earlier rules. This page tests the signals; for the bots' real order sizing, shared sizing and margin use bot-tester/ in the repository.</p>`;
   }
 
   // ---- verdict: a rule-based read of the numbers (not a model): checks from TRADING_MATH / TRADING_SURVIVAL_EDGE, each good / so-so / bad ----
@@ -666,18 +669,18 @@
       el.innerHTML = `<h2>Profit target</h2><p class="sub">${S.s === 'matrend' ? 'MA Trend' : S.s === 'tcore' ? 'T-CORE' : 'I-Core'} has no profit target: a winner runs until its trailing stop (${S.s === 'matrend' ? S.mTrail : S.s === 'tcore' ? S.tTrail : S.kTrail}×ATR) catches it. Pick a BB-Core strategy above to compare targets.</p>`;
       return;
     }
-    const targets = [...parseTargets(), 0], iv = A.TF[S.tf], token = ++TGC.busy, key = [S.tf, S.maxBars, S.trendLen, S.costs].join('|');
+    const targets = [...parseTargets(), 0], iv = A.TF[S.tf], token = ++TGC.busy, key = [S.tf, S.v4, S.maxBars, S.trendLen, S.costs].join('|');
     if (TGC.key !== key) { TGC.key = key; TGC.by = new Map(); }
     const head = (body) => `<div class="sec-head"><div><h2>Profit target: 2R, 3R, 4R, 5R … or none</h2>
-      <p class="sub">The same BB-Core entries and stop, with a fixed take-profit at N × the stop distance (the old bot used 4R; since 29 Oct 2026 it has none). Time exit: ${S.maxBars} candles${S.maxBars === 48 ? " (the bot's setting, the most robust one in research/bb-core/hold-time)" : " (changed from the bot's 48 in Settings)"}. <b>Click a row to switch this whole page to that target.</b></p></div>
+      <p class="sub">The same BB-Core entries and stop, with a fixed take-profit at N × the stop distance (the old bot used 4R; since 29 Oct 2026 it has none). Time exit: ${S.maxBars} candles${S.maxBars === A.PARAMS.maxBars ? " (the bot's setting)" : ` (changed from the bot's ${A.PARAMS.maxBars} in Settings)`}. <b>Click a row to switch this whole page to that target.</b></p></div>
       <div class="sec-tools"><label class="ctl"><span class="ctl-l">Targets to compare (R, comma-separated)</span><input type="text" id="tgIn" value="${esc(S.tg)}" style="width:190px"></label></div></div>${body}`;
     for (const t of targets) {
       if (TGC.by.has(t)) continue;
-      el.innerHTML = head(`<p class="sub">Running the bot's engine for ${t ? t + 'R' : 'no target'} on ${A.COINS.length} coins…</p>`);
+      el.innerHTML = head(`<p class="sub">Running the bot's engine for ${t ? t + 'R' : 'no target'} on ${allCoins().length} coins…</p>`);
       await sleep(15);
       if (token !== TGC.busy) return;
       const per = {};
-      for (const c of A.COINS) { const d = DATA[`${c}|${S.tf}`]; per[c] = d && d.B.length >= 300 ? A.coinTrades(t ? 'bbfx' : 'bbnt', c, d.B, d.F, { ...params(), targetR: t }, iv).trades : []; }
+      for (const c of allCoins()) { const d = DATA[`${c}|${S.tf}`]; per[c] = d && d.B.length >= 300 ? A.coinTrades(t ? 'bbfx' : 'bbnt', c, d.B, d.F, { ...params(), targetR: t }, iv).trades : []; }
       TGC.by.set(t, per);
     }
     if (token !== TGC.busy || !V) return;
@@ -738,7 +741,7 @@
     const bg = (v) => (!isFinite(v) ? 'transparent' : `rgba(var(--${v >= 0 ? 'neg' : 'pos'}-bg),${(Math.abs(v) * 0.5).toFixed(2)})`);
     const rows = cs.map((a, i) => `<tr><td>${coinName(a)}</td>${cs.map((b, j) => `<td style="background:${i === j ? 'var(--surface-3)' : bg(E.corrM[i][j])}">${i === j ? '–' : isFinite(E.corrM[i][j]) ? E.corrM[i][j].toFixed(2) : '·'}</td>`).join('')}</tr>`);
     const avg = E.corrAvg, word = avg < 0.2 ? 'move mostly on their own: real diversification' : avg < 0.5 ? 'move together somewhat: partly diversified' : 'move together a lot: several trades can act like one big trade';
-    $('secTogether').innerHTML = `<div class="sec-head"><div><h2>Coins together</h2><p class="sub">Correlation of each pair's monthly R (+1 = good and bad in the same months, 0 = unrelated). Five trades at ${S.risk}% are five separate risks only when the coins do not move together.</p></div></div>
+    $('secTogether').innerHTML = `<div class="sec-head"><div><h2>Coins together</h2><p class="sub">Correlation of each pair's monthly R (+1 = good and bad in the same months, 0 = unrelated). Trades at ${S.risk}% each are separate risks only when the coins do not move together.</p></div></div>
       ${table(['', ...cs.map((c) => ({ t: coinName(c) }))], rows)}
       <div class="note">Average correlation <b>${isFinite(avg) ? avg.toFixed(2) : '–'}</b>: the coins ${word}. At most <b>${E.open.max} positions were open at once</b> (${fmtDate(E.open.at)}), so up to ${(S.risk * E.open.max).toFixed(1)}% of the account was at risk together.</div>`;
   }
@@ -1027,7 +1030,6 @@
   function buildControls() {
     $('stratSeg').innerHTML = Object.entries(A.STRATS).map(([k, s]) => `<button data-v="${k}">${s.name}</button>`).join('');
     $('tfSeg').innerHTML = Object.keys(A.TF).sort((p, q) => A.TF[p] - A.TF[q]).map((k) => `<button data-v="${k}">${A.TF_LABEL[k]}${k === '240' ? ' ★' : ''}</button>`).join('');
-    $('coinSeg').innerHTML = A.COINS.map((c) => `<button data-v="${c}">${coinName(c)}</button>`).join('') + `<button data-v="*">All</button>`;
     $('riskSeg').innerHTML = RISK_PRESETS.map((v) => `<button data-v="${v}">${v}%</button>`).join('');
     syncControls();
     const recompute = () => { writeHash(); syncControls(); if (TR) { computeTrades(); render(); } };
@@ -1036,9 +1038,9 @@
     $('coinSeg').onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return;
       let on = coinsOn();
-      if (b.dataset.v === '*') on = on.length === A.COINS.length ? [A.COINS[0]] : [...A.COINS];
-      else on = on.includes(b.dataset.v) ? on.filter((c) => c !== b.dataset.v) : A.COINS.filter((c) => on.includes(c) || c === b.dataset.v);
-      S.coins = on.join(','); recompute();
+      if (b.dataset.v === '*') on = on.length === allCoins().length ? [allCoins()[0]] : [...allCoins()];
+      else on = on.includes(b.dataset.v) ? on.filter((c) => c !== b.dataset.v) : allCoins().filter((c) => on.includes(c) || c === b.dataset.v);
+      S.coins = on.length === allCoins().length ? '' : on.join(','); recompute();
     };
     $('viewSeg').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.view = b.dataset.v; recompute(); };
     $('riskSeg').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.risk = +b.dataset.v; recompute(); };
@@ -1059,7 +1061,8 @@
     const on = (id, v) => $(id).querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === String(v)));
     on('stratSeg', S.s); on('tfSeg', S.tf); on('viewSeg', S.view); on('riskSeg', S.risk);
     const cs = coinsOn();
-    $('coinSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === '*' ? cs.length === A.COINS.length : cs.includes(b.dataset.v)));
+    $('coinSeg').innerHTML = allCoins().map((c) => `<button data-v="${c}">${coinName(c)}</button>`).join('') + `<button data-v="*">All</button>`;
+    $('coinSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === '*' ? cs.length === allCoins().length : cs.includes(b.dataset.v)));
     $('costs').checked = !!S.costs; $('cur').value = S.cur; $('start').value = S.start; $('risk').value = S.risk; $('cap').value = S.cap; $('from').value = S.from; $('to').value = S.to;
     const ps = A.STRATS[S.s].params, dflt = ps.every((k) => S[k] === A.PARAMS[k]);
     $('paramBox').innerHTML = ps.map((k) => { const u = PARAM_UI[k]; return `<label class="ctl"><span class="ctl-l">${u.label}</span><input type="number" data-k="${k}" min="${u.min}" max="${u.max}" step="${u.step}" value="${S[k]}"></label>`; }).join('') +

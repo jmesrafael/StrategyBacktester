@@ -16,20 +16,24 @@
 (function () {
 'use strict';
 
-const COINS = ['SOL', 'ZEC', 'ADA', 'NEAR', 'GALA'];
+// the coins each live bot trades on the VPS (bot-tester/vps.json, Dec 2026); COINS = every coin the page knows
+const COINS = ['SOL', 'ZEC', 'ADA', 'NEAR', 'GALA', 'ARB', 'ETH', 'SUI'];
+const FIVE = COINS.slice(0, 5), BB_COINS = [...FIVE, 'ARB'], IC_COINS = [...FIVE, 'ETH'];
 // app interval → seconds (the fixed timeframes the page offers; below 1h the 2020+ history is too long to download in a browser)
 const TF = { '60': 3600, '120': 7200, '240': 14400, '360': 21600, '480': 28800, '720': 43200, 'D': 86400 };
 const TF_LABEL = { '60': '1h', '120': '2h', '240': '4h', '360': '6h', '480': '8h', '720': '12h', 'D': '1D' };
 
 const STRATS = {
-  bbnt: { name: 'BB-Core · no target', short: 'BB-Core NT', funding: true, params: ['maxBars', 'trendLen'] },
-  bbfx: { name: 'BB-Core · fixed target', short: 'BB-Core FX', funding: true, params: ['targetR', 'maxBars', 'trendLen'] },
-  icore: { name: 'I-Core', short: 'I-Core', funding: false, params: ['kInit', 'kTrail', 'trendLen'] },
-  tcore: { name: 'T-CORE', short: 'T-CORE', funding: false, params: ['tInit', 'tTrail', 'tTrend'] },
-  matrend: { name: 'MA Trend (new)', short: 'MA Trend', funding: false, params: ['maKind', 'maLen', 'mInit', 'mTrail', 'mTrend', 'mLong'] },
+  bbnt: { name: 'BB-Core · no target', short: 'BB-Core NT', funding: true, params: ['v4', 'maxBars', 'trendLen'], coins: BB_COINS },
+  bbfx: { name: 'BB-Core · fixed target', short: 'BB-Core FX', funding: true, params: ['targetR', 'v4', 'maxBars', 'trendLen'], coins: BB_COINS },
+  icore: { name: 'I-Core', short: 'I-Core', funding: false, params: ['kInit', 'kTrail', 'trendLen'], coins: IC_COINS },
+  tcore: { name: 'T-CORE', short: 'T-CORE', funding: false, params: ['tInit', 'tTrail', 'tTrend'], coins: COINS },
+  matrend: { name: 'MA Trend (new)', short: 'MA Trend', funding: false, params: ['maKind', 'maLen', 'mInit', 'mTrail', 'mTrend', 'mLong'], coins: FIVE },
 };
 // MA Trend has its own parameter names (maKind 1 SMA … 4 VWMA … 10 ALMA; mLong 1 = long only) so that its defaults never collide with I-Core's kTrail 7
-const PARAMS = { targetR: 4, maxBars: 48, kInit: 2, kTrail: 7, trendLen: 200, maKind: 1, maLen: 200, mInit: 2, mTrail: 14, mTrend: 200, mLong: 1, tInit: 2, tTrail: 14, tTrend: 200, costs: true };
+// defaults = the rules on the VPS (v3 since Nov 14, 2026; BB-Core also v4 at 1.05x). V4_SIZE = bot-config "tweakSizeMult"
+const V4_SIZE = 1.05;
+const PARAMS = { targetR: 4, v4: 1, maxBars: 42, kInit: 1.75, kTrail: 7, trendLen: 200, maKind: 1, maLen: 200, mInit: 2, mTrail: 14, mTrend: 200, mLong: 1, tInit: 2, tTrail: 14, tTrend: 200, costs: true };
 
 // ---- trades ------------------------------------------------------------------------------------------------------
 // B = closed candles { time, open, high, low, close }, F = funding [[time, rate], …] or null. Returns { trades, open }.
@@ -51,11 +55,12 @@ function coinTrades(strat, coin, B, F, p, iv) {
     r = IC.backtest(B, { kInit: p.kInit, kTrail: p.kTrail, trendLen: p.trendLen, interval: iv, cost });
   } else {
     const BC = g().BBCore;
-    r = BC.backtest(B, { targetR: strat === 'bbfx' ? p.targetR : 0, maxBars: p.maxBars, trendLen: p.trendLen, interval: iv, cost: p.costs ? {} : BC.FREE },
+    r = BC.backtest(B, { targetR: strat === 'bbfx' ? p.targetR : 0, maxBars: p.maxBars, trendLen: p.trendLen, interval: iv, cost: p.costs ? {} : BC.FREE,
+      tweakFrom: p.v4 ? 0 : null, sizeMult: p.v4 ? V4_SIZE : 1 },   // rules v4 needs candle volume
       p.costs && F && F.length ? F : null);
   }
   // tc = the day the trade is credited to: the exit candle's open (the stop is hit inside that candle; same day as the chart's calendar)
-  const trades = r.trades.map((t) => ({ coin, dir: t.dir, t: B[t.i0].time, tExit: B[t.i1].time + iv, tc: B[t.i1].time, R: t.R, why: t.why, bars: t.bars, entry: t.entry, exit: t.exit }));
+  const trades = r.trades.map((t) => ({ coin, dir: t.dir, t: B[t.i0].time, tExit: B[t.i1].time + iv, tc: B[t.i1].time, R: t.R, why: t.why, bars: t.bars, entry: t.entry, exit: t.exit, ...(t.size != null ? { size: t.size } : {}) }));   // size = rules v4 risk multiplier
   let open = null;
   if (r.open) {
     const o = r.open, last = B[B.length - 1], oneR = strat === 'icore' || strat === 'matrend' || strat === 'tcore' ? Math.abs(o.entry - o.stop0) : Math.abs(o.entry - o.stop);
@@ -97,7 +102,7 @@ function stats(T) {
 const yStart = (y) => Date.UTC(y, 0, 1) / 1000;
 const yearOf = (t) => new Date(t * 1000).getUTCFullYear();
 function book(T, m) {
-  const size = (bal) => { const r = Math.max(0, bal) * m.risk; return m.cap > 0 ? Math.min(m.cap, r) : r; };
+  const size = (bal, t) => { const r = Math.max(0, bal) * m.risk * (t.size ?? 1); return m.cap > 0 ? Math.min(m.cap, r) : r; };
   const groups = new Map();
   if (m.mode === 'fresh') for (const t of T) { const y = yearOf(t.tc); if (!groups.has(y)) groups.set(y, []); groups.get(y).push(t); }
   else groups.set(null, T);
@@ -106,12 +111,12 @@ function book(T, m) {
     const from = y == null ? -Infinity : yStart(y), ev = [], risk = new Map();
     let bal = m.start;
     for (const t of list) {
-      if (t.t >= from) ev.push([t.t, 1, t]); else risk.set(t, size(m.start));
+      if (t.t >= from) ev.push([t.t, 1, t]); else risk.set(t, size(m.start, t));
       ev.push([t.tExit, 0, t]);
     }
     ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);   // an exit at the same moment as an entry is booked first
     for (const [, typ, t] of ev) {
-      if (typ === 1) { risk.set(t, m.mode === 'fixed' ? size(m.start) : size(bal)); continue; }
+      if (typ === 1) { risk.set(t, m.mode === 'fixed' ? size(m.start, t) : size(bal, t)); continue; }
       const r = risk.get(t), pnl = t.R * r;
       bal += pnl;
       out.push({ ...t, risk: r, pnl, bal, y: yearOf(t.tc) });
@@ -360,7 +365,7 @@ function simulate(T, o) {
   const ev = [...deps.map((t) => [t, 0, null]), ...periods.map(([t, y, m]) => [t, 2, { y, m }])];
   for (const t of list) { ev.push([t.t, 3, t]); ev.push([t.tExit, 1, t]); }
   ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  const size = (base) => { const r = Math.max(0, base) * o.risk; return o.cap > 0 ? Math.min(o.cap, r) : r; };
+  const size = (base, t) => { const r = Math.max(0, base) * o.risk * (t?.size ?? 1); return o.cap > 0 ? Math.min(o.cap, r) : r; };
   let bal = o.start, put = o.start, pk = o.start, dd = 0, ddAt = null, mBase = o.start, yBase = o.start;
   const risk = new Map(), rows = [], depRows = [], snaps = new Map(), pts = [[from, o.start, o.start, 0]];
   for (const [t, typ, x] of ev) {
@@ -371,7 +376,7 @@ function simulate(T, o) {
       snaps.set(x.y * 100 + x.m, { bal, put, risk: sz });
       continue;
     }
-    if (typ === 3) { risk.set(x, size(o.mode === 'trade' ? bal : o.mode === 'month' ? mBase : o.mode === 'year' ? yBase : put)); continue; }
+    if (typ === 3) { risk.set(x, size(o.mode === 'trade' ? bal : o.mode === 'month' ? mBase : o.mode === 'year' ? yBase : put, x)); continue; }
     const r = risk.get(x), pnl = x.R * r;
     bal += pnl; pk = Math.max(pk, bal);
     const d = pk > 0 ? 1 - bal / pk : 0; if (d > dd) { dd = d; ddAt = x.tExit; }

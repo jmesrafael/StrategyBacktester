@@ -20,7 +20,7 @@ const ICXIndicator = (() => {
   let lastAlertKey = null, toastEl = null, toastTimer = null;
   let calBackdrop = null, calMonth = null;   // performance calendar modal state (calMonth: {y, m} 0-based month)
 
-  const DEFAULTS = { kInit: 2, kTrail: 7, trendLen: 200, costs: true, history: true, notify: true };
+  const DEFAULTS = { rules: 'v3', kInit: 1.75, kTrail: 7, trendLen: 200, costs: true, history: true, notify: true };
   let P = { ...DEFAULTS };
   const C = { long: '#22c55e', short: '#ef5350', tp: 'rgba(34,197,94,', sl: 'rgba(239,83,80,', cloud: '#9575cd', cloudFill: 'rgba(149,117,205,0.08)', sma: '#ffb74d', trail: '#fbbf24' };
 
@@ -39,6 +39,8 @@ const ICXIndicator = (() => {
         ext = dir === 1 ? Math.max(ext, B[i].high) : Math.min(ext, B[i].low);
         const ns = ext - dir * p.kTrail * atr[i];
         if (dir === 1 ? ns > stop : ns < stop) stop = ns;
+        const D = ICore.DEFAULTS, oneR = Math.abs(entry - stop0);   // the engine's profit lock
+        if (D.lockAtR > 0 && dir * (ext - entry) >= D.lockAtR * oneR) { const ls = entry + dir * D.lockToR * oneR; if (dir === 1 ? ls > stop : ls < stop) stop = ls; }
       }
       return { stops: out, best };
     };

@@ -5,7 +5,7 @@
 // • Market data (Binance futures API) and Supabase: never cached here (the
 //   app keeps its own copy in IndexedDB and has an offline sample-data fallback).
 
-const CACHE = 'replay-game-v9';
+const CACHE = 'replay-game-v10';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'js/config.js', 'js/supabase-config.js', 'js/binance.js', 'js/candle-store.js',

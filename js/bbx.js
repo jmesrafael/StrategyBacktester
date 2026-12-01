@@ -10,6 +10,8 @@
 //
 // makeBBX({ noTarget: true }) builds the BB-Core variant: the same entries and mid-band stop, but NO take-profit — a winner runs until
 // the stop or the maxBars time exit (research/bb-core/no-target/RESULTS.md). Two instances are made at the bottom of this file.
+// The BB-Core variant does not use the loop below: its trades come from BBCore.backtest() (js/bbcore-core.js = the bot's lucidio-core.js),
+// so it follows the live rules (v3: bands 1.8, 42 candles, wait after a loss; v4 short filter) and its R is after fees and slippage.
 function makeBBX(opts = {}) {
   const NT = !!opts.noTarget;
   let chart, series, container, canvas, ctx;
@@ -21,13 +23,24 @@ function makeBBX(opts = {}) {
   let lastAlertKey = null, toastEl = null, toastTimer = null;
   let calBackdrop = null, calMonth = null;   // performance calendar modal state (calMonth: {y, m} 0-based month)
 
-  const DEFAULTS = { period: 20, mult: 2, trendLen: 200, targetR: NT ? 0 : 3, maxBars: 48, history: true, notify: true };
+  const DEFAULTS = NT ? { rules: 'v3', period: 20, mult: 1.8, trendLen: 200, targetR: 0, maxBars: 42, v4: true, history: true, notify: true }
+    : { period: 20, mult: 2, trendLen: 200, targetR: 3, maxBars: 48, history: true, notify: true };
   let P = { ...DEFAULTS };
   const C = { long: '#22c55e', short: '#ef5350', tp: 'rgba(34,197,94,', sl: 'rgba(239,83,80,', band: '#42a5f5', sma: '#ffb74d' };
 
   // ---- the rules (pure; also used for testing) ----------------------------
   // candles: closed candles only. Returns { trades, open, setup }.
+  // BB-Core: the bot's engine, reshaped to what this file draws. Rules v4 need volume on every candle; without it they are left off.
+  function botScan(B, p) {
+    const v4 = p.v4 && B.every((c) => Number.isFinite(c.volume));
+    const r = BBCore.backtest(B, { bbLen: p.period, bbMult: p.mult, trendLen: p.trendLen, maxBars: p.maxBars, interval: ivSecs, tweakFrom: v4 ? 0 : null, sizeMult: 1.05 });
+    const last = B[B.length - 1], o = r.open, s = r.setup;
+    return { trades: r.trades.map((t) => ({ ...t, sig: t.i0 - 1 })),
+      open: o ? { ...o, now: last.close, R: o.dir * (last.close - o.entry) / Math.abs(o.entry - o.stop) } : null,
+      setup: s ? { ...s, close: s.sigClose } : null };
+  }
   function scan(B, p) {
+    if (NT) return botScan(B, p);
     const n = B.length, trades = [];
     let atr = null, trPrev = 0, pos = null, pend = null, pendClose = false, sum20 = 0, sum200 = 0;
     const closes = [], trs = [];
@@ -230,7 +243,7 @@ function makeBBX(opts = {}) {
   }
   function updateParams(patch) { Object.assign(P, patch); if (active) compute(lastCandles, ivSecs); }
   function getDefaults() { return { ...DEFAULTS }; }
-  function label_(p) { return `🎯 BB Breakout${NT ? ' (no target)' : ''} ${p.period}/${p.mult}${p.trendLen > 0 ? ' · SMA' + p.trendLen : ''}`; }
+  function label_(p) { return `🎯 ${NT ? 'BB-Core' : 'BB Breakout'} ${p.period}/${p.mult}${p.trendLen > 0 ? ' · SMA' + p.trendLen : ''}${NT && p.v4 ? ' · v4' : ''}`; }
   // short status for the legend: what is happening on the last closed candle
   function status() {
     if (!active || !res) return '';
@@ -254,10 +267,11 @@ function makeBBX(opts = {}) {
           [1, 2, 3, 4, 5].map((v) => `<button type="button" class="bx-rp${p.targetR === v ? ' active' : ''}" data-r="${v}">${v}R</button>`).join('') +
         `</div>`) +
       `<label style="grid-column:1/-1">Exit after (candles, 0=off) <input type="number" class="bx-m" min="0" max="500" value="${p.maxBars}"></label>` +
+      (NT ? `<label style="grid-column:1/-1" class="st-row"><span>Rules v4 (shorts need Intraday Intensity below 0)</span><input type="checkbox" class="bx-v4" ${p.v4 ? 'checked' : ''}></label>` : '') +
       `<label style="grid-column:1/-1" class="st-row"><span>Show past trades</span><input type="checkbox" class="bx-h" ${p.history ? 'checked' : ''}></label>` +
       `<label style="grid-column:1/-1" class="st-row"><span>Alert on a new setup</span><input type="checkbox" class="bx-a" ${p.notify ? 'checked' : ''}></label>` +
       `<div style="grid-column:1/-1;font-size:9px;opacity:.75">` + (NT
-        ? 'Defaults = BB-Core (20 / 2, SMA200, stop at the middle band, NO target, 48 candles): winners run until the stop or the time exit. Built for the 4h chart. Results in R before fees.'
+        ? 'Defaults = BB-Core as on the VPS (20 / 1.8, SMA200, stop at the middle band, NO target, 42 candles, 3-candle wait after a loss, rules v4). The bot\'s own engine, built for the 4h chart. R is after fees and slippage.'
         : 'Defaults = the tested BB Breakout (20 / 2, SMA200, 3R, 48 candles), built for the 4h chart. Results in R before fees.') + `</div>`;
     const num = (sel, key, min) => { cfg.querySelector(sel).onchange = (e) => { const v = parseFloat(e.target.value); onChange({ [key]: isFinite(v) ? Math.max(min, v) : p[key] }); }; };
     num('.bx-n', 'period', 5); num('.bx-k', 'mult', 0.5); num('.bx-t', 'trendLen', 0); num('.bx-m', 'maxBars', 0);
@@ -274,6 +288,7 @@ function makeBBX(opts = {}) {
         onChange({ targetR: v });
       });
     }
+    if (NT) cfg.querySelector('.bx-v4').onchange = (e) => onChange({ v4: e.target.checked });
     cfg.querySelector('.bx-h').onchange = (e) => onChange({ history: e.target.checked });
     cfg.querySelector('.bx-a').onchange = (e) => { onChange({ notify: e.target.checked }); if (e.target.checked && typeof Notification !== 'undefined' && Notification.permission === 'default') { try { Notification.requestPermission(); } catch {} } };
     return cfg;
@@ -300,7 +315,7 @@ function makeBBX(opts = {}) {
   function deepLink() {
     const tf = { 3600: '60', 7200: '120', 14400: '240', 21600: '360', 28800: '480', 43200: '720', 86400: 'D' }[ivSecs] || '240';
     const q = NT ? { s: 'bbnt' } : { s: 'bbfx', targetR: P.targetR };
-    return 'analysis.html#' + new URLSearchParams({ ...q, tf, maxBars: P.maxBars, trendLen: P.trendLen }).toString();
+    return 'analysis.html#' + new URLSearchParams({ ...q, tf, maxBars: P.maxBars, trendLen: P.trendLen, ...(NT ? { v4: P.v4 ? 1 : 0 } : {}) }).toString();
   }
 
   function openCalendar() {

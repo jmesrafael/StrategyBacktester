@@ -108,9 +108,12 @@ const IndicatorManager = (() => {
   }
 
   // ---- instance lifecycle --------------------------------------------------
+  // a BB-Core / I-Core setups indicator saved before rules v3 keeps its look but takes today's rule settings
+  const RULE_KEYS = { bbn: ['rules', 'period', 'mult', 'trendLen', 'maxBars', 'v4'], icx: ['rules', 'kInit', 'kTrail', 'trendLen'] };
+  const currentRules = (type, p) => { if (!RULE_KEYS[type] || !p || p.rules === 'v3') return p; const out = { ...p }; RULE_KEYS[type].forEach((k) => delete out[k]); return out; };
   function materialize(type, params, visible, id) {
     const inst = { id: id != null ? id : idSeq++, type, visible: visible !== false,
-      params: { ...REGISTRY[type].defaults(instances.length), ...params } };
+      params: { ...REGISTRY[type].defaults(instances.length), ...currentRules(type, params) } };
     if (type === 'ma') {
       const h = ChartView.addLineIndicator({ color: inst.params.color, lineWidth: inst.params.lineWidth });
       h.setVisible(inst.visible);

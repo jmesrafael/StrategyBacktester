@@ -1,0 +1,4 @@
+# downloaded MEXC candles and the live-trade export (real account data): local only
+data/
+# run results
+out/

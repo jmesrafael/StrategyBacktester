@@ -1,5 +1,5 @@
 // icx-parity.mjs — proves the 🧭 I-Core setups indicator (js/icx.js) draws exactly the I-Core bot's trades.
-//   node scripts/icx-parity.mjs [path/to/🔴I-Core]
+//   node scripts/icx-parity.mjs [path/to/i-core]
 // 1. js/icore-core.js must be the bot's icore-core.js unchanged (sync-icore-core.mjs --check).
 // 2. For every coin in the bot's data/: the indicator's scan() (run in a browser-like sandbox, with the app's copy of the engine) must
 //    return the same trades as the bot's engine loaded straight from the bot repo — entry, exit, stop, R, reason — and the same open
@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 
 const here = dirname(fileURLToPath(import.meta.url)), app = join(here, '..');
-const bot = process.argv[2] || join(app, '..', '🔴I-Core');
+const bot = process.argv[2] || join(app, '..', 'i-core');
 execFileSync(process.execPath, [join(here, 'sync-icore-core.mjs'), '--check', join(bot, 'icore-core.js')], { stdio: 'inherit' });
 
 const Bot = createRequire(import.meta.url)(join(bot, 'icore-core.js'));

@@ -32,6 +32,11 @@ Raw candle caches (cache-1m, data*, funding) are intentionally not indexed.
 - `candles/binance-futures/1m/*.json` are hard links to `research/orb-universe/data/<COIN>-1m.json` (same data); write them in place, never rename over them.
 - Known bad windows (Binance 1m vs 1h disagree, e.g. 2024-10-28 20:00-22:00 UTC all coins): see `candles/README.md`.
 
+## Bot tester (the real bots on a simulated MEXC)
+
+- `node bot-tester/run.js` runs the actual BB-CORE / I-CORE / T-CORE code with the VPS settings (`bot-tester/vps.json`); `verify` compares it with the live trades. Use it for "what would the bots do"; `intel/` and research engines re-implement the rules (the intel engine has no rules v4). See `bot-tester/README.md`.
+- After a bot repo changes: re-sync the web app engines (`npm run bbcore:sync` / `icore:sync` / `tcore:sync`) and run `node --test bot-tester/test/*.test.js`.
+
 ## Live coins (Nov 12, 2026: DONE on the VPS, do not redo)
 
 - I-CORE: SOL, ZEC, NEAR, ADA, GALA. BB-CORE: those + ARB. T-CORE: SOL, ZEC, NEAR, ADA, GALA, ETH, SUI, ARB. ZEC is back (MEXC cancelled its delisting). ETH and SUI are T-CORE only.

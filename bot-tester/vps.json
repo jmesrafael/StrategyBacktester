@@ -1,0 +1,106 @@
+{
+  "_about": "What the live VPS bots run, as last observed. The tester builds each bot from these settings. Update this file when the VPS changes.",
+  "observed": "2026-12-01",
+  "pool": {
+    "split": { "bbcore": 0.5, "icore": 0.25, "tcore": 0.25 },
+    "rebalanceMonths": [1, 4, 7, 10]
+  },
+  "deployed": {
+    "_about": "Used only with --rules deployed and by verify.",
+    "rulesV3From": "2026-11-14T00:00Z",
+    "sharedSizingFrom": "2026-11-19T22:48Z",
+    "tweakFrom": "2026-11-26T00:00Z",
+    "foreignPositions": [
+      { "bot": "tcore", "coin": "SOL", "dir": -1, "entry": 99.79, "vol": 4, "_note": "I-CORE's old SOL short sitting in T-CORE's MEXC account (Nov 2 account swap); T-CORE logs SOL signals as blocked" }
+    ]
+  },
+  "sources": {
+    "mode, coins, halt": "dashboard heartbeats, 2026-12-01 00:00 UTC (observed)",
+    "bbcore rules v4 on": "dashboard skip events 'rules v4: no short while Intraday Intensity...' on 2026-11-29 and 11-30 (observed)",
+    "bbcore tweakFrom": "ASSUMED: any time after the 2026-11-25 12:00 entry and before 2026-11-29 gives the same trades",
+    "bbcore tweakSizeMult 1.05": "ASSUMED: owner's choice on 2026-11-25; no v4 entry yet to confirm it",
+    "riskTiers, maxRiskUsd 500": "bb-core/RUN-LOG.md 2026-10-29 and bb-trail/apply-tcore-live-patch.js (from notes, not read from the VPS)",
+    "shared sizing": "bb-core/deploy/shared-sizing/README.md; live entries size above 2.5% of own wallet, which agrees",
+    "commits": "bbcore reports c7f6100 (repo head 46b75e5 adds the P button); icore reports ab883db and tcore 'unknown', so their files cannot be identified from the dashboard"
+  },
+  "bots": {
+    "bbcore": {
+      "label": "BB-CORE",
+      "repo": "../../bb-core",
+      "main": "lucidio.js",
+      "core": "lucidio-core.js",
+      "allowEnv": "LUCIDIO_ALLOW_LIVE",
+      "walletName": "lucidio",
+      "config": {
+        "mode": "live",
+        "coins": ["SOL", "ZEC", "NEAR", "ADA", "GALA", "ARB"],
+        "riskPct": 0.025,
+        "riskUsd": 1,
+        "riskTiers": [[0, 0.025], [500, 0.02], [1000, 0.015]],
+        "maxRiskUsd": 500,
+        "maxRiskMult": 1.5,
+        "maxLeverage": 20,
+        "haltAtR": -39,
+        "maxEntryDelaySec": 900,
+        "wakeDelaySec": 2,
+        "heartbeatUrl": "",
+        "startBalance": 100,
+        "ledgerSync": false,
+        "ledgerWalletSync": false,
+        "tweakFrom": "2026-11-26T00:00Z",
+        "tweakSizeMult": 1.05
+      }
+    },
+    "icore": {
+      "label": "I-CORE",
+      "repo": "../../i-core",
+      "main": "icore.js",
+      "core": "icore-core.js",
+      "allowEnv": "ICORE_ALLOW_LIVE",
+      "walletName": "icore",
+      "config": {
+        "mode": "live",
+        "coins": ["SOL", "ZEC", "NEAR", "ADA", "GALA", "ETH"],
+        "riskPct": 0.025,
+        "riskUsd": 1,
+        "riskTiers": [[0, 0.025], [500, 0.02], [1000, 0.015]],
+        "maxRiskUsd": 500,
+        "maxRiskMult": 1.5,
+        "maxLeverage": 20,
+        "haltAtR": -35,
+        "maxEntryDelaySec": 900,
+        "wakeDelaySec": 2,
+        "heartbeatUrl": "",
+        "startBalance": 100,
+        "ledgerSync": false,
+        "ledgerWalletSync": false
+      }
+    },
+    "tcore": {
+      "label": "T-CORE",
+      "repo": "../bb-trail",
+      "livePatch": "apply-tcore-live-patch.js",
+      "main": "icore.js",
+      "core": "icore-core.js",
+      "allowEnv": "ICORE_ALLOW_LIVE",
+      "walletName": "tcore",
+      "config": {
+        "mode": "live",
+        "coins": ["SOL", "ZEC", "NEAR", "ADA", "GALA", "ETH", "SUI", "ARB"],
+        "riskPct": 0.025,
+        "riskUsd": 1,
+        "riskTiers": [[0, 0.025], [500, 0.02], [1000, 0.015]],
+        "maxRiskUsd": 500,
+        "maxRiskMult": 1.5,
+        "maxLeverage": 20,
+        "haltAtR": -45,
+        "maxEntryDelaySec": 900,
+        "wakeDelaySec": 2,
+        "heartbeatUrl": "",
+        "startBalance": 100,
+        "ledgerSync": false,
+        "ledgerWalletSync": false
+      }
+    }
+  }
+}
