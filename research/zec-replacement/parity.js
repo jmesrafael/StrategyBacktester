@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const H = path.join(__dirname, '..', 'strat-hunt-nov6'), SB = path.join(__dirname, '..', '..', '..');
 const { run } = require(path.join(H, 'engine.js')), { S, makeCtx, exitOf } = require(path.join(H, 'strategies.js'));
-const CORES = { 'BB-CORE': [require(path.join(SB, '🔴BB-Core', 'lucidio-core.js')), 'BBX'], 'I-CORE': [require(path.join(SB, '🔴I-Core', 'icore-core.js')), 'P7'], 'T-CORE': [require(path.join(SB, '🔴StrategyBacktester', 'bb-trail', 'icore-core.js')), 'P14'] };
+const CORES = { 'BB-CORE': [require(path.join(SB, 'Bots/BB-Core', 'lucidio-core.js')), 'BBX'], 'I-CORE': [require(path.join(SB, 'Bots/I-Core', 'icore-core.js')), 'P7'], 'T-CORE': [require(path.join(SB, 'Bots', 'T-Core', 'icore-core.js')), 'P14'] };
 const ZERO = { fee: 0, slip: 0 }, coins = process.argv.slice(2).length ? process.argv.slice(2) : ['ZEC', 'ETH', 'BTC', 'DOGE', 'XRP', 'SOL'];
 let bad = 0;
 for (const coin of coins) {

@@ -3,11 +3,11 @@
 # Code and installers only: no data, state, keys or env files. Fails if a secret-like string, a key file or a CRLF in a script is found.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-ROOT="$(cd .. && pwd)"; STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
+ROOT="$(cd .. && pwd)"; BOT1H="$ROOT/../Bots/Paper/BB-1H"; STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
 BOT_FILES=(lucidio.js lucidio-core.js realpaper.js mexc.js live.js config.js envfile.js telegram.js journal.js dashboard-push.js ledger-sync.js keyinfo.js paper-vs-backtest.js bot-config.json README-1H.md deploy-1h/install-1h-paper.sh deploy-1h/status.sh deploy-1h/lucidio-1h.service)
 REC_FILES=(recorder.js regime.js bookstats.js archive.js mexcpub.js push.js regime-history.js README.md deploy/install-recorder.sh deploy/lucidio-recorder.service deploy/status.sh deploy/vps-check.sh deploy/add-swap.sh)
 mkdir -p "$STAGE/bb-core-1h" "$STAGE/lucidio-recorder"
-for f in "${BOT_FILES[@]}"; do mkdir -p "$STAGE/bb-core-1h/$(dirname "$f")"; cp "$ROOT/bb-core-1h/$f" "$STAGE/bb-core-1h/$f"; done
+for f in "${BOT_FILES[@]}"; do mkdir -p "$STAGE/bb-core-1h/$(dirname "$f")"; cp "$BOT1H/$f" "$STAGE/bb-core-1h/$f"; done
 for f in "${REC_FILES[@]}"; do mkdir -p "$STAGE/lucidio-recorder/$(dirname "$f")"; cp "$ROOT/lucidio-recorder/$f" "$STAGE/lucidio-recorder/$f"; done
 cp install-lab.sh "$STAGE/install-lab.sh"
 find "$STAGE" -name '*.sh' -exec sed -i 's/\r$//' {} +

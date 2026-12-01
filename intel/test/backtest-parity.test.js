@@ -1,9 +1,9 @@
 // Parity: the unified engine must reproduce each bot's own backtest trade for trade (same entries, exits, reasons and R).
-// Needs the bot repos beside this one (../../bb-core, ../../i-core, ../bb-trail). A missing repo skips that bot's test, it does not fail.
+// Needs the bot repos beside this one (../../Bots/BB-Core, I-Core, T-Core). A missing repo skips that bot's test, it does not fail.
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), path = require('path');
 const E = require('../engines/backtest/engine'), S = require('../engines/backtest/strategies'), M = require('../lib/market');
-const CORES = { bbcore: path.join(__dirname, '../../../bb-core/lucidio-core.js'), icore: path.join(__dirname, '../../../i-core/icore-core.js'), tcore: path.join(__dirname, '../../bb-trail/icore-core.js') };
+const CORES = { bbcore: path.join(__dirname, '../../../Bots/BB-Core/lucidio-core.js'), icore: path.join(__dirname, '../../../Bots/I-Core/icore-core.js'), tcore: path.join(__dirname, '../../../Bots/T-Core/icore-core.js') };
 const COINS = ['SOL', 'ZEC', 'NEAR', 'ADA', 'GALA'];
 let marketOk = true; try { M.bars('BTC', '4h'); } catch (e) { marketOk = false; }
 for (const bot of Object.keys(CORES)) for (const ver of ['v3', 'legacy']) {

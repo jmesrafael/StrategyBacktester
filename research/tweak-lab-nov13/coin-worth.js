@@ -9,8 +9,8 @@ const path = require('path'), fs = require('fs');
 const { load, LINEUP, START, END } = require('./lab.js');
 const ROOT = path.join(__dirname, '..', '..', '..');
 const CASES = [
-  { bot: 'I-CORE', coin: 'ETH', core: require(path.join(ROOT, '🔴I-Core', 'icore-core.js')), base: LINEUP['I-CORE'] },
-  { bot: 'T-CORE', coin: 'BNB', core: require(path.join(ROOT, '🔴StrategyBacktester', 'bb-trail', 'icore-core.js')), base: LINEUP['T-CORE'] },
+  { bot: 'I-CORE', coin: 'ETH', core: require(path.join(ROOT, 'Bots/I-Core', 'icore-core.js')), base: LINEUP['I-CORE'] },
+  { bot: 'T-CORE', coin: 'BNB', core: require(path.join(ROOT, 'Bots', 'T-Core', 'icore-core.js')), base: LINEUP['T-CORE'] },
 ];
 const f = (v, d = 0) => (v >= 0 ? '+' : '') + v.toFixed(d), pc = (v) => (v * 100).toFixed(0) + '%', sum = (a) => a.reduce((s, v) => s + v, 0);
 const ym = (t) => new Date(t * 1000).toISOString().slice(0, 7), yr = (t) => ym(t).slice(0, 4);

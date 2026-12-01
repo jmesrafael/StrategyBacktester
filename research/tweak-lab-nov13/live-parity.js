@@ -7,9 +7,9 @@ const path = require('path');
 const { load, tradesOf, LINEUP, START, END } = require('./lab.js');
 const ROOT = path.join(__dirname, '..', '..', '..');
 const BOTS = {
-  'BB-CORE': { core: path.join(ROOT, '🔴BB-Core', 'lucidio-core.js'), ch: { bb: { sigma: 1.8 }, maxBars: 42, cooldown: 3 }, extra: [], run: (core, B, F) => core.backtest(B, {}, F).trades },
-  'I-CORE': { core: path.join(ROOT, '🔴I-Core', 'icore-core.js'), ch: { kInit: 1.75, beR: 4, beLock: 1 }, extra: ['ETH'], run: (core, B) => core.backtest(B, {}).trades },
-  'T-CORE': { core: path.join(ROOT, '🔴StrategyBacktester', 'bb-trail', 'icore-core.js'), ch: { bb: { len: 30 }, staleBars: 48, staleR: 1 }, extra: ['BNB'], run: (core, B) => core.backtest(B, {}).trades },
+  'BB-CORE': { core: path.join(ROOT, 'Bots/BB-Core', 'lucidio-core.js'), ch: { bb: { sigma: 1.8 }, maxBars: 42, cooldown: 3 }, extra: [], run: (core, B, F) => core.backtest(B, {}, F).trades },
+  'I-CORE': { core: path.join(ROOT, 'Bots/I-Core', 'icore-core.js'), ch: { kInit: 1.75, beR: 4, beLock: 1 }, extra: ['ETH'], run: (core, B) => core.backtest(B, {}).trades },
+  'T-CORE': { core: path.join(ROOT, 'Bots', 'T-Core', 'icore-core.js'), ch: { bb: { len: 30 }, staleBars: 48, staleR: 1 }, extra: ['BNB'], run: (core, B) => core.backtest(B, {}).trades },
 };
 let bad = 0;
 for (const bot of process.argv[2] ? [process.argv[2]] : Object.keys(BOTS)) {

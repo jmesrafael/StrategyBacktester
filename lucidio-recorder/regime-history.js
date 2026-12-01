@@ -8,7 +8,9 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const { coinRegime, marketRegime, MIN_CANDLES, STATES } = require('./regime.js');
-const { backtest } = require('../bb-core-1h/lucidio-core.js');
+// the VPS bundle puts bb-core-1h/ beside this folder; on the PC the 1h bot is in the tricore-bot folder (Bots/Paper/BB-1H)
+const CORE = ['../bb-core-1h', '../../Bots/Paper/BB-1H'].map((d) => path.join(__dirname, d, 'lucidio-core.js')).find((f) => fs.existsSync(f));
+const { backtest } = require(CORE || '../bb-core-1h/lucidio-core.js');
 
 const COINS = ['SOL', 'ZEC', 'NEAR', 'ADA', 'GALA'];
 const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null), r = (v, d = 3) => (v == null ? null : +v.toFixed(d));

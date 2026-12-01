@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const HUNT = path.join(__dirname, '..', 'strat-hunt-nov6');
 const { run } = require(path.join(HUNT, 'engine.js')), { S, makeCtx, exitOf } = require(path.join(HUNT, 'strategies.js'));
 const DATA = path.join(__dirname, '..', 'indicator-top10');
-const FUND = [path.join(__dirname, '..', '..', '..', '🔴BB-Core', 'data', 'funding'), path.join(DATA, 'funding')];
+const FUND = [path.join(__dirname, '..', '..', '..', 'Bots/BB-Core', 'data', 'funding'), path.join(DATA, 'funding')];
 const COINS = ['ETH', 'SOL', 'ZEC', 'NEAR', 'ADA', 'GALA'];
 const BOTS = { 'BB-CORE': ['bb-core', 'BBX'], 'I-CORE': ['i-core', 'P7'], 'T-CORE': ['bb-trail', 'P14'] };
 const RISK = 0.01; // % columns = R x 1% risk, not compounded

@@ -4,11 +4,11 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..', '..');
-const bb = require(path.join(ROOT, '🔴BB-Core', 'lucidio-core.js'));
+const bb = require(path.join(ROOT, 'Bots/BB-Core', 'lucidio-core.js'));
 const coins = ['SOL', 'ZEC', 'NEAR', 'ADA', 'GALA'], other = ['AVAX', 'BNB', 'DOGE', 'ETH', 'LINK', 'LTC', 'XRP'];
 const load = (f) => JSON.parse(fs.readFileSync(f)).map((r) => ({ time: r[0], open: r[1], high: r[2], low: r[3], close: r[4] }));
 const fund = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : null);
-const D = {}; for (const c of coins) D[c] = { B: load(path.join(ROOT, '🔴BB-Core', 'data', c + '.json')), F: fund(path.join(ROOT, '🔴BB-Core', 'data', 'funding', c + '.json')) };
+const D = {}; for (const c of coins) D[c] = { B: load(path.join(ROOT, 'Bots/BB-Core', 'data', c + '.json')), F: fund(path.join(ROOT, 'Bots/BB-Core', 'data', 'funding', c + '.json')) };
 const mode = process.argv[2] || 'no-target', targetR = mode === 'target4' ? 4 : 0;
 const HOLD = [12, 24, 36, 48, 60, 72, 96, 120, 144, 180, 240, 360, 0];
 const yearOf = (t) => new Date(t.tExit * 1000).getUTCFullYear();
@@ -46,5 +46,5 @@ for (const r of rows) console.log(String(r.maxBars || 'none').padStart(7) + '  '
 const half = (r, lo, hi) => Object.entries(r.byY).filter(([y]) => +y >= lo && +y <= hi).reduce((a, [, v]) => a + v, 0);
 console.log('\nsplit: R in 2020-2023 | R in 2024-2026'); for (const r of rows) console.log(String(r.maxBars || 'none').padStart(7) + '  ' + f(half(r, 2020, 2023)).padStart(8) + ' | ' + f(half(r, 2024, 2026)).padStart(8));
 // the seven coins never used to design the bots (no funding data for them: applied equally)
-const O = {}; for (const c of other) { const p = path.join(ROOT, '🔴BB-Core', 'data', c + '.json'); if (fs.existsSync(p)) O[c] = load(p); }
+const O = {}; for (const c of other) { const p = path.join(ROOT, 'Bots/BB-Core', 'data', c + '.json'); if (fs.existsSync(p)) O[c] = load(p); }
 if (Object.keys(O).length) { console.log(`\nunseen coins (${Object.keys(O).join(', ')}), total R, no funding:`); for (const mb of HOLD) { let s = 0, n = 0; for (const c of Object.keys(O)) { const t = bb.backtest(O[c], { targetR, maxBars: mb }, null).trades; s += t.reduce((a, x) => a + x.R, 0); n += t.length; } console.log(String(mb || 'none').padStart(7) + `  ${n} trades  ${f(s)}R`); } }

@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 const require = createRequire(import.meta.url);
 const app = join(dirname(fileURLToPath(import.meta.url)), '..'), STRAT = join(app, '..');
 const pick = (...n) => { for (const d of n) if (existsSync(join(STRAT, d))) return join(STRAT, d); throw new Error('folder not found: ' + n.join(' / ')); };
-const BBDIR = pick('bb-core', '🔴BB-Core'), ICDIR = pick('i-core', '🔴I-Core');
+const BBDIR = pick('Bots/BB-Core', 'bb-core'), ICDIR = pick('Bots/I-Core', 'i-core');
 globalThis.BBCore = require(join(BBDIR, 'lucidio-core.js'));
 globalThis.ICore = require(join(ICDIR, 'icore-core.js'));
 const A = require(join(app, 'js', 'analysis-core.js'));

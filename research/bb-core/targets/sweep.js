@@ -4,10 +4,10 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..', '..');
-const bb = require(path.join(ROOT, '🔴BB-Core', 'lucidio-core.js'));
+const bb = require(path.join(ROOT, 'Bots/BB-Core', 'lucidio-core.js'));
 const coins = ['SOL', 'ZEC', 'NEAR', 'ADA', 'GALA'];
 const load = (f) => JSON.parse(fs.readFileSync(f)).map((r) => ({ time: r[0], open: r[1], high: r[2], low: r[3], close: r[4] }));
-const D = {}; for (const c of coins) D[c] = { B: load(path.join(ROOT, '🔴BB-Core', 'data', c + '.json')), F: JSON.parse(fs.readFileSync(path.join(ROOT, '🔴BB-Core', 'data', 'funding', c + '.json'))) };
+const D = {}; for (const c of coins) D[c] = { B: load(path.join(ROOT, 'Bots/BB-Core', 'data', c + '.json')), F: JSON.parse(fs.readFileSync(path.join(ROOT, 'Bots/BB-Core', 'data', 'funding', c + '.json'))) };
 const TARGETS = [1.5, 2, 3, 4, 5, 6, 8, 0], HOLDS = [24, 36, 48, 72, 96];
 const yearOf = (t) => new Date(t.tExit * 1000).getUTCFullYear();
 function run(targetR, maxBars) {

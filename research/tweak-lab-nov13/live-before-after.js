@@ -6,9 +6,9 @@ const path = require('path');
 const { load, measure, LINEUP, START, END } = require('./lab.js');
 const ROOT = path.join(__dirname, '..', '..', '..');
 const BOTS = {
-  'BB-CORE': { core: require(path.join(ROOT, '🔴BB-Core', 'lucidio-core.js')), add: [], run: (core, B, cfg) => core.backtest(B, cfg, null).trades },
-  'I-CORE': { core: require(path.join(ROOT, '🔴I-Core', 'icore-core.js')), add: ['ETH'], run: (core, B, cfg) => core.backtest(B, cfg).trades },
-  'T-CORE': { core: require(path.join(ROOT, '🔴StrategyBacktester', 'bb-trail', 'icore-core.js')), add: ['BNB'], run: (core, B, cfg) => core.backtest(B, cfg).trades },
+  'BB-CORE': { core: require(path.join(ROOT, 'Bots/BB-Core', 'lucidio-core.js')), add: [], run: (core, B, cfg) => core.backtest(B, cfg, null).trades },
+  'I-CORE': { core: require(path.join(ROOT, 'Bots/I-Core', 'icore-core.js')), add: ['ETH'], run: (core, B, cfg) => core.backtest(B, cfg).trades },
+  'T-CORE': { core: require(path.join(ROOT, 'Bots', 'T-Core', 'icore-core.js')), add: ['BNB'], run: (core, B, cfg) => core.backtest(B, cfg).trades },
 };
 const f = (v) => (v >= 0 ? '+' : '') + v.toFixed(0), pc = (v) => (v * 100).toFixed(0) + '%';
 const L = (m) => `${f(m.R).padStart(6)}R  drop ${m.dd.toFixed(1).padStart(5)}R  streak ${String(m.ls).padStart(2)}  losing months ${pc(m.loseM)}  win ${pc(m.wr)}  yrs ${m.yrsUp}/7 worst ${f(m.worstYr)}`;

@@ -15,9 +15,9 @@ const path = require('path'), fs = require('fs');
 const { load, START, END } = require(path.join(__dirname, '..', 'tweak-lab-nov13', 'lab.js'));
 const ROOT = path.join(__dirname, '..', '..', '..');
 const BOTS = [
-  { name: 'BB-CORE', w: 0.5, core: require(path.join(ROOT, '🔴BB-Core', 'lucidio-core.js')), coins: ['SOL', 'ZEC', 'NEAR', 'ADA', 'GALA', 'ARB'], run: (c, B) => c.backtest(B, {}, null).trades },
-  { name: 'I-CORE', w: 0.25, core: require(path.join(ROOT, '🔴I-Core', 'icore-core.js')), coins: ['SOL', 'ZEC', 'NEAR', 'ADA', 'GALA', 'ETH'], run: (c, B) => c.backtest(B, {}).trades },
-  { name: 'T-CORE', w: 0.25, core: require(path.join(ROOT, '🔴StrategyBacktester', 'bb-trail', 'icore-core.js')), coins: ['SOL', 'ZEC', 'NEAR', 'ADA', 'GALA', 'ETH', 'SUI', 'ARB'], run: (c, B) => c.backtest(B, {}).trades },
+  { name: 'BB-CORE', w: 0.5, core: require(path.join(ROOT, 'Bots/BB-Core', 'lucidio-core.js')), coins: ['SOL', 'ZEC', 'NEAR', 'ADA', 'GALA', 'ARB'], run: (c, B) => c.backtest(B, {}, null).trades },
+  { name: 'I-CORE', w: 0.25, core: require(path.join(ROOT, 'Bots/I-Core', 'icore-core.js')), coins: ['SOL', 'ZEC', 'NEAR', 'ADA', 'GALA', 'ETH'], run: (c, B) => c.backtest(B, {}).trades },
+  { name: 'T-CORE', w: 0.25, core: require(path.join(ROOT, 'Bots', 'T-Core', 'icore-core.js')), coins: ['SOL', 'ZEC', 'NEAR', 'ADA', 'GALA', 'ETH', 'SUI', 'ARB'], run: (c, B) => c.backtest(B, {}).trades },
 ];
 const W = BOTS.map((b) => b.w), RISK = 0.025, FEE = 0.2, SPLIT = Date.UTC(2023, 0, 1) / 1000, MAXLEV = 20;
 const TR = BOTS.flatMap((b, k) => b.coins.flatMap((c) => b.run(b.core, load(c).B).map((t) => {

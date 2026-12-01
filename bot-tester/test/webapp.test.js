@@ -5,7 +5,7 @@ const test = require('node:test'), assert = require('node:assert/strict'), fs = 
 const D = require('../lib/data.js');
 const APP = path.join(__dirname, '..', '..'), BOTS = path.join(APP, '..');
 const vps = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'vps.json'), 'utf8'));
-const SOURCES = { 'bbcore-core.js': path.join(BOTS, 'bb-core', 'lucidio-core.js'), 'icore-core.js': path.join(BOTS, 'i-core', 'icore-core.js'), 'tcore-core.js': path.join(APP, 'bb-trail', 'icore-core.js') };
+const SOURCES = { 'bbcore-core.js': path.join(BOTS, 'Bots', 'BB-Core', 'lucidio-core.js'), 'icore-core.js': path.join(BOTS, 'Bots', 'I-Core', 'icore-core.js'), 'tcore-core.js': path.join(BOTS, 'Bots', 'T-Core', 'icore-core.js') };
 
 // the app's scripts as a browser loads them
 function browser(files) {
