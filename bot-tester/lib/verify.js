@@ -15,7 +15,7 @@ function load(file = FILE) {
   });
 }
 
-async function main(vps, { from = vps.deployed.rulesV3From, file } = {}) {
+async function main(vps, { from = vps.deployed.rulesV3From, file, quiet = false } = {}) {
   const live = load(file), start = E.sec(from) + (E.sec(from) % IV === 0 ? IV : 0);
   const entries = live.filter((x) => x.type === 'entry'), exits = new Map(live.filter((x) => x.type === 'exit').map((x) => [x.key, x]));
   const names = Object.keys(vps.bots);
@@ -32,8 +32,8 @@ async function main(vps, { from = vps.deployed.rulesV3From, file } = {}) {
   const dir = path.join(HERE, 'out', 'verify');
   REP.write(res, dir);
   fs.writeFileSync(path.join(dir, 'verify.md'), md);
-  process.stdout.write(md + `\nSaved to ${path.join(dir, 'verify.md')}\n`);
-  return out;
+  if (!quiet) process.stdout.write(md + `\nSaved to ${path.join(dir, 'verify.md')}\n`);
+  return { ...out, bots: res.bots, from: start, to: res.to };
 }
 
 function compare(res, live, start) {

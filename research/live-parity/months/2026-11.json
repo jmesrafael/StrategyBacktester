@@ -1,0 +1,145 @@
+{
+ "month": "2026-11",
+ "replayFrom": "2026-11-14",
+ "replayTo": "2026-11-30",
+ "complete": true,
+ "bots": {
+  "bbcore": {
+   "replayOnlyExits": 0,
+   "entries": 10,
+   "sameEntries": 10,
+   "replayOnly": 0,
+   "exits": 11,
+   "sameExits": 10,
+   "pairs": 11,
+   "liveR": 7.337410000000001,
+   "replayR": 8.126063386936668,
+   "winLive": 7.337410000000001,
+   "winReplayTrades": 11,
+   "winReplay": 8.126063386936668,
+   "mismatches": [
+    "exit SOL 2026-11-17: live target +3.55R, replay time +4.28R"
+   ]
+  },
+  "icore": {
+   "replayOnlyExits": 1,
+   "entries": 4,
+   "sameEntries": 4,
+   "replayOnly": 0,
+   "exits": 3,
+   "sameExits": 3,
+   "pairs": 3,
+   "liveR": 6.43598,
+   "replayR": 6.451649673403066,
+   "winLive": 6.43598,
+   "winReplayTrades": 4,
+   "winReplay": 12.894416031938999,
+   "mismatches": [
+    "exit SOL 2026-11-23: replay closed it (stop +6.44R), live has no exit"
+   ]
+  },
+  "tcore": {
+   "replayOnlyExits": 0,
+   "entries": 2,
+   "sameEntries": 2,
+   "replayOnly": 0,
+   "exits": 1,
+   "sameExits": 1,
+   "pairs": 1,
+   "liveR": 0.91139,
+   "replayR": 0.899309655943168,
+   "winLive": 0.91139,
+   "winReplayTrades": 1,
+   "winReplay": 0.899309655943168,
+   "mismatches": []
+  }
+ },
+ "monthOdds": {
+  "bbcore": {
+   "n": 22,
+   "R": 10.34863,
+   "below": 0.60266,
+   "p5": -8.346699999999998,
+   "p50": 7.274089999999999,
+   "p95": 33.69315
+  },
+  "icore": {
+   "n": 6,
+   "R": 3.24178,
+   "below": 0.613,
+   "p5": -6.094989999999999,
+   "p50": 1.1436800000000011,
+   "p95": 28.68724
+  },
+  "tcore": {
+   "n": 4,
+   "R": -2.2091100000000004,
+   "below": 0.3072,
+   "p5": -4.11403,
+   "p50": -0.5967199999999998,
+   "p95": 22.734199999999998
+  },
+  "total": {
+   "n": 32,
+   "R": 11.381299999999998,
+   "below": 0.47644,
+   "p5": -9.270380000000003,
+   "p50": 12.400970000000001,
+   "p95": 62.39366
+  }
+ },
+ "sinceStart": {
+  "bbcore": {
+   "n": 27,
+   "R": 5.199329999999998,
+   "below": 0.3746,
+   "p5": -8.38889,
+   "p50": 9.252510000000001,
+   "p95": 38.08752
+  },
+  "icore": {
+   "n": 6,
+   "R": 3.24178,
+   "below": 0.61634,
+   "p5": -6.110869999999999,
+   "p50": 1.0936200000000003,
+   "p95": 28.76912
+  },
+  "tcore": {
+   "n": 4,
+   "R": -2.2091100000000004,
+   "below": 0.30676,
+   "p5": -4.1164499999999995,
+   "p50": -0.6080500000000001,
+   "p95": 21.65102
+  },
+  "total": {
+   "n": 37,
+   "R": 6.232000000000001,
+   "below": 0.31138,
+   "p5": -9.04525,
+   "p50": 14.542510000000004,
+   "p95": 65.82609
+  }
+ },
+ "usd": {
+  "bbcore": {
+   "trades": 22,
+   "usd": 50.87,
+   "fees": -4.53,
+   "funding": 0.53
+  },
+  "icore": {
+   "trades": 6,
+   "usd": 9.37,
+   "fees": -0.25,
+   "funding": 0.06
+  },
+  "tcore": {
+   "trades": 4,
+   "usd": -4.61,
+   "fees": -0.38,
+   "funding": -0.09
+  }
+ }
+}

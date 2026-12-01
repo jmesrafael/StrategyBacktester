@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "js/bbx.js": {
-    "mtime": 1793664234.6174078,
-    "seen": 1796083627.3399894,
-    "ast_hash": "e3c128cc41c36df59b07c2ee4daeddac",
+    "mtime": 1796085412.3520367,
+    "seen": 1796091065.772883,
+    "ast_hash": "ac47ea1eea702b8ce4cb0f738b268e19",
     "semantic_hash": ""
   },
   "js/binance.js": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "js/indicators-ui.js": {
-    "mtime": 1793664234.6367342,
-    "seen": 1796083627.3399894,
-    "ast_hash": "bff0b2f75f2d72734ee3a1d090df9091",
+    "mtime": 1796085412.3520367,
+    "seen": 1796091065.772883,
+    "ast_hash": "660384ddd8b982a1735900dd026d1d53",
     "semantic_hash": ""
   },
   "js/indicators.js": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1793664234.6457505,
-    "seen": 1796083627.3399894,
-    "ast_hash": "1533b07c0190abffe570d3e0d76bf8a9",
+    "mtime": 1796085412.3487096,
+    "seen": 1796091065.7866964,
+    "ast_hash": "b473e0a86d5aa4c2268ee13caaa2f573",
     "semantic_hash": ""
   },
   "research/bb-core-v2/after-loss.js": {
@@ -3330,9 +3330,9 @@
     "semantic_hash": ""
   },
   "sw.js": {
-    "mtime": 1794204408.3624828,
-    "seen": 1796083627.3438857,
-    "ast_hash": "29c1f7f20bd7fedde1d17e1448a446a3",
+    "mtime": 1796085412.353036,
+    "seen": 1796091065.9362388,
+    "ast_hash": "c5e12fd5b1ce614ad1f3f010fb508356",
     "semantic_hash": ""
   },
   "PDF/How Lucidio Works - guide for friends.html": {
@@ -3348,9 +3348,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1793854513.1166236,
-    "seen": 1796083627.3438857,
-    "ast_hash": "da4fe313d29e1e0e27c52921240cd8b5",
+    "mtime": 1796085412.353036,
+    "seen": 1796091065.9373186,
+    "ast_hash": "f245f0630b238ffd395438ad41febf12",
     "semantic_hash": ""
   },
   "research/bb-core-v2/BIMONTHLY-2.5.md": {
@@ -4674,33 +4674,33 @@
     "semantic_hash": ""
   },
   "js/analysis-core.js": {
-    "mtime": 1794204408.2246983,
-    "seen": 1796083627.3399894,
-    "ast_hash": "7d30a45c73f39857d6df0437f2ed7774",
+    "mtime": 1796085412.3500392,
+    "seen": 1796091065.772883,
+    "ast_hash": "7995caba5b1a56955ba0e5b0f6099b4d",
     "semantic_hash": ""
   },
   "js/analysis.js": {
-    "mtime": 1794204408.228332,
-    "seen": 1796083627.3399894,
-    "ast_hash": "f1368c25ef7061018abf2efa9a01bb41",
+    "mtime": 1796086085.3675256,
+    "seen": 1796091065.772883,
+    "ast_hash": "b0fb6f017a5bae6a8384073d28326e43",
     "semantic_hash": ""
   },
   "js/bbcore-core.js": {
-    "mtime": 1793664234.6104946,
-    "seen": 1796083627.3399894,
-    "ast_hash": "1e531126704ee31de44d3d4ce5b59fa1",
+    "mtime": 1796085412.430111,
+    "seen": 1796091065.772883,
+    "ast_hash": "457bf26cdd19a278e3ae929744ee437a",
     "semantic_hash": ""
   },
   "js/icore-core.js": {
-    "mtime": 1793230725.442253,
-    "seen": 1796083627.3399894,
-    "ast_hash": "d02f12c778448e8581c566b3ee046ad2",
+    "mtime": 1796085412.5557218,
+    "seen": 1796091065.772883,
+    "ast_hash": "dcc5ea63791ca3f822372b8612c36ca0",
     "semantic_hash": ""
   },
   "js/icx.js": {
-    "mtime": 1793664234.635715,
-    "seen": 1796083627.3399894,
-    "ast_hash": "561c2a32e987881d9642bbcd9c28ec7f",
+    "mtime": 1796085412.3520367,
+    "seen": 1796091065.772883,
+    "ast_hash": "6283b562bc2bd7e765407dfd8bc81e67",
     "semantic_hash": ""
   },
   "report-index/hook_guard.py": {
@@ -4872,15 +4872,15 @@
     "semantic_hash": ""
   },
   "scripts/analysis-check.mjs": {
-    "mtime": 1793664234.7267716,
-    "seen": 1796083627.3438857,
-    "ast_hash": "5e983e1d6ec66a8bd8808b029102008c",
+    "mtime": 1796085470.641313,
+    "seen": 1796091065.923087,
+    "ast_hash": "c11769fcf7975abd58fe5d48654db920",
     "semantic_hash": ""
   },
   "scripts/icx-parity.mjs": {
-    "mtime": 1793230725.510405,
-    "seen": 1796083627.3438857,
-    "ast_hash": "63fcb6166e061b19dd2bf8ed386f96bf",
+    "mtime": 1796085412.3487096,
+    "seen": 1796091065.923087,
+    "ast_hash": "15138e19458c21ca9525d9b61259e360",
     "semantic_hash": ""
   },
   "scripts/sim-check.mjs": {
@@ -4890,21 +4890,21 @@
     "semantic_hash": ""
   },
   "scripts/sync-bbcore-core.mjs": {
-    "mtime": 1793664234.7288015,
-    "seen": 1796083627.3438857,
-    "ast_hash": "33424a19086acfad4b7e00cd2b68922c",
+    "mtime": 1796085412.3472803,
+    "seen": 1796091065.934734,
+    "ast_hash": "320e05284c5a5fd5697090bbcf6f60ef",
     "semantic_hash": ""
   },
   "scripts/sync-icore-core.mjs": {
-    "mtime": 1793230725.510405,
-    "seen": 1796083627.3438857,
-    "ast_hash": "dcddbed23f077e21a1dd8723c67fe253",
+    "mtime": 1796085412.3487096,
+    "seen": 1796091065.934734,
+    "ast_hash": "b8fa5444bf65d260243b8b42b43610ac",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1794808191.9772944,
-    "seen": 1796083627.3438857,
-    "ast_hash": "a924dbaf1a290ea01b1497959db7b732",
+    "mtime": 1796086123.9259324,
+    "seen": 1796091065.9368167,
+    "ast_hash": "581ef1540d8376451479cf091f9e1dc5",
     "semantic_hash": ""
   },
   "TRADING_MATH.txt": {
@@ -4920,15 +4920,15 @@
     "semantic_hash": ""
   },
   "analysis.html": {
-    "mtime": 1794204408.20778,
-    "seen": 1796083627.3438857,
-    "ast_hash": "da70ccb2b170530b010029f2206c35c0",
+    "mtime": 1796085412.351041,
+    "seen": 1796091065.9373186,
+    "ast_hash": "a5f7854791d289f83b45c30968df02ef",
     "semantic_hash": ""
   },
   "report-index/INDEX.md": {
-    "mtime": 1796083305.1509495,
-    "seen": 1796083627.3438857,
-    "ast_hash": "7f1f4f3c9dfd2da38b9fb6f1ad191850",
+    "mtime": 1796083824.7333193,
+    "seen": 1796091065.9523556,
+    "ast_hash": "b4e9263dfd6590d6d145be7d6382c437",
     "semantic_hash": ""
   },
   "research/bb-core/hold-time/out-no-target.txt": {
@@ -6390,9 +6390,9 @@
     "semantic_hash": ""
   },
   "js/tcore-core.js": {
-    "mtime": 1794204408.229334,
-    "seen": 1796083627.3399894,
-    "ast_hash": "ec180c2db154b30dc8755de2fefb80d8",
+    "mtime": 1796085412.655663,
+    "seen": 1796091065.772883,
+    "ast_hash": "6da2ddef75011ecfd6a2b2a979df7c42",
     "semantic_hash": ""
   },
   "news-gate/news-gate.js": {
@@ -6582,177 +6582,177 @@
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ADA.json": {
-    "mtime": 1795676885.0040064,
-    "seen": 1796083627.3389738,
-    "ast_hash": "8224b6224982a180a8cff64fc6d3d4f9",
+    "mtime": 1796087887.3225777,
+    "seen": 1796091065.768481,
+    "ast_hash": "89bb894fd873bdc05bcf0d6c9c96338d",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/AVAX.json": {
-    "mtime": 1795676892.2046626,
-    "seen": 1796083627.3389738,
-    "ast_hash": "0ba537960a1498c03092110064284546",
+    "mtime": 1796087783.2257671,
+    "seen": 1796091065.768481,
+    "ast_hash": "09230b513ca4706a5f4c59a363f6c98e",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/BNB.json": {
-    "mtime": 1795676889.8092995,
-    "seen": 1796083627.3389738,
-    "ast_hash": "a522f5f084fa203c368f3d4c79f4ce67",
+    "mtime": 1796087763.0138752,
+    "seen": 1796091065.768481,
+    "ast_hash": "e07d94f90e97537d46dfef28862a1685",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/BTC.json": {
-    "mtime": 1795676888.2044895,
-    "seen": 1796083627.3389738,
-    "ast_hash": "e9fb82c761b8e66a58076ac43cbdc708",
+    "mtime": 1796087751.919495,
+    "seen": 1796091065.768481,
+    "ast_hash": "abe3352450e002c0ac7b947f68a9b40d",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/DOGE.json": {
-    "mtime": 1795676891.4040964,
-    "seen": 1796083627.3389738,
-    "ast_hash": "a1f58a35eae02016b7e2c6a3c2fd68af",
+    "mtime": 1796087776.9956024,
+    "seen": 1796091065.768481,
+    "ast_hash": "4c141e066e0f4fe12e055b51882dab4c",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/DOT.json": {
-    "mtime": 1795676893.805466,
-    "seen": 1796083627.3389738,
-    "ast_hash": "5ad0ac15fcd78575c264b6790479745d",
+    "mtime": 1796087795.844352,
+    "seen": 1796091065.768481,
+    "ast_hash": "f4789ac058edce950cda6fe8d6bf3f1a",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ETH.json": {
-    "mtime": 1795676889.0046191,
-    "seen": 1796083627.3389738,
-    "ast_hash": "e669aa3b5afd6ccbafecf3be744ab9f2",
+    "mtime": 1796087897.1325827,
+    "seen": 1796091065.768481,
+    "ast_hash": "b93c73f9762c3fffea1a1013861cb44c",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/GALA.json": {
-    "mtime": 1795676886.6071782,
-    "seen": 1796083627.3389738,
-    "ast_hash": "87cb18674eb7210f9e11ce8bed961ab2",
+    "mtime": 1796087891.2207208,
+    "seen": 1796091065.768481,
+    "ast_hash": "a5e873050e95a3581c2ae3de50df6d46",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/LINK.json": {
-    "mtime": 1795676893.0068376,
-    "seen": 1796083627.3389738,
-    "ast_hash": "f92cb7b0b0f26a187b13c71871a89cfa",
+    "mtime": 1796087789.1790996,
+    "seen": 1796091065.768481,
+    "ast_hash": "4e3e75d70b17bf21b385848ac60cd1af",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/NEAR.json": {
-    "mtime": 1795676885.8086064,
-    "seen": 1796083627.3389738,
-    "ast_hash": "96fa0a5b286ef94d059bd606570840c9",
+    "mtime": 1796087884.1448288,
+    "seen": 1796091065.768481,
+    "ast_hash": "66e7b84e776f42ea788cfbe750300fa7",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/SOL.json": {
-    "mtime": 1795676884.200195,
-    "seen": 1796083627.3389738,
-    "ast_hash": "2ede5ffeb6864eed90cc6c6988d1a4ba",
+    "mtime": 1796087877.1737607,
+    "seen": 1796091065.768481,
+    "ast_hash": "b0a4a6a8ec7fbb8ec0675a1aabf961fb",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/SUI.json": {
-    "mtime": 1795676894.6005833,
-    "seen": 1796083627.3389738,
-    "ast_hash": "87ded8825de953377707b2db61089b71",
+    "mtime": 1796087901.3429554,
+    "seen": 1796091065.768481,
+    "ast_hash": "7fddc333bc4f9bba794a6ab2af7c0ae0",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/XRP.json": {
-    "mtime": 1795676890.602965,
-    "seen": 1796083627.3389738,
-    "ast_hash": "db9d5987dd851b07910a9cf938f00abc",
+    "mtime": 1796087770.1628501,
+    "seen": 1796091065.768481,
+    "ast_hash": "025e583ff1ccfbffd6dbd22b62a0ffa0",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ZEC.json": {
-    "mtime": 1795676887.4069765,
-    "seen": 1796083627.3389738,
-    "ast_hash": "88daa86a7f18a7149ad4250277ed83a5",
+    "mtime": 1796087880.1880891,
+    "seen": 1796091065.768481,
+    "ast_hash": "87eef4b0a9d624589afece8a02721906",
     "semantic_hash": ""
   },
   "candles/binance-futures/MANIFEST.json": {
-    "mtime": 1795676955.7435405,
-    "seen": 1796083627.3389738,
-    "ast_hash": "7c9e7e510c08928fbe3dcf4e329313fb",
+    "mtime": 1796087903.2499518,
+    "seen": 1796091065.768481,
+    "ast_hash": "89bae1ed300526ff72e3cb13be2ada2d",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ADA.json": {
-    "mtime": 1795676885.2679374,
-    "seen": 1796083627.3389738,
-    "ast_hash": "df7555f7804a985d5cdf02a376c80be4",
+    "mtime": 1796087887.5838547,
+    "seen": 1796091065.768481,
+    "ast_hash": "900f63c029fcc119b8e3e6370a2095e8",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/AVAX.json": {
-    "mtime": 1795676892.4656458,
-    "seen": 1796083627.3399894,
-    "ast_hash": "96fb84a768214ffd7278d0e5e7768fbc",
+    "mtime": 1796087783.464306,
+    "seen": 1796091065.768481,
+    "ast_hash": "d12243e182cace6d004d3b1ff9c01480",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/BNB.json": {
-    "mtime": 1795676890.070201,
-    "seen": 1796083627.3399894,
-    "ast_hash": "6215e47ef44c2f5b6310e2e10c93faf0",
+    "mtime": 1796087763.2763221,
+    "seen": 1796091065.768481,
+    "ast_hash": "cdb25446ef1d493182840359db437ab5",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/BTC.json": {
-    "mtime": 1795676888.4651506,
-    "seen": 1796083627.3399894,
-    "ast_hash": "c4285947c0113ae05fcff7d778ac5d32",
+    "mtime": 1796087752.1688485,
+    "seen": 1796091065.768481,
+    "ast_hash": "203ff902da700c58431421e8efa278dd",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/DOGE.json": {
-    "mtime": 1795676891.66604,
-    "seen": 1796083627.3399894,
-    "ast_hash": "60ae9c9d68d02d156d7672c71d22a7c4",
+    "mtime": 1796087777.2638812,
+    "seen": 1796091065.768481,
+    "ast_hash": "aa2a0cf8aa98f99adae1388376116b1a",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/DOT.json": {
-    "mtime": 1795676894.0677352,
-    "seen": 1796083627.3399894,
-    "ast_hash": "6fa1c3ad1d945915f3a9e05e4c42c236",
+    "mtime": 1796087796.1063297,
+    "seen": 1796091065.768481,
+    "ast_hash": "3b554c2c4eff3f17c89929e2ed300220",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ETH.json": {
-    "mtime": 1795676889.2694225,
-    "seen": 1796083627.3399894,
-    "ast_hash": "829d5ff682296111ce195a57833c28f1",
+    "mtime": 1796087897.3979485,
+    "seen": 1796091065.768481,
+    "ast_hash": "c894564d1d9004e9fd074280fb3b24b3",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/GALA.json": {
-    "mtime": 1795676886.8662286,
-    "seen": 1796083627.3399894,
-    "ast_hash": "89eefb4782a58dc67ce1a8a3fd30a59a",
+    "mtime": 1796087891.4901495,
+    "seen": 1796091065.768481,
+    "ast_hash": "7d7e9b0aa3a8007a6d7da19cd3d0c675",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/LINK.json": {
-    "mtime": 1795676893.2651143,
-    "seen": 1796083627.3399894,
-    "ast_hash": "b04fa4459b0f4f88aa5e0450be24384c",
+    "mtime": 1796087789.4430573,
+    "seen": 1796091065.768481,
+    "ast_hash": "16399d6c11fa68a482953e2ed2b274a9",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/NEAR.json": {
-    "mtime": 1795676886.069204,
-    "seen": 1796083627.3399894,
-    "ast_hash": "573573080fa5defa2d2697f95d071a59",
+    "mtime": 1796087884.4107385,
+    "seen": 1796091065.768481,
+    "ast_hash": "26232489586a07f344036a606294c732",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/SOL.json": {
-    "mtime": 1795676884.4783752,
-    "seen": 1796083627.3399894,
-    "ast_hash": "3935ff71534370137ee406a483fb4ed7",
+    "mtime": 1796087877.4386542,
+    "seen": 1796091065.768481,
+    "ast_hash": "e30a175f578f58fc658a27bed9307e36",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/SUI.json": {
-    "mtime": 1795676894.8675914,
-    "seen": 1796083627.3399894,
-    "ast_hash": "4446664591c8ad93e2f713772c263e50",
+    "mtime": 1796087901.6039846,
+    "seen": 1796091065.768481,
+    "ast_hash": "7c59ef9bfcf495667755c6181e2d31af",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/XRP.json": {
-    "mtime": 1795676890.8668816,
-    "seen": 1796083627.3399894,
-    "ast_hash": "be0ad85bfe12d27721ad67046320858a",
+    "mtime": 1796087770.4378402,
+    "seen": 1796091065.768481,
+    "ast_hash": "97d1a079fd1b7e185ba9c93ecddfbfe2",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ZEC.json": {
-    "mtime": 1795676887.6637156,
-    "seen": 1796083627.3399894,
-    "ast_hash": "7de40d932cf16eed30d11817d98f5fef",
+    "mtime": 1796087880.4465766,
+    "seen": 1796091065.768481,
+    "ast_hash": "d04d0953a4205cf40b3dd159d33f6f51",
     "semantic_hash": ""
   },
   "candles/candles.js": {
@@ -8820,9 +8820,9 @@
     "semantic_hash": ""
   },
   "research/TESTED-STRATEGIES.md": {
-    "mtime": 1796083316.7176123,
-    "seen": 1796083627.3438857,
-    "ast_hash": "cbad87e5fb40b7d95f86d5d6221b858b",
+    "mtime": 1796102323.488765,
+    "seen": 1796102373.1532965,
+    "ast_hash": "b7847bd74b97ba1074b97490ba1977c1",
     "semantic_hash": ""
   },
   "research/orb-sol/compare-bots.txt": {
@@ -9000,903 +9000,903 @@
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/1000SHIB.json": {
-    "mtime": 1795676944.236392,
-    "seen": 1796083627.3389738,
-    "ast_hash": "8a0b2fa7cb56d4736b00b97ebadda269",
+    "mtime": 1796087861.3069568,
+    "seen": 1796091065.768481,
+    "ast_hash": "1f57084020d0e688e90d8287d7fead48",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/1000XEC.json": {
-    "mtime": 1795676949.036899,
-    "seen": 1796083627.3389738,
-    "ast_hash": "1c9a08b495bf164cb8b5c9f259353469",
+    "mtime": 1796087866.114035,
+    "seen": 1796091065.768481,
+    "ast_hash": "32c19b679ab97f15f1b207ed69cbd293",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/1INCH.json": {
-    "mtime": 1795676930.6304846,
-    "seen": 1796083627.3389738,
-    "ast_hash": "31cfe5d666b0d83249cbe6c2e5160e1e",
+    "mtime": 1796087847.7074695,
+    "seen": 1796091065.768481,
+    "ast_hash": "d766b0cbabcb18773d487b95a417d61e",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/AAVE.json": {
-    "mtime": 1795676925.8378599,
-    "seen": 1796083627.3389738,
-    "ast_hash": "7964d5a5a8cf0786d8088fce664e1618",
+    "mtime": 1796087842.9179685,
+    "seen": 1796091065.768481,
+    "ast_hash": "ee6bd9ac8d5224ef054032d78638958b",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ALGO.json": {
-    "mtime": 1795676909.7949944,
-    "seen": 1796083627.3389738,
-    "ast_hash": "842124c17b9a5a4ada1236f24849c04a",
+    "mtime": 1796087826.9147992,
+    "seen": 1796091065.768481,
+    "ast_hash": "96293b55c2af62a05bdb45383e2729a2",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ALICE.json": {
-    "mtime": 1795676937.8335774,
-    "seen": 1796083627.3389738,
-    "ast_hash": "68269a0654130af4e76f44a05cd9294f",
+    "mtime": 1796087854.91549,
+    "seen": 1796091065.768481,
+    "ast_hash": "1dc356d7a3a510ed5e63693dded6bc9e",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ANKR.json": {
-    "mtime": 1795676933.0370688,
-    "seen": 1796083627.3389738,
-    "ast_hash": "e73dc206fa1fd0a13a53152cb3067ae2",
+    "mtime": 1796087850.2095046,
+    "seen": 1796091065.768481,
+    "ast_hash": "0171ee6f8022574471e377b328838fe6",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/AR.json": {
-    "mtime": 1795676950.635943,
-    "seen": 1796083627.3389738,
-    "ast_hash": "f6b410389204c21945e14c7795d4e39d",
+    "mtime": 1796087867.716954,
+    "seen": 1796091065.768481,
+    "ast_hash": "a3a9790d340cee6e80e495056ccce49e",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ARPA.json": {
-    "mtime": 1795676951.4361668,
-    "seen": 1796083627.3389738,
-    "ast_hash": "2bcdd0b68c96a2fa1188d6326aaf86d2",
+    "mtime": 1796087868.5170124,
+    "seen": 1796091065.768481,
+    "ast_hash": "ce848d69ce90d41b460a1114017eee42",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ATOM.json": {
-    "mtime": 1795676902.6050377,
-    "seen": 1796083627.3389738,
-    "ast_hash": "b49e298d070d9c9139169cca527ab8e2",
+    "mtime": 1796087819.5791073,
+    "seen": 1796091065.768481,
+    "ast_hash": "1f8292121ce3341bdf5b3354b19cfd46",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/AXS.json": {
-    "mtime": 1795676928.239006,
-    "seen": 1796083627.3389738,
-    "ast_hash": "6243e1c545fc910726656c7ee9f22855",
+    "mtime": 1796087845.3098025,
+    "seen": 1796091065.768481,
+    "ast_hash": "2b299a0ccc29614eeee76eaab887c141",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/BAND.json": {
-    "mtime": 1795676914.6196456,
-    "seen": 1796083627.3389738,
-    "ast_hash": "199de4c608539fb9b62441816afd17c8",
+    "mtime": 1796087831.7075503,
+    "seen": 1796091065.768481,
+    "ast_hash": "3438c18b7ff39821352c21bdcc8fec5a",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/BAT.json": {
-    "mtime": 1795676905.0014923,
-    "seen": 1796083627.3389738,
-    "ast_hash": "ab706d1402f8054540ea583ff70e4ede",
+    "mtime": 1796087822.2464948,
+    "seen": 1796091065.768481,
+    "ast_hash": "6a756b0ddc4afb71d881f0434519e606",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/BCH.json": {
-    "mtime": 1795676896.2031565,
-    "seen": 1796083627.3389738,
-    "ast_hash": "8ebd3c2b412746b65a3948c7c638e7d9",
+    "mtime": 1796087813.126539,
+    "seen": 1796091065.768481,
+    "ast_hash": "9b26574a79602c5574ffd95f7c04da73",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/BEL.json": {
-    "mtime": 1795676927.4330509,
-    "seen": 1796083627.3389738,
-    "ast_hash": "f29593a671b9ab0ecff3d2e0baa960fd",
+    "mtime": 1796087844.50794,
+    "seen": 1796091065.768481,
+    "ast_hash": "0fd8a02359132c78b3e51c0764701eea",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/C98.json": {
-    "mtime": 1795676947.4387667,
-    "seen": 1796083627.3389738,
-    "ast_hash": "0c0134b8e27a5eb8f0dfe48b75ea6b6f",
+    "mtime": 1796087864.5138662,
+    "seen": 1796091065.768481,
+    "ast_hash": "cfef6040d4d8140472b9fa0360d46a5f",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/CELO.json": {
-    "mtime": 1795676949.8340006,
-    "seen": 1796083627.3389738,
-    "ast_hash": "8876857466b080810f6725e24349ba21",
+    "mtime": 1796087866.9034839,
+    "seen": 1796091065.768481,
+    "ast_hash": "034706a85f464a3581f161ec2073282f",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/CELR.json": {
-    "mtime": 1795676941.0355277,
-    "seen": 1796083627.3389738,
-    "ast_hash": "a2d4f41cb0bc25ff3d425f9d9dbbf6c2",
+    "mtime": 1796087858.1103256,
+    "seen": 1796091065.768481,
+    "ast_hash": "916be27135f2e7e5c7a7ebbc24f96caf",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/CHR.json": {
-    "mtime": 1795676936.2357152,
-    "seen": 1796083627.3389738,
-    "ast_hash": "0f87ec9e1e9c8926c4992d017e79e7fa",
+    "mtime": 1796087853.3183491,
+    "seen": 1796091065.768481,
+    "ast_hash": "ea71e5cd498f7913d58c8443e742e195",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/CHZ.json": {
-    "mtime": 1795676932.2363987,
-    "seen": 1796083627.3389738,
-    "ast_hash": "0dcb56c07065dadf922e6a4584ee403b",
+    "mtime": 1796087849.3217876,
+    "seen": 1796091065.768481,
+    "ast_hash": "a5ebd5acd36428f473b143bf11edbeb8",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/COMP.json": {
-    "mtime": 1795676913.017581,
-    "seen": 1796083627.3389738,
-    "ast_hash": "b9e5300d2cfcfa0802757307f942d692",
+    "mtime": 1796087830.1206193,
+    "seen": 1796091065.768481,
+    "ast_hash": "17cc6669443c33fcab843cad35745327",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/COTI.json": {
-    "mtime": 1795676935.4365246,
-    "seen": 1796083627.3389738,
-    "ast_hash": "6f6ab8ed9dc916d505860f12e8f84dbe",
+    "mtime": 1796087852.5083387,
+    "seen": 1796091065.768481,
+    "ast_hash": "93b263ff855f766c10bb54b6228ead10",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/CRV.json": {
-    "mtime": 1795676918.6192238,
-    "seen": 1796083627.3389738,
-    "ast_hash": "446151d92eff6744ba2d35e6613d3842",
+    "mtime": 1796087835.796445,
+    "seen": 1796091065.768481,
+    "ast_hash": "925aece71467050e3033c1fb8ca8cae0",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/CTSI.json": {
-    "mtime": 1795676952.3340428,
-    "seen": 1796083627.3389738,
-    "ast_hash": "ea4d6e4e7e6bc7f3771c4ad9262dc30f",
+    "mtime": 1796087869.3184469,
+    "seen": 1796091065.768481,
+    "ast_hash": "a77cac7ebbb4738ac594431034c69f96",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/DASH.json": {
-    "mtime": 1795676901.0100634,
-    "seen": 1796083627.3389738,
-    "ast_hash": "520c84eacba42294d5d456e9a6d42bc3",
+    "mtime": 1796087817.987716,
+    "seen": 1796091065.768481,
+    "ast_hash": "8e52482aaa4adea5c32af4ff694346c5",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/DYDX.json": {
-    "mtime": 1795676948.2337875,
-    "seen": 1796083627.3389738,
-    "ast_hash": "6113b44b14ff70688c547aef0c46d7d0",
+    "mtime": 1796087865.3139985,
+    "seen": 1796091065.768481,
+    "ast_hash": "62ba01323cfbd212fa88354b3f9329f8",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/EGLD.json": {
-    "mtime": 1795676921.8348954,
-    "seen": 1796083627.3389738,
-    "ast_hash": "7b7a5486c82e60b42aba4598db6854ab",
+    "mtime": 1796087838.9250546,
+    "seen": 1796091065.768481,
+    "ast_hash": "64679630984fb6b00e55024979adc599",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ENJ.json": {
-    "mtime": 1795676923.4309976,
-    "seen": 1796083627.3389738,
-    "ast_hash": "fb24f4c31f987c88ee67c5256df3308c",
+    "mtime": 1796087840.5079577,
+    "seen": 1796091065.768481,
+    "ast_hash": "4e7e96805ef2726f4ffd0df62fc2caa4",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ENS.json": {
-    "mtime": 1795676953.83166,
-    "seen": 1796083627.3389738,
-    "ast_hash": "8dcf3977a1565a7a0ae493ed1db4d3a2",
+    "mtime": 1796087870.920569,
+    "seen": 1796091065.768481,
+    "ast_hash": "db2453f7b82796faa1ae9098b6d1f83e",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ETC.json": {
-    "mtime": 1795676898.6042585,
-    "seen": 1796083627.3389738,
-    "ast_hash": "4b410b70c8cc0eb2a299fed6b3bd0ad7",
+    "mtime": 1796087815.557311,
+    "seen": 1796091065.768481,
+    "ast_hash": "a5b3cf7e0bff76b7dea5c490081ca7bd",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/FIL.json": {
-    "mtime": 1795676925.037191,
-    "seen": 1796083627.3389738,
-    "ast_hash": "4a979482f0ac59ab3abf9d5df91eb9a7",
+    "mtime": 1796087842.1191728,
+    "seen": 1796091065.768481,
+    "ast_hash": "04476a9c8df8c4ff715d205f465c263d",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/GRT.json": {
-    "mtime": 1795676929.83452,
-    "seen": 1796083627.3389738,
-    "ast_hash": "8b81a84904fa98404c4eafd5b339d60c",
+    "mtime": 1796087846.9094646,
+    "seen": 1796091065.768481,
+    "ast_hash": "c40429941fee1177029815c176c3fdea",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/GTC.json": {
-    "mtime": 1795676938.636215,
-    "seen": 1796083627.3389738,
-    "ast_hash": "6a567eddbe4d682fb2271ae908dab683",
+    "mtime": 1796087855.7125075,
+    "seen": 1796091065.768481,
+    "ast_hash": "36f38bd1dcaf2afce6ad7d276f99c213",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/HBAR.json": {
-    "mtime": 1795676939.4352138,
-    "seen": 1796083627.3389738,
-    "ast_hash": "82ac91059240b8570b605ba6966598e5",
+    "mtime": 1796087856.5220993,
+    "seen": 1796091065.768481,
+    "ast_hash": "7211413e45958d0910024241c61e01f7",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/HOT.json": {
-    "mtime": 1795676941.836639,
-    "seen": 1796083627.3389738,
-    "ast_hash": "36a748c4b746a9c3faac258052cf41fb",
+    "mtime": 1796087858.9108565,
+    "seen": 1796091065.768481,
+    "ast_hash": "96df14843c37186aaf897915a248c133",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ICP.json": {
-    "mtime": 1795676945.8347259,
-    "seen": 1796083627.3389738,
-    "ast_hash": "77f935c1c6ff9c4e471a0ed181e7a4f1",
+    "mtime": 1796087862.903625,
+    "seen": 1796091065.768481,
+    "ast_hash": "0f52f20f99aeab0bcf989d9e82088df2",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/IOST.json": {
-    "mtime": 1795676908.2037065,
-    "seen": 1796083627.3389738,
-    "ast_hash": "d34d604509e8a01a47937e5610173118",
+    "mtime": 1796087825.312107,
+    "seen": 1796091065.768481,
+    "ast_hash": "ac83082fbc0980992e87ee71b977439d",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/IOTA.json": {
-    "mtime": 1795676904.2162428,
-    "seen": 1796083627.3389738,
-    "ast_hash": "868bc48bc8e3ac474511b81b9e929b33",
+    "mtime": 1796087821.1790228,
+    "seen": 1796091065.768481,
+    "ast_hash": "da216951e11dc378621809ed09286d33",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/IOTX.json": {
-    "mtime": 1795676946.638618,
-    "seen": 1796083627.3389738,
-    "ast_hash": "53cf179b651bed202aed0b7a814639b4",
+    "mtime": 1796087863.703838,
+    "seen": 1796091065.768481,
+    "ast_hash": "2acbd3267c4f0b8db42a22ecc856e161",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/KAVA.json": {
-    "mtime": 1795676913.819742,
-    "seen": 1796083627.3389738,
-    "ast_hash": "c71bcb7b1d58e0b24b9c57b34630d58e",
+    "mtime": 1796087830.905857,
+    "seen": 1796091065.768481,
+    "ast_hash": "44ad4518112c327a6d9fee9547b71d1d",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/KNC.json": {
-    "mtime": 1795676911.4027967,
-    "seen": 1796083627.3389738,
-    "ast_hash": "14b96b736714e25a5efa833074be45b5",
+    "mtime": 1796087828.513738,
+    "seen": 1796091065.768481,
+    "ast_hash": "9bc2e8b3f62e73e03b6c9ef66194f1a4",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/KSM.json": {
-    "mtime": 1795676924.2396095,
-    "seen": 1796083627.3389738,
-    "ast_hash": "4253229144013902a3144b64a77ec151",
+    "mtime": 1796087841.303573,
+    "seen": 1796091065.768481,
+    "ast_hash": "f82da2893d85f26aae688cc934f73404",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/LPT.json": {
-    "mtime": 1795676953.0343337,
-    "seen": 1796083627.3389738,
-    "ast_hash": "96e9b4f1c3bbd7bdc290b7bd6e1f2185",
+    "mtime": 1796087870.1174297,
+    "seen": 1796091065.768481,
+    "ast_hash": "d686441f2255c349553b9bb113093524",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/LTC.json": {
-    "mtime": 1795676897.0008914,
-    "seen": 1796083627.3389738,
-    "ast_hash": "e8da062743bd602c3e32603c8004d301",
+    "mtime": 1796087813.9292238,
+    "seen": 1796091065.768481,
+    "ast_hash": "1198603d3fb7b56abcda04b6bcc35f50",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/MANA.json": {
-    "mtime": 1795676937.034837,
-    "seen": 1796083627.3389738,
-    "ast_hash": "39829a9c23acbf61f94eebf61a4136fc",
+    "mtime": 1796087854.104514,
+    "seen": 1796091065.768481,
+    "ast_hash": "402e38964e965cbc5e3792d823c282f8",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/MASK.json": {
-    "mtime": 1795676945.0371418,
-    "seen": 1796083627.3389738,
-    "ast_hash": "93d60e4241cd599b76f9dbc4641bf1bf",
+    "mtime": 1796087862.0963678,
+    "seen": 1796091065.768481,
+    "ast_hash": "b92e617a77e22162d72c13742bfe1875",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/MTL.json": {
-    "mtime": 1795676942.646352,
-    "seen": 1796083627.3389738,
-    "ast_hash": "48e6ae6c0a45cf03d484de1df3ef289d",
+    "mtime": 1796087859.7056434,
+    "seen": 1796091065.768481,
+    "ast_hash": "2cf9a80478e44c290c97567d2c6e9e0e",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/NEO.json": {
-    "mtime": 1795676906.6045344,
-    "seen": 1796083627.3389738,
-    "ast_hash": "6c674668894a42d63c7c679c88e9b1fe",
+    "mtime": 1796087823.7138135,
+    "seen": 1796091065.768481,
+    "ast_hash": "9dcf1ca87f63b3b09d043ffe83e1e7da",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/OGN.json": {
-    "mtime": 1795676943.433842,
-    "seen": 1796083627.3389738,
-    "ast_hash": "f4b239385ea9271073d41c75b487ea65",
+    "mtime": 1796087860.510623,
+    "seen": 1796091065.768481,
+    "ast_hash": "be4d4512a384c5526ee15b2c5fdc4b75",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ONE.json": {
-    "mtime": 1795676940.2361796,
-    "seen": 1796083627.3389738,
-    "ast_hash": "f7c3ef08b3f5f57f30913406fd072751",
+    "mtime": 1796087857.3052042,
+    "seen": 1796091065.768481,
+    "ast_hash": "d7c5ed0363e5df2dda05c74083f2864c",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ONT.json": {
-    "mtime": 1795676903.405104,
-    "seen": 1796083627.3389738,
-    "ast_hash": "ba2e5303e559eef1307d391eef5348b9",
+    "mtime": 1796087820.3719401,
+    "seen": 1796091065.768481,
+    "ast_hash": "8be9563daab67fbde91be533c56d3b40",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/PEOPLE.json": {
-    "mtime": 1795676954.6393788,
-    "seen": 1796083627.3389738,
-    "ast_hash": "142e6295036aec3ef2d077a31b18ed2e",
+    "mtime": 1796087871.7197537,
+    "seen": 1796091065.768481,
+    "ast_hash": "29775a94d95b0cc2c70cbe2f3eb2072f",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/QTUM.json": {
-    "mtime": 1795676907.501317,
-    "seen": 1796083627.3389738,
-    "ast_hash": "55ec56276fa64a0e64f5d6817b4aa65b",
+    "mtime": 1796087824.5146298,
+    "seen": 1796091065.768481,
+    "ast_hash": "a74d237bf44b30e1c529df2cc4e740da",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/RLC.json": {
-    "mtime": 1795676915.4185865,
-    "seen": 1796083627.3389738,
-    "ast_hash": "1af068cd8e930ead6fdf958ffc4f02aa",
+    "mtime": 1796087832.5070791,
+    "seen": 1796091065.768481,
+    "ast_hash": "49ad65719ab1c06039f55e1a99db4013",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ROSE.json": {
-    "mtime": 1795676955.4337626,
-    "seen": 1796083627.3389738,
-    "ast_hash": "b9cc7c0217aab28080a57b5e34664580",
+    "mtime": 1796087872.5106735,
+    "seen": 1796091065.768481,
+    "ast_hash": "5b547998f095a1cafa6f12128df7dad1",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/RSR.json": {
-    "mtime": 1795676926.6359367,
-    "seen": 1796083627.3389738,
-    "ast_hash": "1f1616a9aee6a3b944a7bdbc4ce63d1f",
+    "mtime": 1796087843.7213593,
+    "seen": 1796091065.768481,
+    "ast_hash": "89014ff18ed5470ab18897f20ba83d55",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/RUNE.json": {
-    "mtime": 1795676921.0185742,
-    "seen": 1796083627.3389738,
-    "ast_hash": "eb5a90bc8595b00b493db50114f60750",
+    "mtime": 1796087838.1090696,
+    "seen": 1796091065.768481,
+    "ast_hash": "85eb9e2002f21ef37a447faaf53066b7",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/RVN.json": {
-    "mtime": 1795676933.8350306,
-    "seen": 1796083627.3389738,
-    "ast_hash": "2a2b17ea260b8baa49f2c558cd65aef3",
+    "mtime": 1796087850.9157016,
+    "seen": 1796091065.768481,
+    "ast_hash": "f11f709d89f456bd3238d8299315d80c",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/SAND.json": {
-    "mtime": 1795676931.4338095,
-    "seen": 1796083627.3389738,
-    "ast_hash": "fe0d8b70dd2b3426efeb2b815da10440",
+    "mtime": 1796087848.5047114,
+    "seen": 1796091065.768481,
+    "ast_hash": "0af2b4f4b929ab2adddede0f8fac1bb7",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/SFP.json": {
-    "mtime": 1795676934.6343865,
-    "seen": 1796083627.3389738,
-    "ast_hash": "c4f8bdb53c71288f5d18c453b0d2bdad",
+    "mtime": 1796087851.7020786,
+    "seen": 1796091065.768481,
+    "ast_hash": "cf11f225abdc5519dd01547a3bcc7282",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/SKL.json": {
-    "mtime": 1795676917.0125718,
-    "seen": 1796083627.3389738,
-    "ast_hash": "c9cb4eb79e65616282dc33bda0d7e053",
+    "mtime": 1796087834.1139743,
+    "seen": 1796091065.768481,
+    "ast_hash": "9fc64f65fe31a5e6b5b55634be8be8e8",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/SNX.json": {
-    "mtime": 1795676916.2199595,
-    "seen": 1796083627.3389738,
-    "ast_hash": "abb5f7e9cb578935f2d2d752f31ffc66",
+    "mtime": 1796087833.3957114,
+    "seen": 1796091065.768481,
+    "ast_hash": "695cca9f48432f596d58038614b2d63f",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/SUSHI.json": {
-    "mtime": 1795676920.2183046,
-    "seen": 1796083627.3389738,
-    "ast_hash": "42533acba40b23d4ec01aae4c2fe7142",
+    "mtime": 1796087837.310147,
+    "seen": 1796091065.768481,
+    "ast_hash": "b709812183c1aa1e046d48b645cb999d",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/THETA.json": {
-    "mtime": 1795676909.003279,
-    "seen": 1796083627.3389738,
-    "ast_hash": "123fb25ee9c3919751a742d9295d0d5b",
+    "mtime": 1796087826.1089213,
+    "seen": 1796091065.768481,
+    "ast_hash": "d0aed63fca50146f3282bc989431ddce",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/TRB.json": {
-    "mtime": 1795676919.4193783,
-    "seen": 1796083627.3389738,
-    "ast_hash": "9f596fd3e39c250373eda3b55e336562",
+    "mtime": 1796087836.513875,
+    "seen": 1796091065.768481,
+    "ast_hash": "e94fa5458bafb3937cc536ee502b0f28",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/TRX.json": {
-    "mtime": 1795676897.8020158,
-    "seen": 1796083627.3389738,
-    "ast_hash": "a5d1619fbb4cb8f4e6f6a83543485e81",
+    "mtime": 1796087814.7225764,
+    "seen": 1796091065.768481,
+    "ast_hash": "4dab4199e9b877e6b454b1895f597fa5",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/UNI.json": {
-    "mtime": 1795676922.6356866,
-    "seen": 1796083627.3389738,
-    "ast_hash": "24b7d59f08df6ef99a8737f47eca9855",
+    "mtime": 1796087839.7142262,
+    "seen": 1796091065.768481,
+    "ast_hash": "215d963ae3634717547e3a0609255d8d",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/VET.json": {
-    "mtime": 1795676905.8923867,
-    "seen": 1796083627.3389738,
-    "ast_hash": "32690ef05883ea396427cc7723f46bde",
+    "mtime": 1796087822.9054363,
+    "seen": 1796091065.768481,
+    "ast_hash": "cbfee6139b6b3249f0f3211ba7f38e8b",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/XLM.json": {
-    "mtime": 1795676899.4527187,
-    "seen": 1796083627.3389738,
-    "ast_hash": "c3d9742b8ab2af5dd4bde758cf03a808",
+    "mtime": 1796087816.3659065,
+    "seen": 1796091065.768481,
+    "ast_hash": "f6680c16460cfe062b9c79019822b0d8",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/XMR.json": {
-    "mtime": 1795676900.2035565,
-    "seen": 1796083627.3389738,
-    "ast_hash": "9b1fb611a15ab9d0c1f7359a2bd89136",
+    "mtime": 1796087817.1795056,
+    "seen": 1796091065.768481,
+    "ast_hash": "5be02ed1598ecd3f8e57eb942c2fc562",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/XTZ.json": {
-    "mtime": 1795676901.8039243,
-    "seen": 1796083627.3389738,
-    "ast_hash": "d2bc8c8a6dacfed0e43c53a07b21ec03",
+    "mtime": 1796087818.783963,
+    "seen": 1796091065.768481,
+    "ast_hash": "5d504c28ac67ced6ffd6b417b381564c",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/YFI.json": {
-    "mtime": 1795676917.818089,
-    "seen": 1796083627.3389738,
-    "ast_hash": "83fc41dffa2d797f92f555638bab1acf",
+    "mtime": 1796087834.9078562,
+    "seen": 1796091065.768481,
+    "ast_hash": "eb78a225a95dbdf9ce349c7cd21a2e9d",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ZEN.json": {
-    "mtime": 1795676929.034377,
-    "seen": 1796083627.3389738,
-    "ast_hash": "ec9a9bbbc54dcfa7bd1e13b1beceb6de",
+    "mtime": 1796087846.1158848,
+    "seen": 1796091065.768481,
+    "ast_hash": "aef0ccbb4e669075c0376a0b85479a14",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ZIL.json": {
-    "mtime": 1795676910.6032863,
-    "seen": 1796083627.3389738,
-    "ast_hash": "9ae9507255482c0ed57903ac2a6e7090",
+    "mtime": 1796087827.7052455,
+    "seen": 1796091065.768481,
+    "ast_hash": "7a0b22cf1c88ca519588b0e54841d430",
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ZRX.json": {
-    "mtime": 1795676912.204142,
-    "seen": 1796083627.3389738,
-    "ast_hash": "e5ef83ead5880fedc7fa3ae1811865d4",
+    "mtime": 1796087829.3132617,
+    "seen": 1796091065.768481,
+    "ast_hash": "d0bd47050ac6f0eaeee4f05052b4274b",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/1000SHIB.json": {
-    "mtime": 1795676944.4993315,
-    "seen": 1796083627.3389738,
-    "ast_hash": "28daf1b7f7353149a263ae744815e890",
+    "mtime": 1796087861.629063,
+    "seen": 1796091065.768481,
+    "ast_hash": "0d959e502188e0f9e04f23d1b3881b66",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/1000XEC.json": {
-    "mtime": 1795676949.2992723,
-    "seen": 1796083627.3389738,
-    "ast_hash": "3cc46b6c278c6aebb3792a120dc0f2e7",
+    "mtime": 1796087866.370936,
+    "seen": 1796091065.768481,
+    "ast_hash": "4557f4b0b29fd1bda9e41c49585cdec5",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/1INCH.json": {
-    "mtime": 1795676930.8954265,
-    "seen": 1796083627.3389738,
-    "ast_hash": "3e032bd1322ba383eaaef91d388b5655",
+    "mtime": 1796087847.9685216,
+    "seen": 1796091065.768481,
+    "ast_hash": "b8c9299fea7768b08446602ff544793f",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/AAVE.json": {
-    "mtime": 1795676926.1107886,
-    "seen": 1796083627.3389738,
-    "ast_hash": "a35426dd3e018fba422f4b353bf5e43d",
+    "mtime": 1796087843.1764734,
+    "seen": 1796091065.768481,
+    "ast_hash": "f2e19afd4f3050d5e3ed4c43ed425aa7",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ALGO.json": {
-    "mtime": 1795676910.0660307,
-    "seen": 1796083627.3389738,
-    "ast_hash": "b8483be2a89f411aae23aa6daf750806",
+    "mtime": 1796087827.1796029,
+    "seen": 1796091065.768481,
+    "ast_hash": "e66aa4365549f980cb6ee52e31fc74c1",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ALICE.json": {
-    "mtime": 1795676938.099605,
-    "seen": 1796083627.3389738,
-    "ast_hash": "71633c268ca208188b7fba2aa36b6645",
+    "mtime": 1796087855.181341,
+    "seen": 1796091065.768481,
+    "ast_hash": "72ca861cfaf608fb7b1da671a9abe406",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ANKR.json": {
-    "mtime": 1795676933.2967315,
-    "seen": 1796083627.3389738,
-    "ast_hash": "79efb28f7cdbddd0cc124240ca33ce0a",
+    "mtime": 1796087850.3679266,
+    "seen": 1796091065.768481,
+    "ast_hash": "d7d15195f777f3a22e1196c905ef891c",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/AR.json": {
-    "mtime": 1795676950.8991551,
-    "seen": 1796083627.3389738,
-    "ast_hash": "c4b4594d81e29bac96affb7291a96ee1",
+    "mtime": 1796087867.9722793,
+    "seen": 1796091065.768481,
+    "ast_hash": "aabbad23a8d48c5199000ae310528ed2",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ARPA.json": {
-    "mtime": 1795676951.6894002,
-    "seen": 1796083627.3389738,
-    "ast_hash": "3a6231e9f2f174c73f3d8fafe4b3a1bf",
+    "mtime": 1796087868.7769065,
+    "seen": 1796091065.768481,
+    "ast_hash": "2e6d86c9df9b7053bdf839992ff53a95",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ATOM.json": {
-    "mtime": 1795676902.8845916,
-    "seen": 1796083627.3389738,
-    "ast_hash": "2986b7ca000c4af5806da783a67c6e0c",
+    "mtime": 1796087819.8338487,
+    "seen": 1796091065.768481,
+    "ast_hash": "623574d662b485a63ce36e08b35e54c1",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/AXS.json": {
-    "mtime": 1795676928.4978442,
-    "seen": 1796083627.3399894,
-    "ast_hash": "13c581ab54e8a87ded3b383643c03ddd",
+    "mtime": 1796087845.570109,
+    "seen": 1796091065.768481,
+    "ast_hash": "6aa72a037dd7adc22c97cc36e870cdaf",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/BAND.json": {
-    "mtime": 1795676914.8851082,
-    "seen": 1796083627.3399894,
-    "ast_hash": "923cb91c84d897fe1b067c8f7e2d2814",
+    "mtime": 1796087831.9684224,
+    "seen": 1796091065.768481,
+    "ast_hash": "00f7d1360b5defc88528f16b7f733395",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/BAT.json": {
-    "mtime": 1795676905.2668395,
-    "seen": 1796083627.3399894,
-    "ast_hash": "b36bedcb415c6a8d79165c12918169de",
+    "mtime": 1796087822.3610115,
+    "seen": 1796091065.768481,
+    "ast_hash": "c271cda0633240942011f44f21321c08",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/BCH.json": {
-    "mtime": 1795676896.570943,
-    "seen": 1796083627.3399894,
-    "ast_hash": "0fadc59d40d228f9654184a2862c01be",
+    "mtime": 1796087813.3869028,
+    "seen": 1796091065.768481,
+    "ast_hash": "50b5a5921b3d9fcf9f34c86824f20745",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/BEL.json": {
-    "mtime": 1795676927.6993666,
-    "seen": 1796083627.3399894,
-    "ast_hash": "f5bd038a4aa8f8e2babe8639b7bd7b57",
+    "mtime": 1796087844.768308,
+    "seen": 1796091065.768481,
+    "ast_hash": "0c868ec078dd96414a5ab36c4aa8362e",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/C98.json": {
-    "mtime": 1795676947.6978736,
-    "seen": 1796083627.3399894,
-    "ast_hash": "74e3135678aa97dfb12be435fdc7230f",
+    "mtime": 1796087864.7739964,
+    "seen": 1796091065.768481,
+    "ast_hash": "77afbbb733a88644c0cd8fcde2809866",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/CELO.json": {
-    "mtime": 1795676950.0974693,
-    "seen": 1796083627.3399894,
-    "ast_hash": "d57f18b43e7c34374ad9154e293e3c2e",
+    "mtime": 1796087867.1766095,
+    "seen": 1796091065.768481,
+    "ast_hash": "f3be0abdc10db2eb188307e959ef8c7f",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/CELR.json": {
-    "mtime": 1795676941.2984004,
-    "seen": 1796083627.3399894,
-    "ast_hash": "94442a332dea6eea234e3f2faf8cc15a",
+    "mtime": 1796087858.3703861,
+    "seen": 1796091065.768481,
+    "ast_hash": "714754071039c4993fbcd5e72807a3b7",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/CHR.json": {
-    "mtime": 1795676936.497505,
-    "seen": 1796083627.3399894,
-    "ast_hash": "8c2a29776dce2db39b209a07a7f9dcc7",
+    "mtime": 1796087853.5782492,
+    "seen": 1796091065.768481,
+    "ast_hash": "cc999dfc5f3f314db025b31b73fd3b9b",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/CHZ.json": {
-    "mtime": 1795676932.4966996,
-    "seen": 1796083627.3399894,
-    "ast_hash": "8eeb28a8e2e5676109e1b8a69c59fee3",
+    "mtime": 1796087849.567782,
+    "seen": 1796091065.768481,
+    "ast_hash": "560916f0254a241c4d001afe6027929d",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/COMP.json": {
-    "mtime": 1795676913.2810812,
-    "seen": 1796083627.3399894,
-    "ast_hash": "af9f82183fab0c4e717f1a84c23cb2aa",
+    "mtime": 1796087830.3677077,
+    "seen": 1796091065.768481,
+    "ast_hash": "34f1d27670dc9a7e76247d0f5773a08f",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/COTI.json": {
-    "mtime": 1795676935.6984522,
-    "seen": 1796083627.3399894,
-    "ast_hash": "dc8f02fbfc71ea7d25c13b46c0c64d51",
+    "mtime": 1796087852.7751656,
+    "seen": 1796091065.768481,
+    "ast_hash": "6ecc3fceeb3225952ba1fcda8802d09d",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/CRV.json": {
-    "mtime": 1795676918.8828254,
-    "seen": 1796083627.3399894,
-    "ast_hash": "d64f5075703949766ccde35f70d1d5e5",
+    "mtime": 1796087835.9719298,
+    "seen": 1796091065.768481,
+    "ast_hash": "9788e6273e3fe4424b4a6fb07164893b",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/CTSI.json": {
-    "mtime": 1795676952.5159864,
-    "seen": 1796083627.3399894,
-    "ast_hash": "8f1f82ef1814172d129dfda385090957",
+    "mtime": 1796087869.5657368,
+    "seen": 1796091065.768481,
+    "ast_hash": "bde94f887edcb2860ac601146d603d86",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/DASH.json": {
-    "mtime": 1795676901.268226,
-    "seen": 1796083627.3399894,
-    "ast_hash": "ec1ab7d24e17ade8fb5d7b2c45da2120",
+    "mtime": 1796087818.2340548,
+    "seen": 1796091065.768481,
+    "ast_hash": "693681969c1812aec96e8a5df489ae34",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/DYDX.json": {
-    "mtime": 1795676948.5064344,
-    "seen": 1796083627.3399894,
-    "ast_hash": "502459d6d4f0f39c672e38a91b7babf5",
+    "mtime": 1796087865.5748682,
+    "seen": 1796091065.768481,
+    "ast_hash": "94c147d986ce49fb5eee453aff049b38",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/EGLD.json": {
-    "mtime": 1795676922.0935836,
-    "seen": 1796083627.3399894,
-    "ast_hash": "f139afb1a4a4b76db9d207ad059dcac1",
+    "mtime": 1796087839.1726525,
+    "seen": 1796091065.768481,
+    "ast_hash": "28d4f29c49b8bc8ae7d5359117c128b6",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ENJ.json": {
-    "mtime": 1795676923.703296,
-    "seen": 1796083627.3399894,
-    "ast_hash": "69ef38a2b5075cc09e210152cbc544b7",
+    "mtime": 1796087840.7736204,
+    "seen": 1796091065.768481,
+    "ast_hash": "69fc21065f1dc645f0ec36cb923b8eb1",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ENS.json": {
-    "mtime": 1795676954.09943,
-    "seen": 1796083627.3399894,
-    "ast_hash": "3e9a9b7ba067f3692c7f9dcf87956dd5",
+    "mtime": 1796087871.174622,
+    "seen": 1796091065.768481,
+    "ast_hash": "c009e7afcd8e5499e6768360c6cf69bc",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ETC.json": {
-    "mtime": 1795676898.8661125,
-    "seen": 1796083627.3399894,
-    "ast_hash": "b802ecb12e01990c381fb37a9f19ccfc",
+    "mtime": 1796087815.8071904,
+    "seen": 1796091065.768481,
+    "ast_hash": "f1c8c72ac957bcb1a9989eb96fad700b",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/FIL.json": {
-    "mtime": 1795676925.2964394,
-    "seen": 1796083627.3399894,
-    "ast_hash": "c089f119f093b7381a38c6140eb8519d",
+    "mtime": 1796087842.3708496,
+    "seen": 1796091065.768481,
+    "ast_hash": "cee70127fe85bfc89df61f97aec27c92",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/GRT.json": {
-    "mtime": 1795676930.1072104,
-    "seen": 1796083627.3399894,
-    "ast_hash": "7a7f9d5c29e5d51b7f4295f88bda2f53",
+    "mtime": 1796087847.1716936,
+    "seen": 1796091065.768481,
+    "ast_hash": "c28c24cea15e068c7bea6fb3042bbc82",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/GTC.json": {
-    "mtime": 1795676938.8964503,
-    "seen": 1796083627.3399894,
-    "ast_hash": "e211bdaa46758960498b434160726518",
+    "mtime": 1796087855.9721577,
+    "seen": 1796091065.768481,
+    "ast_hash": "4524518ab32d60d71e00aecd44d5ffe6",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/HBAR.json": {
-    "mtime": 1795676939.6979096,
-    "seen": 1796083627.3399894,
-    "ast_hash": "bd8edfb49a803fb9f46ae3b113ee8e8f",
+    "mtime": 1796087856.7738664,
+    "seen": 1796091065.768481,
+    "ast_hash": "90b7d8bb1d84d437b8de0333bf984c1e",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/HOT.json": {
-    "mtime": 1795676942.0976813,
-    "seen": 1796083627.3399894,
-    "ast_hash": "435447164d689c795d2e5166ef04e8a2",
+    "mtime": 1796087859.1764185,
+    "seen": 1796091065.768481,
+    "ast_hash": "84ec4e001107118dbe88922dbc6bcb6d",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ICP.json": {
-    "mtime": 1795676946.1026998,
-    "seen": 1796083627.3399894,
-    "ast_hash": "e2a0eaed8d2625db0b1fa45505f9294c",
+    "mtime": 1796087863.176226,
+    "seen": 1796091065.768481,
+    "ast_hash": "5c65e13f6beb262d7f5cce75d6f500f9",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/IOST.json": {
-    "mtime": 1795676908.4667895,
-    "seen": 1796083627.3399894,
-    "ast_hash": "0d3cca5c33363783952817ac441b7c89",
+    "mtime": 1796087825.5798132,
+    "seen": 1796091065.768481,
+    "ast_hash": "a6f2eebd3b0b99b1518ee2fdeb4a4beb",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/IOTA.json": {
-    "mtime": 1795676904.466944,
-    "seen": 1796083627.3399894,
-    "ast_hash": "f37c2e3ffd0c20ecf6dfc7d43e46c90c",
+    "mtime": 1796087821.4341192,
+    "seen": 1796091065.768481,
+    "ast_hash": "1e7534ce705b167f735e015ffe931b64",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/IOTX.json": {
-    "mtime": 1795676946.9003923,
-    "seen": 1796083627.3399894,
-    "ast_hash": "e1478222592a3782cb594860da0b3c83",
+    "mtime": 1796087864.0111785,
+    "seen": 1796091065.768481,
+    "ast_hash": "c9af64090ea265b4cc8c5fa3efb54b78",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/KAVA.json": {
-    "mtime": 1795676914.0844836,
-    "seen": 1796083627.3399894,
-    "ast_hash": "19374ef1384957ae55fe4ceea576a2ee",
+    "mtime": 1796087831.1702776,
+    "seen": 1796091065.768481,
+    "ast_hash": "f0737502548418d43a603f41ff0d6177",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/KNC.json": {
-    "mtime": 1795676911.6663492,
-    "seen": 1796083627.3399894,
-    "ast_hash": "903fcf48ca7829915ddd144693c8ba0b",
+    "mtime": 1796087828.773607,
+    "seen": 1796091065.768481,
+    "ast_hash": "57f38811279f87072b312231357de035",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/KSM.json": {
-    "mtime": 1795676924.5000665,
-    "seen": 1796083627.3399894,
-    "ast_hash": "77fca10350b2311b01bf021e2e0affef",
+    "mtime": 1796087841.5711296,
+    "seen": 1796091065.768481,
+    "ast_hash": "c22d8b17782e3dce28810220912fe78b",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/LPT.json": {
-    "mtime": 1795676953.2993653,
-    "seen": 1796083627.3399894,
-    "ast_hash": "b2d04f423659310656342f0274525989",
+    "mtime": 1796087870.3759546,
+    "seen": 1796091065.768481,
+    "ast_hash": "99cc8e9218c28b14aac891c107d89416",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/LTC.json": {
-    "mtime": 1795676897.2649584,
-    "seen": 1796083627.3399894,
-    "ast_hash": "f3107712ebda8913f4b2b8289ce2ca3c",
+    "mtime": 1796087814.2310994,
+    "seen": 1796091065.768481,
+    "ast_hash": "020fd47eadcd9b2d362556f1fb262754",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/MANA.json": {
-    "mtime": 1795676937.297548,
-    "seen": 1796083627.3399894,
-    "ast_hash": "2ac172f9bd91444495e83880a7884bee",
+    "mtime": 1796087854.371779,
+    "seen": 1796091065.768481,
+    "ast_hash": "2c8971c34bbdabe0fad5f26af1d86c28",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/MASK.json": {
-    "mtime": 1795676945.299709,
-    "seen": 1796083627.3399894,
-    "ast_hash": "b3738131005050230cbda05c2deae0fa",
+    "mtime": 1796087862.375743,
+    "seen": 1796091065.768481,
+    "ast_hash": "4044d8d0e7ac8d73d96eb9df771765c1",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/MTL.json": {
-    "mtime": 1795676942.8987603,
-    "seen": 1796083627.3399894,
-    "ast_hash": "9b6bbdefedc7757463dd6ea60dc3809b",
+    "mtime": 1796087859.9736793,
+    "seen": 1796091065.768481,
+    "ast_hash": "7fa48c33642db067baacd91149e17bb2",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/NEO.json": {
-    "mtime": 1795676906.8612318,
-    "seen": 1796083627.3399894,
-    "ast_hash": "61444ccd809644d1566690dc99ed0d5c",
+    "mtime": 1796087823.968387,
+    "seen": 1796091065.768481,
+    "ast_hash": "f91fc461bf5d12b9941bdc111085460c",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/OGN.json": {
-    "mtime": 1795676943.7104714,
-    "seen": 1796083627.3399894,
-    "ast_hash": "5419cba9120d54a144dca76c2bdf0234",
+    "mtime": 1796087860.770935,
+    "seen": 1796091065.768481,
+    "ast_hash": "71013f53b0f4a9e088f6723f8c4bfac3",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ONE.json": {
-    "mtime": 1795676940.4978516,
-    "seen": 1796083627.3399894,
-    "ast_hash": "c763f416c97379097164035e0709085a",
+    "mtime": 1796087857.5736291,
+    "seen": 1796091065.768481,
+    "ast_hash": "b01d080138740cab85ebf5d727903948",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ONT.json": {
-    "mtime": 1795676903.6670349,
-    "seen": 1796083627.3399894,
-    "ast_hash": "40a0c604c00f4698c5af44ff127e9424",
+    "mtime": 1796087820.6778693,
+    "seen": 1796091065.768481,
+    "ast_hash": "cfc259c7964abffb29839f32e8339a3c",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/PEOPLE.json": {
-    "mtime": 1795676954.896389,
-    "seen": 1796083627.3399894,
-    "ast_hash": "3470186c8fbd1b220444a99a4d2f4a4e",
+    "mtime": 1796087871.976832,
+    "seen": 1796091065.768481,
+    "ast_hash": "f542b660dce27e840cd351d8809eaa5a",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/QTUM.json": {
-    "mtime": 1795676907.6747942,
-    "seen": 1796083627.3399894,
-    "ast_hash": "b697b83bdfcdccdd26fd36dcdd593824",
+    "mtime": 1796087824.7803733,
+    "seen": 1796091065.768481,
+    "ast_hash": "1ff07ff3a8d6ece6eccd66df49d643a4",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/RLC.json": {
-    "mtime": 1795676915.681409,
-    "seen": 1796083627.3399894,
-    "ast_hash": "c55fcc2ec474c8e31c213eb8f54b9366",
+    "mtime": 1796087832.7749057,
+    "seen": 1796091065.768481,
+    "ast_hash": "fb45b0fa63f2ee9691044126bc780204",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ROSE.json": {
-    "mtime": 1795676955.7435405,
-    "seen": 1796083627.3399894,
-    "ast_hash": "f8ad46466c4aa32c8310a34b02db193e",
+    "mtime": 1796087872.764301,
+    "seen": 1796091065.768481,
+    "ast_hash": "fbb77d0ec1a3c937ca5e10da564d22aa",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/RSR.json": {
-    "mtime": 1795676926.9002793,
-    "seen": 1796083627.3399894,
-    "ast_hash": "4fea8bdad1356812fb4d18a0ae82af13",
+    "mtime": 1796087843.9720788,
+    "seen": 1796091065.768481,
+    "ast_hash": "d1a87613eed4635f9dbecdd9c6761739",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/RUNE.json": {
-    "mtime": 1795676921.28357,
-    "seen": 1796083627.3399894,
-    "ast_hash": "76d8ce1af524ebaf2c6070529f72cc99",
+    "mtime": 1796087838.3703604,
+    "seen": 1796091065.768481,
+    "ast_hash": "d1a4482a2008c24b98835b2cca19558c",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/RVN.json": {
-    "mtime": 1795676934.096978,
-    "seen": 1796083627.3399894,
-    "ast_hash": "d6dfa876e60b75f21a29ac30bcd934b6",
+    "mtime": 1796087851.1719673,
+    "seen": 1796091065.768481,
+    "ast_hash": "efd15a93817c876a8088943099678b2a",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/SAND.json": {
-    "mtime": 1795676931.6992385,
-    "seen": 1796083627.3399894,
-    "ast_hash": "dfd626ac7c04c6317418e0148989caef",
+    "mtime": 1796087848.7686613,
+    "seen": 1796091065.768481,
+    "ast_hash": "056f28da2995e20fc8e3563f56ed82eb",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/SFP.json": {
-    "mtime": 1795676934.8962736,
-    "seen": 1796083627.3399894,
-    "ast_hash": "d5a090547ee905a53997a09eacf3b932",
+    "mtime": 1796087851.968266,
+    "seen": 1796091065.768481,
+    "ast_hash": "7d0666e5c2e01845a9efe2400dc733c9",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/SKL.json": {
-    "mtime": 1795676917.2779825,
-    "seen": 1796083627.3399894,
-    "ast_hash": "7aa85e260bd81c5b0d5c6d6c2c35f2f8",
+    "mtime": 1796087834.3724182,
+    "seen": 1796091065.768481,
+    "ast_hash": "f2251183a9228b11a2ab1ef4a1a4a3c8",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/SNX.json": {
-    "mtime": 1795676916.4849737,
-    "seen": 1796083627.3399894,
-    "ast_hash": "37257ad32f67e823b99b1119212a1542",
+    "mtime": 1796087833.6636527,
+    "seen": 1796091065.768481,
+    "ast_hash": "be25284116c263f792071101c01e4738",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/SUSHI.json": {
-    "mtime": 1795676920.4813654,
-    "seen": 1796083627.3399894,
-    "ast_hash": "0806c17f9c753f5288d1c7783f029636",
+    "mtime": 1796087837.5696359,
+    "seen": 1796091065.768481,
+    "ast_hash": "31fc18415fef9d1160439c53d1112821",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/THETA.json": {
-    "mtime": 1795676909.2659757,
-    "seen": 1796083627.3399894,
-    "ast_hash": "ac9e04cd405dc1686d7ff3fd1b477e1b",
+    "mtime": 1796087826.371474,
+    "seen": 1796091065.768481,
+    "ast_hash": "a646476210ba4a93ba25d416fe51028a",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/TRB.json": {
-    "mtime": 1795676919.680483,
-    "seen": 1796083627.3399894,
-    "ast_hash": "ffdc5122844a35509f36c55d2bd73ebb",
+    "mtime": 1796087836.7762191,
+    "seen": 1796091065.768481,
+    "ast_hash": "dcd07c3d42aaf1a8b7541f71db585c0e",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/TRX.json": {
-    "mtime": 1795676898.1613085,
-    "seen": 1796083627.3399894,
-    "ast_hash": "b5588b7dbe026eba7297cc2fe3d40fc5",
+    "mtime": 1796087814.9871607,
+    "seen": 1796091065.768481,
+    "ast_hash": "ed3ba1c34d822a0d1b0c92070ee6e9e0",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/UNI.json": {
-    "mtime": 1795676922.893822,
-    "seen": 1796083627.3399894,
-    "ast_hash": "aefde542c97113495a91cde4d858d2d6",
+    "mtime": 1796087839.9752152,
+    "seen": 1796091065.768481,
+    "ast_hash": "ab451b0ad8b517c96dc52c1337dd7946",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/VET.json": {
-    "mtime": 1795676906.1912508,
-    "seen": 1796083627.3399894,
-    "ast_hash": "18930c49314b2c14ed0f8c484df4cf5d",
+    "mtime": 1796087823.2139375,
+    "seen": 1796091065.768481,
+    "ast_hash": "2012d82b09211adbd50a2fa9766eba9e",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/XLM.json": {
-    "mtime": 1795676899.6663165,
-    "seen": 1796083627.3399894,
-    "ast_hash": "47f5a49b48db273fbcbc11d854a23783",
+    "mtime": 1796087816.6418407,
+    "seen": 1796091065.768481,
+    "ast_hash": "1a63cb3e89a44390405281fb41bf5bbc",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/XMR.json": {
-    "mtime": 1795676900.5571022,
-    "seen": 1796083627.3399894,
-    "ast_hash": "0c0dc376255f03798f35442e97d0d0db",
+    "mtime": 1796087817.442873,
+    "seen": 1796091065.768481,
+    "ast_hash": "bb29b7c1a639d973972ceae02c11c98a",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/XTZ.json": {
-    "mtime": 1795676902.06547,
-    "seen": 1796083627.3399894,
-    "ast_hash": "4d691da34dcba4877ae120bbc3dba605",
+    "mtime": 1796087819.0421128,
+    "seen": 1796091065.768481,
+    "ast_hash": "be7bb4f3026ba82d5607c9577aa8d667",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/YFI.json": {
-    "mtime": 1795676918.0806675,
-    "seen": 1796083627.3399894,
-    "ast_hash": "4501ff28f207f647770e83ae74e74edc",
+    "mtime": 1796087835.1706858,
+    "seen": 1796091065.768481,
+    "ast_hash": "e231be3d9178aa347651a86561484448",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ZEN.json": {
-    "mtime": 1795676929.3015554,
-    "seen": 1796083627.3399894,
-    "ast_hash": "914d30323b7a139c24702c3dd9ce59ac",
+    "mtime": 1796087846.3712075,
+    "seen": 1796091065.768481,
+    "ast_hash": "37f76367992e348ee9a271f76c18f8ec",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ZIL.json": {
-    "mtime": 1795676910.8645484,
-    "seen": 1796083627.3399894,
-    "ast_hash": "10f595211333d4a17999d4e0efb99b43",
+    "mtime": 1796087827.9672015,
+    "seen": 1796091065.768481,
+    "ast_hash": "42cf42d076b64ba3dd2122977a96b636",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ZRX.json": {
-    "mtime": 1795676912.4663167,
-    "seen": 1796083627.3399894,
-    "ast_hash": "7fe58f56ec2c10c464faa586527743fd",
+    "mtime": 1796087829.5706422,
+    "seen": 1796091065.768481,
+    "ast_hash": "8f6e32d8fbe5bf7d86bad531aaad931d",
     "semantic_hash": ""
   },
   "coin-lab-bots/build-coin-lab.sh": {
@@ -10044,15 +10044,15 @@
     "semantic_hash": ""
   },
   "candles/binance-futures/4h/ARB.json": {
-    "mtime": 1795676895.404502,
-    "seen": 1796083627.3389738,
-    "ast_hash": "2bfc1d4f685aab071583cfe15c44dee3",
+    "mtime": 1796087894.4596932,
+    "seen": 1796091065.768481,
+    "ast_hash": "9bc6ced6aa71faddc59ed2688c9d899d",
     "semantic_hash": ""
   },
   "candles/binance-futures/funding/ARB.json": {
-    "mtime": 1795676895.6700935,
-    "seen": 1796083627.3389738,
-    "ast_hash": "10c79635a314a7f8700a27d2091bed8d",
+    "mtime": 1796087894.7219837,
+    "seen": 1796091065.768481,
+    "ast_hash": "f88dedc265774fc7db3f4e6958a69542",
     "semantic_hash": ""
   },
   "research/long-history/bystrat.js": {
@@ -16236,9 +16236,9 @@
     "semantic_hash": ""
   },
   "research/trail11-nov27/NOTE.md": {
-    "mtime": 1795766097.48939,
-    "seen": 1796083627.344846,
-    "ast_hash": "39c56314e276522ab467a5446971c71d",
+    "mtime": 1796083643.4759696,
+    "seen": 1796091066.002982,
+    "ast_hash": "6d718055c9e03e2ce6be72ed4a8a38be",
     "semantic_hash": ""
   },
   "LEDGER/reports/backtest-data-usd.pdf": {
@@ -16299,6 +16299,282 @@
     "mtime": 1795428038.733926,
     "seen": 1796083627.344846,
     "ast_hash": "eb121f511bd6acb6d1d1ba9c928ba84b",
+    "semantic_hash": ""
+  },
+  "bot-tester/lib/data.js": {
+    "mtime": 1796084840.5293539,
+    "seen": 1796091065.768481,
+    "ast_hash": "1e78bf69efe945f67d18f75572498114",
+    "semantic_hash": ""
+  },
+  "bot-tester/lib/engine.js": {
+    "mtime": 1796085116.4959457,
+    "seen": 1796091065.768481,
+    "ast_hash": "a62316169394e7bcb34d4fc23f45f418",
+    "semantic_hash": ""
+  },
+  "bot-tester/lib/exchange.js": {
+    "mtime": 1796084822.9352846,
+    "seen": 1796091065.768481,
+    "ast_hash": "5d0597a7de6bc84131d0caed78f7cd7c",
+    "semantic_hash": ""
+  },
+  "bot-tester/lib/report.js": {
+    "mtime": 1796084886.302046,
+    "seen": 1796091065.768481,
+    "ast_hash": "3c6b244fef8f71d5f4f2c3e806991484",
+    "semantic_hash": ""
+  },
+  "bot-tester/lib/runtime.js": {
+    "mtime": 1796084827.6966052,
+    "seen": 1796091065.768481,
+    "ast_hash": "2b017addcdd534cd3446c296acb42836",
+    "semantic_hash": ""
+  },
+  "bot-tester/lib/sandbox.js": {
+    "mtime": 1796084832.9437094,
+    "seen": 1796091065.768481,
+    "ast_hash": "0be5d33e374bdbd23af99780fc695e37",
+    "semantic_hash": ""
+  },
+  "bot-tester/lib/verify.js": {
+    "mtime": 1796102098.3845935,
+    "seen": 1796102372.9577293,
+    "ast_hash": "908b4f8d39b5111b1c4022ad344890f0",
+    "semantic_hash": ""
+  },
+  "bot-tester/run.js": {
+    "mtime": 1796084895.515487,
+    "seen": 1796091065.768481,
+    "ast_hash": "508896770baeb42ab2f9cca98e463827",
+    "semantic_hash": ""
+  },
+  "bot-tester/specs.json": {
+    "mtime": 1796093524.7057214,
+    "seen": 1796102372.958732,
+    "ast_hash": "16bb851af0502208c7db9409c63aaf20",
+    "semantic_hash": ""
+  },
+  "bot-tester/test/tester.test.js": {
+    "mtime": 1796085131.0986876,
+    "seen": 1796091065.768481,
+    "ast_hash": "dda8b606537661a80fd85ca44a5ae2d9",
+    "semantic_hash": ""
+  },
+  "bot-tester/test/webapp.test.js": {
+    "mtime": 1796085429.7701643,
+    "seen": 1796091065.768481,
+    "ast_hash": "5d419e46aca329ab078ed3124d4af3bf",
+    "semantic_hash": ""
+  },
+  "bot-tester/vps.json": {
+    "mtime": 1796085265.194729,
+    "seen": 1796091065.768481,
+    "ast_hash": "fb72c07c75f022f2fbaabc2b791f823d",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/capped_2020-01-01_2021-01-01.json": {
+    "mtime": 1796088907.897146,
+    "seen": 1796091065.8976488,
+    "ast_hash": "6333d7c19210da93cbacdf1942267f3a",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/capped_2021-01-01_2022-01-01.json": {
+    "mtime": 1796088267.7397976,
+    "seen": 1796091065.8976488,
+    "ast_hash": "bed95dfb87a57edf0e528e06021fbde0",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/capped_2022-01-01_2023-01-01.json": {
+    "mtime": 1796088294.731297,
+    "seen": 1796091065.8976488,
+    "ast_hash": "d471b7e900d1f9236717ce56218461a2",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/capped_2023-01-01_2024-01-01.json": {
+    "mtime": 1796088682.52843,
+    "seen": 1796091065.8976488,
+    "ast_hash": "5392b6f5657bd3246b748026edf43e3d",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/capped_2024-01-01_2025-01-01.json": {
+    "mtime": 1796088741.28453,
+    "seen": 1796091065.8976488,
+    "ast_hash": "a2f2b90779d8d58aeaf47dcd8e9d2ace",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/capped_2025-01-01_2026-01-01.json": {
+    "mtime": 1796088747.836915,
+    "seen": 1796091065.8976488,
+    "ast_hash": "f5338609cb3e410b306312c91814f2cf",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/capped_2026-01-01_2026-11-30.json": {
+    "mtime": 1796088305.943434,
+    "seen": 1796091065.8976488,
+    "ast_hash": "cbc4df0e2c44b4dfb7afebec4f76394e",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/nocap_2020-01-01_2021-01-01.json": {
+    "mtime": 1796089615.713643,
+    "seen": 1796091065.8976488,
+    "ast_hash": "fe96bb11f6895cdf9ac405ebf9667a80",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/nocap_2021-01-01_2022-01-01.json": {
+    "mtime": 1796089044.0074964,
+    "seen": 1796091065.8976488,
+    "ast_hash": "7457cb5aa2983c927aa4e15b24d6c2ec",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/nocap_2022-01-01_2023-01-01.json": {
+    "mtime": 1796089251.4255605,
+    "seen": 1796091065.8976488,
+    "ast_hash": "502fa34bd9249bdf741a65af5c9ad29c",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/nocap_2023-01-01_2024-01-01.json": {
+    "mtime": 1796089422.185591,
+    "seen": 1796091065.8976488,
+    "ast_hash": "32facd27dc0e4041083ac879373269e7",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/nocap_2024-01-01_2025-01-01.json": {
+    "mtime": 1796089493.7171018,
+    "seen": 1796091065.8976488,
+    "ast_hash": "67771024edb93db39aed3cc429a0cc5c",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/nocap_2025-01-01_2026-01-01.json": {
+    "mtime": 1796089621.0787008,
+    "seen": 1796091065.8976488,
+    "ast_hash": "827293b3519162add5a9233a04536f49",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/nocap_2026-01-01_2026-11-30.json": {
+    "mtime": 1796089090.0664287,
+    "seen": 1796091065.8976488,
+    "ast_hash": "6d7205741373ef79df3dd79e9cae4456",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/report.js": {
+    "mtime": 1796100903.6591578,
+    "seen": 1796102373.0972881,
+    "ast_hash": "b7fbf3bc2fb179ca2c082b1edc5e8089",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/run.js": {
+    "mtime": 1796087963.3559034,
+    "seen": 1796091065.8976488,
+    "ast_hash": "649aaa64ff64ed728cf4a1992e4f692c",
+    "semantic_hash": ""
+  },
+  "bot-tester/README.md": {
+    "mtime": 1796086121.6516266,
+    "seen": 1796091065.9373186,
+    "ast_hash": "e9e36f4344fedfc82b77538da80acf9c",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/REPORT.md": {
+    "mtime": 1796100908.546232,
+    "seen": 1796102373.2006588,
+    "ast_hash": "1a12efaf9921770d1485aa60d357b00b",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/log.txt": {
+    "mtime": 1796090930.7886577,
+    "seen": 1796091066.002982,
+    "ast_hash": "c0ceb1ecdb01a907cb0b8bd90eae6690",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/realism.js": {
+    "mtime": 1796092968.078394,
+    "seen": 1796093227.1818502,
+    "ast_hash": "c12e0fa5fc24ed5b68665017f879512e",
+    "semantic_hash": ""
+  },
+  "research/live-parity/baseline-R.json": {
+    "mtime": 1796102102.2573948,
+    "seen": 1796102373.0691211,
+    "ast_hash": "3ab4687a6a965cfae983fb04421d2290",
+    "semantic_hash": ""
+  },
+  "research/live-parity/live-usd.json": {
+    "mtime": 1796102102.2573948,
+    "seen": 1796102373.0691211,
+    "ast_hash": "a162768cfecfac271c7c8decdf9914b5",
+    "semantic_hash": ""
+  },
+  "research/live-parity/months/2026-11.json": {
+    "mtime": 1796102151.167742,
+    "seen": 1796102373.0691211,
+    "ast_hash": "e0ceed3bf8b07fc5f2b68b55a80ea5a8",
+    "semantic_hash": ""
+  },
+  "research/live-parity/notes.json": {
+    "mtime": 1796102145.1182344,
+    "seen": 1796102373.0691211,
+    "ast_hash": "c283cb754f4fe15a6fe9e0e80e3435dc",
+    "semantic_hash": ""
+  },
+  "research/live-parity/parity.js": {
+    "mtime": 1796102145.1182344,
+    "seen": 1796102373.0691211,
+    "ast_hash": "ad2af875e055be8c9a379ab12620a20a",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/live-check.js": {
+    "mtime": 1796100917.186803,
+    "seen": 1796102373.0952885,
+    "ast_hash": "3b10cd0b4b9ec28851295b81f36575f1",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/live-check.json": {
+    "mtime": 1796100917.4004605,
+    "seen": 1796102373.0962882,
+    "ast_hash": "7291671fdadbda7c920ff3acb4b0bdb5",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/verify-2026-10-24T0000Z.json": {
+    "mtime": 1796093538.9960783,
+    "seen": 1796102373.0962882,
+    "ast_hash": "22487aa022721ce8b735e5e8900ae6d1",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/verify-2026-11-01T0000Z.json": {
+    "mtime": 1796093550.7704768,
+    "seen": 1796102373.0962882,
+    "ast_hash": "2901a99af9b62cef7cffe6856ac54c1c",
+    "semantic_hash": ""
+  },
+  "research/live-parity/PARITY.md": {
+    "mtime": 1796102151.1687434,
+    "seen": 1796102373.184461,
+    "ast_hash": "e8dcb629cddb92f5c42881ff5f1492c9",
+    "semantic_hash": ""
+  },
+  "research/live-parity/README.md": {
+    "mtime": 1796102145.1594,
+    "seen": 1796102373.184461,
+    "ast_hash": "4253551f9c9375d41f086922d9d86a25",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/LIVE-VS-BACKTEST.md": {
+    "mtime": 1796100917.1952343,
+    "seen": 1796102373.2006588,
+    "ast_hash": "3adc68f45f5ba7ffedc38f41dc56c59d",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/verify-2026-10-24T0000Z.md": {
+    "mtime": 1796093538.9856405,
+    "seen": 1796102373.2006588,
+    "ast_hash": "ce1f1400178810d089561bb6ccf41cd9",
+    "semantic_hash": ""
+  },
+  "research/tricore-30k-dec01/out/verify-2026-11-01T0000Z.md": {
+    "mtime": 1796093550.769471,
+    "seen": 1796102373.2006588,
+    "ast_hash": "8c091d5706b0b871a3974bf421664729",
     "semantic_hash": ""
   },
   "LEDGER/package-lock.json": {

@@ -1,0 +1,22 @@
+{
+ "2026-11": {
+  "bbcore": {
+   "trades": 22,
+   "usd": 50.87,
+   "fees": -4.53,
+   "funding": 0.53
+  },
+  "icore": {
+   "trades": 6,
+   "usd": 9.37,
+   "fees": -0.25,
+   "funding": 0.06
+  },
+  "tcore": {
+   "trades": 4,
+   "usd": -4.61,
+   "fees": -0.38,
+   "funding": -0.09
+  }
+ }
+}

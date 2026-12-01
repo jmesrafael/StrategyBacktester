@@ -1,0 +1,18 @@
+capped_2021-01-01_2022-01-01 end PHP 435845 trades 447 worst drop 41.3% errors 11253 skips [{"trade already open":971,"waiting after a loss":44,"rules v4 filter":46},{},{}] maxNotional 2791
+capped_2022-01-01_2023-01-01 end PHP 108583 trades 510 worst drop 36.7% errors 6573 skips [{"trade already open":1017,"rules v4 filter":117,"waiting after a loss":49},{},{}] maxNotional 763
+capped_2026-01-01_2026-11-30 end PHP 235748 trades 602 worst drop 47.5% errors 0 skips [{"trade already open":1201,"rules v4 filter":54,"waiting after a loss":65},{},{"not enough margin":130}] maxNotional 1600
+capped_2023-01-01_2024-01-01 end PHP 217540 trades 607 worst drop 53.5% errors 1714 skips [{"rules v4 filter":126,"trade already open":1118,"waiting after a loss":47},{"not enough margin":8},{"not enough margin":85}] maxNotional 1581
+capped_2024-01-01_2025-01-01 end PHP 127402 trades 671 worst drop 44.6% errors 0 skips [{"trade already open":1343,"rules v4 filter":122,"waiting after a loss":65},{},{"not enough margin":147}] maxNotional 767
+capped_2025-01-01_2026-01-01 end PHP 229046 trades 637 worst drop 43.7% errors 0 skips [{"trade already open":1290,"waiting after a loss":71,"rules v4 filter":69},{},{"not enough margin":161}] maxNotional 1615
+capped_2020-01-01_2021-01-01 end PHP 66712 trades 262 worst drop 41.9% errors 24183 skips [{"rules v4 filter":17,"trade already open":432,"waiting after a loss":28},{},{}] maxNotional 706
+nocap_2021-01-01_2022-01-01 end PHP 435845 trades 447 worst drop 41.3% errors 11253 skips [{"trade already open":971,"waiting after a loss":44,"rules v4 filter":46},{},{}] maxNotional 2791
+nocap_2026-01-01_2026-11-30 end PHP 235748 trades 602 worst drop 47.5% errors 0 skips [{"trade already open":1201,"rules v4 filter":54,"waiting after a loss":65},{},{"not enough margin":130}] maxNotional 1600
+nocap_2022-01-01_2023-01-01 end PHP 108583 trades 510 worst drop 36.7% errors 6573 skips [{"trade already open":1017,"rules v4 filter":117,"waiting after a loss":49},{},{}] maxNotional 763
+nocap_2023-01-01_2024-01-01 end PHP 217540 trades 607 worst drop 53.5% errors 1714 skips [{"rules v4 filter":126,"trade already open":1118,"waiting after a loss":47},{"not enough margin":8},{"not enough margin":85}] maxNotional 1581
+nocap_2024-01-01_2025-01-01 end PHP 127402 trades 671 worst drop 44.6% errors 0 skips [{"trade already open":1343,"rules v4 filter":122,"waiting after a loss":65},{},{"not enough margin":147}] maxNotional 767
+nocap_2020-01-01_2021-01-01 end PHP 66712 trades 262 worst drop 41.9% errors 24183 skips [{"rules v4 filter":17,"trade already open":432,"waiting after a loss":28},{},{}] maxNotional 706
+nocap_2025-01-01_2026-01-01 end PHP 229046 trades 637 worst drop 43.7% errors 0 skips [{"trade already open":1290,"waiting after a loss":71,"rules v4 filter":69},{},{"not enough margin":161}] maxNotional 1615
+capped-flat_2020-01-01_2026-11-30 end PHP 43805238 trades 3788 worst drop 41.8% errors 43711 skips [{"rules v4 filter":543,"trade already open":7377,"waiting after a loss":373},{},{"not enough margin":89}] maxNotional 131360
+capped_2020-01-01_2026-11-30 end PHP 42951651 trades 3790 worst drop 41.9% errors 43711 skips [{"rules v4 filter":543,"trade already open":7375,"waiting after a loss":375},{},{"not enough margin":89}] maxNotional 131296
+nocap-flat_2020-01-01_2026-11-30 end PHP 458923891 trades 3789 worst drop 41.8% errors 43711 skips [{"rules v4 filter":543,"trade already open":7377,"waiting after a loss":373},{},{"not enough margin":91}] maxNotional 3105962
+nocap_2020-01-01_2026-11-30 end PHP 311211939 trades 3794 worst drop 41.9% errors 43711 skips [{"rules v4 filter":543,"trade already open":7375,"waiting after a loss":375},{},{"not enough margin":91}] maxNotional 2202911
