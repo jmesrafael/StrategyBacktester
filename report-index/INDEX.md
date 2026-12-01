@@ -597,6 +597,7 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - score-bb.json — score-bb.json (2026-11-27)
 - score-ic.json — score-ic.json (2026-11-27)
 - score-tc.json — score-tc.json (2026-11-27)
+- score.json — score.json (2026-11-27)
 - shuf10.txt — block 1 live      profit 100% median end 894113 p5 end 833971 median fall 15.9 p95 fall 24.9 (2026-11-27)
 - surv-f1.json — surv-f1.json (2026-11-27)
 - surv-f1.txt — T-CORE trail 10: 12-month starts higher return 58/71, smaller fall 62/71, both 52/71; worst 12-month fall 53.5 vs 54.3; losing windows 0 vs 0 (2026-11-27)
