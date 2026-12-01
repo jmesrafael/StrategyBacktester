@@ -1390,7 +1390,7 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - results.json — results.json (2026-11-19)
 
 ## research/trail11-nov27
-- NOTE.md — T-CORE trailing stop 14 -> 11 ATR (recorded 2026-11-27) (2026-11-27)
+- NOTE.md — T-CORE trailing stop 14 -> 11 ATR (recorded 2026-11-27) (2026-12-01)
 
 ## research/tri-vs-four-nov27
 - RESULTS.md — TRI-CORE vs 4 bots (+ BB 1H WIDE): ₱1,000 from Jan 2020 (Nov 27, 2026) (2026-12-01)
