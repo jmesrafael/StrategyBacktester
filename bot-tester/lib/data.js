@@ -22,7 +22,7 @@ function specs() {
 
 // public MEXC market data only (no key): contract specs and 4h candles, through the bot's own client
 async function fetchMexc(coins, fromSec, log = console.log) {
-  const { createClient } = require('../../../Bots/BB-Core/mexc.js');
+  const { createClient } = require('../../../tricore-bot/BB-Core/mexc.js');
   const api = createClient({}), contracts = {};
   fs.mkdirSync(MEXC_DIR, { recursive: true });
   const KEEP = ['symbol', 'contractSize', 'minVol', 'maxVol', 'volUnit', 'priceUnit', 'maxLeverage', 'maintenanceMarginRate', 'takerFeeRate', 'makerFeeRate'];

@@ -26,7 +26,7 @@
   "bots": {
     "bbcore": {
       "label": "BB-CORE",
-      "repo": "../../Bots/BB-Core",
+      "repo": "../../tricore-bot/BB-Core",
       "main": "lucidio.js",
       "core": "lucidio-core.js",
       "allowEnv": "LUCIDIO_ALLOW_LIVE",
@@ -53,7 +53,7 @@
     },
     "icore": {
       "label": "I-CORE",
-      "repo": "../../Bots/I-Core",
+      "repo": "../../tricore-bot/I-Core",
       "main": "icore.js",
       "core": "icore-core.js",
       "allowEnv": "ICORE_ALLOW_LIVE",
@@ -78,7 +78,7 @@
     },
     "tcore": {
       "label": "T-CORE",
-      "repo": "../../Bots/T-Core",
+      "repo": "../../tricore-bot/T-Core",
       "livePatch": "apply-tcore-live-patch.js",
       "main": "icore.js",
       "core": "icore-core.js",

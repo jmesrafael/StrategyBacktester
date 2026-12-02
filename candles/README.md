@@ -70,3 +70,12 @@ The rest are exchange-side, not download errors:
 
 ## Not here
 - Delisted coins (survivorship bias: results on this set look better than on a true historical universe).
+
+## Pre-2020 history: spot spliced in front of the perp (added Dec 2 2026)
+`node spot-history.js` downloads Binance SPOT 1h/4h (api.binance.com) for 48 coins listed before 2020 (BTC/ETH from Aug 2017) and builds a spliced series:
+spot bars before the coin's first perp bar + the perp bars from `binance-futures`. Same row format `[t,o,h,l,c,vol]`.
+- `binance-spot/{1h,4h}/<COIN>.json` raw spot, up to the perp start (spot-only coins FET TFUEL DUSK WIN CVC STX FTT: to today)
+- LONG-TERM SET: coins.json group `longterm` (from_2017 5, from_2018 9, from_2019 27, spot_only 7); `C.longTerm()` lists the 41 perp-backed coins, `C.loadLong(coin,"4h")` loads the spliced series
+- `binance-spliced/{1h,4h}/<COIN>.json` the merged series to backtest on; `binance-spliced/MANIFEST.json` has the splice time, price jump at the splice and gaps per coin
+- Known limits: no funding before the perp existed; spot and perp are different markets; the splice jump is small for most coins but 7-9% on ENJ ALGO MTL ANKR HOT THETA HBAR (thin early perps, the perp's first bar opens at a placeholder price - BTC 10000). 8-20 small gaps per coin are exchange maintenance on spot. Do not trade logic that needs funding on the spliced part.
+- Load: `JSON.parse(fs.readFileSync('binance-spliced/4h/BTC.json'))`

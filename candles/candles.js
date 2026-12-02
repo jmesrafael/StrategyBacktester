@@ -25,6 +25,10 @@ module.exports = {
   ROOT, SECS,
   load(coin, tf, o) { if (!SECS[tf]) throw new Error('tf must be 1m, 1h or 4h'); return slice(read(path.join(ROOT, tf, `${coin.toUpperCase()}.json`)), o); },
   funding(coin, o) { return slice(read(path.join(ROOT, 'funding', `${coin.toUpperCase()}.json`)), o); },
+  // long-term set (history before 2020, spliced spot+perp): longTerm() = all perp-backed coins, longTerm('2017'|'2018'|'2019'|'spot_only') = one tier
+  longTerm(tier) { const g = JSON.parse(fs.readFileSync(path.join(__dirname, 'coins.json'))).longterm; const t = tier ? [g[tier.startsWith('spot') ? 'spot_only' : 'from_' + tier]] : [g.from_2017, g.from_2018, g.from_2019]; return t.flat(); },
+  // spliced series (spot before the perp listing + perp): same rows as load()
+  loadLong(coin, tf, o) { if (!SECS[tf] || tf === '1m') throw new Error('tf must be 1h or 4h'); return slice(read(path.join(__dirname, 'binance-spliced', tf, `${coin.toUpperCase()}.json`)), o); },
   coins() { return fs.readdirSync(path.join(ROOT, '1h')).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).sort(); },
   closeTime(bar, tf) { return bar[0] + SECS[tf]; },
 };
