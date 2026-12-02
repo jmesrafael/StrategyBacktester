@@ -1,7 +1,10 @@
 // config.js — shared constants and theme tokens
 window.CFG = {
   // Symbols — Binance USDT-M perpetuals ("XXXUSDT.P"), loaded directly (see js/binance.js)
-  SYMBOLS: ['SOLUSDT.P', 'ZECUSDT.P', 'ADAUSDT.P', 'NEARUSDT.P', 'BTCUSDT.P', 'ETHUSDT.P', 'XRPUSDT.P', 'DOGEUSDT.P', 'GALAUSDT.P'],
+  // The coins the VPS bots trade come first (vps.json, Dec 1 2026): I-CORE SOL ZEC NEAR ADA GALA ETH, BB-CORE SOL ZEC NEAR ADA GALA ARB,
+  // T-CORE SOL ZEC NEAR ADA GALA ETH SUI ARB. The rest follow.
+  VPS_SYMBOLS: ['SOLUSDT.P', 'ZECUSDT.P', 'NEARUSDT.P', 'ADAUSDT.P', 'GALAUSDT.P', 'ETHUSDT.P', 'ARBUSDT.P', 'SUIUSDT.P'],
+  SYMBOLS: ['SOLUSDT.P', 'ZECUSDT.P', 'NEARUSDT.P', 'ADAUSDT.P', 'GALAUSDT.P', 'ETHUSDT.P', 'ARBUSDT.P', 'SUIUSDT.P', 'BTCUSDT.P', 'XRPUSDT.P', 'DOGEUSDT.P'],
   INTERVALS: [
     ['1', '1m'], ['3', '3m'], ['5', '5m'], ['15', '15m'], ['30', '30m'],
     ['60', '1h'], ['120', '2h'], ['240', '4h'], ['360', '6h'], ['720', '12h'],
@@ -33,7 +36,7 @@ window.CFG = {
   MIN_FRAME_MS: 6,
 
   // Default history = 1 Jan 2020 → now (10000 candles was only ~14 months on 1h).
-  DEFAULTS: { symbol: 'SOLUSDT.P', interval: '60', maxCandles: 1000000000, candleStyle: 'mono' },
+  DEFAULTS: { symbol: 'SOLUSDT.P', interval: '240', maxCandles: 1000000000, candleStyle: 'mono' },
 
   // Replay trading simulator
   START_BALANCE: 10000,
@@ -50,7 +53,7 @@ window.CFG = {
     defaults: 'cr.defaults', version: 'cr.schema',
     drawLabels: 'cr.drawLabels', drawings: 'cr.drawings',
     stratInputs: 'cr.stratInputs', lastStrategy: 'cr.lastStrategy',
-    chartType: 'cr.chartType', defaultSymbolV: 'cr.defaultSymbolV' },
+    chartType: 'cr.chartType', defaultSymbolV: 'cr.defaultSymbolV', defaultTfV: 'cr.defaultTfV' },
 
   // Future whitespace slots appended to the time axis so date/time labels (and
   // the crosshair time label) keep showing past the last candle / replay cut.

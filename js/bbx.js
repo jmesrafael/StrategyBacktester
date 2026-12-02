@@ -23,7 +23,7 @@ function makeBBX(opts = {}) {
   let lastAlertKey = null, toastEl = null, toastTimer = null;
   let calBackdrop = null, calMonth = null;   // performance calendar modal state (calMonth: {y, m} 0-based month)
 
-  const DEFAULTS = NT ? { rules: 'v3', period: 20, mult: 1.8, trendLen: 200, targetR: 0, maxBars: 42, v4: true, history: true, notify: true }
+  const DEFAULTS = NT ? { rules: 'v3', period: 20, mult: 1.8, trendLen: 200, targetR: 0, maxBars: 42, v4: true, live: true, history: true, notify: true }
     : { period: 20, mult: 2, trendLen: 200, targetR: 3, maxBars: 48, history: true, notify: true };
   let P = { ...DEFAULTS };
   const C = { long: '#22c55e', short: '#ef5350', tp: 'rgba(34,197,94,', sl: 'rgba(239,83,80,', band: '#42a5f5', sma: '#ffb74d' };
@@ -31,9 +31,13 @@ function makeBBX(opts = {}) {
   // ---- the rules (pure; also used for testing) ----------------------------
   // candles: closed candles only. Returns { trades, open, setup }.
   // BB-Core: the bot's engine, reshaped to what this file draws. Rules v4 need volume on every candle; without it they are left off.
+  const LIVE_V4_FROM = Date.UTC(2026, 10, 26) / 1000;
   function botScan(B, p) {
     const v4 = p.v4 && B.every((c) => Number.isFinite(c.volume));
-    const r = BBCore.backtest(B, { bbLen: p.period, bbMult: p.mult, trendLen: p.trendLen, maxBars: p.maxBars, interval: ivSecs, tweakFrom: v4 ? 0 : null, sizeMult: 1.05 });
+    // Live dates (default): the trades as the VPS bot took them: signal candles before Nov 14 2026 under the old rules (2σ, 48 candles, no wait),
+    // rules v4 from the VPS's tweakFrom (Nov 26 2026 00:00 UTC, bot-tester/vps.json). Off: today's rules over the whole history.
+    const cfg = { bbLen: p.period, bbMult: p.mult, trendLen: p.trendLen, maxBars: p.maxBars, interval: ivSecs, tweakFrom: v4 ? (p.live ? LIVE_V4_FROM : 0) : null, sizeMult: 1.05 };
+    const r = p.live ? BBCore.backtestLiveRules(B, cfg) : BBCore.backtest(B, cfg);
     const last = B[B.length - 1], o = r.open, s = r.setup;
     return { trades: r.trades.map((t) => ({ ...t, sig: t.i0 - 1 })),
       open: o ? { ...o, now: last.close, R: o.dir * (last.close - o.entry) / Math.abs(o.entry - o.stop) } : null,
@@ -243,7 +247,7 @@ function makeBBX(opts = {}) {
   }
   function updateParams(patch) { Object.assign(P, patch); if (active) compute(lastCandles, ivSecs); }
   function getDefaults() { return { ...DEFAULTS }; }
-  function label_(p) { return `🎯 ${NT ? 'BB-Core' : 'BB Breakout'} ${p.period}/${p.mult}${p.trendLen > 0 ? ' · SMA' + p.trendLen : ''}${NT && p.v4 ? ' · v4' : ''}`; }
+  function label_(p) { return `🎯 ${NT ? 'BB-Core' : 'BB Breakout'} ${p.period}/${p.mult}${p.trendLen > 0 ? ' · SMA' + p.trendLen : ''}${NT && p.v4 ? ' · v4' : ''}${NT && p.live ? ' · live dates' : ''}`; }
   // short status for the legend: what is happening on the last closed candle
   function status() {
     if (!active || !res) return '';
@@ -267,7 +271,8 @@ function makeBBX(opts = {}) {
           [1, 2, 3, 4, 5].map((v) => `<button type="button" class="bx-rp${p.targetR === v ? ' active' : ''}" data-r="${v}">${v}R</button>`).join('') +
         `</div>`) +
       `<label style="grid-column:1/-1">Exit after (candles, 0=off) <input type="number" class="bx-m" min="0" max="500" value="${p.maxBars}"></label>` +
-      (NT ? `<label style="grid-column:1/-1" class="st-row"><span>Rules v4 (shorts need Intraday Intensity below 0)</span><input type="checkbox" class="bx-v4" ${p.v4 ? 'checked' : ''}></label>` : '') +
+      (NT ? `<label style="grid-column:1/-1" class="st-row"><span>Rules v4 (shorts need Intraday Intensity below 0)</span><input type="checkbox" class="bx-v4" ${p.v4 ? 'checked' : ''}></label>` +
+        `<label style="grid-column:1/-1" class="st-row"><span>Live dates (old rules before Nov 14, v4 from Nov 26, as the VPS traded)</span><input type="checkbox" class="bx-l" ${p.live ? 'checked' : ''}></label>` : '') +
       `<label style="grid-column:1/-1" class="st-row"><span>Show past trades</span><input type="checkbox" class="bx-h" ${p.history ? 'checked' : ''}></label>` +
       `<label style="grid-column:1/-1" class="st-row"><span>Alert on a new setup</span><input type="checkbox" class="bx-a" ${p.notify ? 'checked' : ''}></label>` +
       `<div style="grid-column:1/-1;font-size:9px;opacity:.75">` + (NT
@@ -288,7 +293,7 @@ function makeBBX(opts = {}) {
         onChange({ targetR: v });
       });
     }
-    if (NT) cfg.querySelector('.bx-v4').onchange = (e) => onChange({ v4: e.target.checked });
+    if (NT) { cfg.querySelector('.bx-v4').onchange = (e) => onChange({ v4: e.target.checked }); cfg.querySelector('.bx-l').onchange = (e) => onChange({ live: e.target.checked }); }
     cfg.querySelector('.bx-h').onchange = (e) => onChange({ history: e.target.checked });
     cfg.querySelector('.bx-a').onchange = (e) => { onChange({ notify: e.target.checked }); if (e.target.checked && typeof Notification !== 'undefined' && Notification.permission === 'default') { try { Notification.requestPermission(); } catch {} } };
     return cfg;

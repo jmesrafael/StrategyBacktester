@@ -41,24 +41,25 @@ const IndicatorManager = (() => {
       label: (p) => SMCIndicator.label(p),
       defaults: () => ({ ...SMCIndicator.getDefaults() }),
     },
-    bbx: {
-      name: '🎯 BB Breakout setups (entry · SL · TP)',
-      label: (p) => BBXIndicator.label(p),
-      defaults: () => ({ ...BBXIndicator.getDefaults() }),
-    },
+    // The three bot indicators (each runs the VPS bot's own engine). The old generic "BB Breakout 3R" indicator was removed from the list.
     bbn: {
-      name: '🎯 BB Breakout setups — no target (entry · SL · runs)',
+      name: '🎯 BB-CORE (entry · SL · time exit)',
       label: (p) => BBNIndicator.label(p),
       defaults: () => ({ ...BBNIndicator.getDefaults() }),
     },
     icx: {
-      name: '🧭 I-Core setups (entry · SL · trailing stop)',
+      name: '🧭 I-CORE (entry · SL · trailing stop)',
       label: (p) => ICXIndicator.label(p),
       defaults: () => ({ ...ICXIndicator.getDefaults() }),
     },
+    tcx: {
+      name: '🔱 T-CORE (entry · SL · trailing stop)',
+      label: (p) => TCXIndicator.label(p),
+      defaults: () => ({ ...TCXIndicator.getDefaults() }),
+    },
   };
   // the setup indicators (one shared overlay each, a performance calendar each)
-  const SETUPS = { bbx: () => BBXIndicator, bbn: () => BBNIndicator, icx: () => ICXIndicator };
+  const SETUPS = { bbn: () => BBNIndicator, icx: () => ICXIndicator, tcx: () => TCXIndicator };
 
   const RSI_PANE = 1;   // stacked sub-pane below the main price/volume pane
 
@@ -97,6 +98,8 @@ const IndicatorManager = (() => {
   function restore() {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(CFG.STORE.indicators)); } catch {}
+    // an indicator saved under the removed "BB Breakout 3R" (bbx) becomes BB-CORE; unknown types are dropped
+    if (saved) saved = saved.map((s) => (s.type === 'bbx' ? { ...s, type: 'bbn', params: {} } : s)).filter((s) => REGISTRY[s.type]);
     if (saved && saved.length) {
       saved.forEach((s) => materialize(s.type, s.params, s.visible, s.id));
       idSeq = Math.max(idSeq, ...saved.map((s) => s.id + 1));
@@ -109,7 +112,7 @@ const IndicatorManager = (() => {
 
   // ---- instance lifecycle --------------------------------------------------
   // a BB-Core / I-Core setups indicator saved before rules v3 keeps its look but takes today's rule settings
-  const RULE_KEYS = { bbn: ['rules', 'period', 'mult', 'trendLen', 'maxBars', 'v4'], icx: ['rules', 'kInit', 'kTrail', 'trendLen'] };
+  const RULE_KEYS = { bbn: ['rules', 'period', 'mult', 'trendLen', 'maxBars', 'v4'], icx: ['rules', 'kInit', 'kTrail', 'trendLen'], tcx: ['rules', 'kInit', 'kTrail', 'trendLen'] };
   const currentRules = (type, p) => { if (!RULE_KEYS[type] || !p || p.rules === 'v3') return p; const out = { ...p }; RULE_KEYS[type].forEach((k) => delete out[k]); return out; };
   function materialize(type, params, visible, id) {
     const inst = { id: id != null ? id : idSeq++, type, visible: visible !== false,
@@ -180,7 +183,7 @@ const IndicatorManager = (() => {
 
   function add(type, params) {
     // single-instance types (they own one shared overlay)
-    if (['volume', 'fvg', 'smc', 'bbx', 'bbn', 'icx'].includes(type) && instances.some((i) => i.type === type)) return;
+    if (['volume', 'fvg', 'smc', 'bbn', 'icx', 'tcx'].includes(type) && instances.some((i) => i.type === type)) return;
     materialize(type, params || {});
     recompute(lastCandles);
     renderPanel(); refreshBadge(); persist();

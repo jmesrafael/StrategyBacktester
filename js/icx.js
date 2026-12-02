@@ -10,7 +10,11 @@
 // So the boxes differ from BB Breakout's in one way: red = entry → first stop (the 1R risked), green = entry → the best price the trade
 // reached; the dotted line is the trailing stop candle by candle. Signals use closed candles only. Results in R, costs included
 // (fees, slippage, funding — as in the bot's research); untick "Include costs" for R before costs.
-const ICXIndicator = (() => {
+// One factory, two bots: makeICX('icore') = 🧭 I-Core, makeICX('tcore') = 🔱 T-CORE (same trail machinery, Bollinger entry instead of the cloud).
+// "Live dates" (default on) draws the trades as the VPS bot really took them: a signal candle before Nov 14 2026 keeps the old rules (the engine's
+// backtestLiveRules, the same function the bot's compare tool uses); untick it to see today's rules over the whole history.
+function makeICX(KIND) {
+  const T = KIND === 'tcore', Core = () => (T ? TCore : ICore), NAME = T ? 'T-CORE' : 'I-Core', ICON = T ? '🔱' : '🧭', TAG = T ? 'TC' : 'IC';
   let chart, series, container, canvas, ctx;
   let active = false;
   let lastCandles = [], ivSecs = 14400;
@@ -20,18 +24,21 @@ const ICXIndicator = (() => {
   let lastAlertKey = null, toastEl = null, toastTimer = null;
   let calBackdrop = null, calMonth = null;   // performance calendar modal state (calMonth: {y, m} 0-based month)
 
-  const DEFAULTS = { rules: 'v3', kInit: 1.75, kTrail: 7, trendLen: 200, costs: true, history: true, notify: true };
+  const DEFAULTS = T ? { rules: 'v3', kInit: 2, kTrail: 14, trendLen: 200, live: true, costs: true, history: true, notify: true }
+    : { rules: 'v3', kInit: 1.75, kTrail: 7, trendLen: 200, live: true, costs: true, history: true, notify: true };
   let P = { ...DEFAULTS };
-  const C = { long: '#22c55e', short: '#ef5350', tp: 'rgba(34,197,94,', sl: 'rgba(239,83,80,', cloud: '#9575cd', cloudFill: 'rgba(149,117,205,0.08)', sma: '#ffb74d', trail: '#fbbf24' };
+  const C = { long: '#22c55e', short: '#ef5350', tp: 'rgba(34,197,94,', sl: 'rgba(239,83,80,', cloud: T ? '#42a5f5' : '#9575cd', cloudFill: T ? 'rgba(66,165,245,0.07)' : 'rgba(149,117,205,0.08)', sma: '#ffb74d', trail: '#fbbf24' };
 
   // ---- the rules: the bot's engine ---------------------------------------------
   // candles: closed candles only. Returns { trades, open, setup } as ICore.backtest does, plus each trade's trailing-stop path for drawing.
   function scan(B, p, iv) {
-    const cfg = { kInit: p.kInit, kTrail: p.kTrail, trendLen: p.trendLen, interval: iv || 14400, cost: p.costs ? ICore.DEFAULTS.cost : ICore.FREE };
-    const r = ICore.backtest(B, cfg), atr = ICore.atrSeries(B);
+    const K = Core(), cfg = { kInit: p.kInit, kTrail: p.kTrail, trendLen: p.trendLen, interval: iv || 14400, cost: p.costs ? K.DEFAULTS.cost : K.FREE };
+    const r = p.live ? K.backtestLiveRules(B, cfg) : K.backtest(B, cfg), atr = K.atrSeries(B);
+    const legacyAt = (i0) => p.live && B[i0].time - cfg.interval < K.RULES_V3_FROM;   // a trade whose signal candle came before the rules change keeps the old rules
     // The stop that was in force during each candle, replayed with the engine's own formula (stop set at a close is live from the next candle).
     const path = (dir, i0, i1, entry, stop0) => {
       const out = []; let stop = stop0, ext = entry, best = entry;
+      const D = legacyAt(i0) ? { ...K.DEFAULTS, ...K.LEGACY } : K.DEFAULTS;
       for (let i = i0; i <= i1 && i < B.length; i++) {
         out.push(stop);
         best = dir === 1 ? Math.max(best, B[i].high) : Math.min(best, B[i].low);
@@ -39,7 +46,7 @@ const ICXIndicator = (() => {
         ext = dir === 1 ? Math.max(ext, B[i].high) : Math.min(ext, B[i].low);
         const ns = ext - dir * p.kTrail * atr[i];
         if (dir === 1 ? ns > stop : ns < stop) stop = ns;
-        const D = ICore.DEFAULTS, oneR = Math.abs(entry - stop0);   // the engine's profit lock
+        const oneR = Math.abs(entry - stop0);   // the engine's profit lock
         if (D.lockAtR > 0 && dir * (ext - entry) >= D.lockAtR * oneR) { const ls = entry + dir * D.lockToR * oneR; if (dir === 1 ? ls > stop : ls < stop) stop = ls; }
       }
       return { stops: out, best };
@@ -79,13 +86,21 @@ const ICXIndicator = (() => {
   function ensureLines() {
     if (lines) return;
     const mk = (color, style) => { const h = ChartView.addLineIndicator({ color, lineWidth: 1 }); if (style != null) h.applyOptions({ lineStyle: style }); return h; };
-    lines = { top: mk(C.cloud), bot: mk(C.cloud), sma: mk(C.sma) };
+    lines = T ? { top: mk(C.cloud), bot: mk(C.cloud), mid: mk(C.cloud, LightweightCharts.LineStyle.Dotted), sma: mk(C.sma) } : { top: mk(C.cloud), bot: mk(C.cloud), sma: mk(C.sma) };
   }
   function dropLines() { if (!lines) return; Object.values(lines).forEach((h) => h.remove()); lines = null; }
   function clearPriceLines() { priceLines.forEach((l) => { try { series.removePriceLine(l); } catch {} }); priceLines = []; }
 
   // the cloud and the trend line, with the engine's own formulas (cloud at candle i = spans of candle i − 26)
   function cloudLines(B, trendLen) {
+    if (T) {   // T-CORE: Bollinger(30, 2) + SMA(trendLen), from the engine's own bandsAt
+      const top = [], bot = [], mid = [], sma = [], D = TCore.DEFAULTS, cf = { ...D, trendLen };
+      for (let i = 0; i < B.length; i++) {
+        const b = i >= Math.max(D.bbLen, trendLen) - 1 ? TCore.bandsAt(B, i, cf) : null; if (!b) continue;
+        top.push({ time: B[i].time, value: b.up }); bot.push({ time: B[i].time, value: b.lo }); mid.push({ time: B[i].time, value: b.mid }); sma.push({ time: B[i].time, value: b.sma });
+      }
+      return { top, bot, mid, sma };
+    }
     const D = ICore.DEFAULTS, top = [], bot = [], sma = [];
     let sum = 0;
     for (let i = 0; i < B.length; i++) {
@@ -113,13 +128,13 @@ const ICXIndicator = (() => {
     // lines
     const L = cloudLines(lastCandles, P.trendLen);
     res.cloud = L;
-    lines.top.setData(L.top); lines.bot.setData(L.bot); lines.sma.setData(P.trendLen > 0 ? L.sma : []);
+    lines.top.setData(L.top); lines.bot.setData(L.bot); if (lines.mid) lines.mid.setData(L.mid); lines.sma.setData(P.trendLen > 0 ? L.sma : []);
     // axis labels for what matters now
     clearPriceLines();
     const pl = (price, color, title, style) => priceLines.push(series.createPriceLine({ price, color, lineWidth: 1, lineStyle: style, axisLabelVisible: true, title }));
     const dashed = LightweightCharts.LineStyle.Dashed;
-    if (res.open) { const o = res.open; pl(o.entry, o.dir === 1 ? C.long : C.short, 'IC entry', LightweightCharts.LineStyle.Solid); pl(o.next, C.trail, 'IC trail SL', dashed); }
-    else if (res.setup) { const s = res.setup; pl(s.close, s.dir === 1 ? C.long : C.short, 'IC SETUP ~entry', dashed); pl(s.stop, C.short, 'IC SETUP SL', dashed); }
+    if (res.open) { const o = res.open; pl(o.entry, o.dir === 1 ? C.long : C.short, TAG + ' entry', LightweightCharts.LineStyle.Solid); pl(o.next, C.trail, TAG + ' trail SL', dashed); }
+    else if (res.setup) { const s = res.setup; pl(s.close, s.dir === 1 ? C.long : C.short, TAG + ' SETUP ~entry', dashed); pl(s.stop, C.short, TAG + ' SETUP SL', dashed); }
     maybeAlert(closed);
     render();
   }
@@ -132,19 +147,19 @@ const ICXIndicator = (() => {
     if (!fresh || key === lastAlertKey) return;
     const first = lastAlertKey === null; lastAlertKey = key;
     const s = res.setup, d = dec(s.close);
-    const msg = `I-Core ${s.dir === 1 ? 'LONG' : 'SHORT'} setup — enter at the next open (≈ ${s.close.toFixed(d)}), SL ${s.stop.toFixed(d)}, no target: trails ${P.kTrail}×ATR`;
+    const msg = `${NAME} ${s.dir === 1 ? 'LONG' : 'SHORT'} setup — enter at the next open (≈ ${s.close.toFixed(d)}), SL ${s.stop.toFixed(d)}, no target: trails ${P.kTrail}×ATR`;
     toast(msg);
-    if (!first && typeof Notification !== 'undefined' && Notification.permission === 'granted') { try { new Notification('🧭 ' + msg); } catch {} }
+    if (!first && typeof Notification !== 'undefined' && Notification.permission === 'granted') { try { new Notification(ICON + ' ' + msg); } catch {} }
   }
   function toast(msg) {
     ensureInit();
     if (!toastEl) {
       toastEl = document.createElement('div');
-      toastEl.style.cssText = 'position:absolute;top:34px;left:50%;transform:translateX(-50%);z-index:5;max-width:90%;padding:6px 10px;border-radius:4px;' +
-        'background:rgba(20,20,24,0.92);border:1px solid #9575cd;color:#e5e7eb;font-size:11px;pointer-events:none;';
+      toastEl.style.cssText = `position:absolute;top:${T ? 60 : 34}px;left:50%;transform:translateX(-50%);z-index:5;max-width:90%;padding:6px 10px;border-radius:4px;` +
+        `background:rgba(20,20,24,0.92);border:1px solid ${C.cloud};color:#e5e7eb;font-size:11px;pointer-events:none;`;
       container.appendChild(toastEl);
     }
-    toastEl.textContent = '🧭 ' + msg; toastEl.style.display = 'block';
+    toastEl.textContent = ICON + ' ' + msg; toastEl.style.display = 'block';
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 20000);
   }
 
@@ -251,7 +266,7 @@ const ICXIndicator = (() => {
   }
   function updateParams(patch) { Object.assign(P, patch); if (active) compute(lastCandles, ivSecs); }
   function getDefaults() { return { ...DEFAULTS }; }
-  function label_(p) { return `🧭 I-Core ${p.kInit}/${p.kTrail}×ATR${p.trendLen > 0 ? ' · SMA' + p.trendLen : ''}`; }
+  function label_(p) { return `${ICON} ${NAME} ${p.kInit}/${p.kTrail}×ATR${p.trendLen > 0 ? ' · SMA' + p.trendLen : ''}${p.live ? ' · live dates' : ''}`; }
   // short status for the legend: what is happening on the last closed candle
   function status() {
     if (!active || !res) return '';
@@ -272,10 +287,11 @@ const ICXIndicator = (() => {
         TRAIL_PRESETS.map((v) => `<button type="button" class="bx-rp${p.kTrail === v ? ' active' : ''}" data-k="${v}">${v}×</button>`).join('') +
       `</div>` +
       `<label style="grid-column:1/-1">Trend SMA (0=off) <input type="number" class="ic-s" min="0" max="400" value="${p.trendLen}"></label>` +
+      `<label style="grid-column:1/-1" class="st-row"><span>Live dates (old rules before Nov 14, as the VPS traded)</span><input type="checkbox" class="ic-l" ${p.live ? 'checked' : ''}></label>` +
       `<label style="grid-column:1/-1" class="st-row"><span>Include costs (fees · slippage · funding)</span><input type="checkbox" class="ic-c" ${p.costs ? 'checked' : ''}></label>` +
       `<label style="grid-column:1/-1" class="st-row"><span>Show past trades</span><input type="checkbox" class="ic-h" ${p.history ? 'checked' : ''}></label>` +
       `<label style="grid-column:1/-1" class="st-row"><span>Alert on a new setup</span><input type="checkbox" class="ic-a" ${p.notify ? 'checked' : ''}></label>` +
-      `<div style="grid-column:1/-1;font-size:9px;opacity:.75">Defaults = the I-Core bot exactly (Ichimoku 9/26/52, SMA200, stop 2×ATR, trail 7×ATR, no target, 600-candle exit), run by the bot's own engine. Built for the 4h chart. Results in R${p.costs ? ' after costs' : ' before costs'}.</div>`;
+      `<div style="grid-column:1/-1;font-size:9px;opacity:.75">${T ? 'Defaults = the T-CORE bot exactly (Bollinger 30 / 2σ + SMA200 entry, stop 2×ATR, trail 14×ATR, no target, out if under +1R after 48 candles), run by the bots own engine.' : 'Defaults = the I-Core bot exactly (Ichimoku 9/26/52, SMA200, stop 1.75×ATR, trail 7×ATR, lock +1R at +4R, no target, 600-candle exit), run by the bots own engine.'} Built for the 4h chart. Results in R${p.costs ? ' after costs' : ' before costs'}.</div>`;
     const num = (sel, key, min) => { cfg.querySelector(sel).onchange = (e) => { const v = parseFloat(e.target.value); onChange({ [key]: isFinite(v) ? Math.max(min, v) : p[key] }); }; };
     num('.ic-i', 'kInit', 0.5); num('.ic-s', 'trendLen', 0);
     cfg.querySelector('.ic-t').onchange = (e) => {
@@ -289,6 +305,7 @@ const ICXIndicator = (() => {
       cfg.querySelectorAll('.bx-rp').forEach((b) => b.classList.toggle('active', b === btn));
       onChange({ kTrail: v });
     });
+    cfg.querySelector('.ic-l').onchange = (e) => onChange({ live: e.target.checked });
     cfg.querySelector('.ic-c').onchange = (e) => onChange({ costs: e.target.checked });
     cfg.querySelector('.ic-h').onchange = (e) => onChange({ history: e.target.checked });
     cfg.querySelector('.ic-a').onchange = (e) => { onChange({ notify: e.target.checked }); if (e.target.checked && typeof Notification !== 'undefined' && Notification.permission === 'default') { try { Notification.requestPermission(); } catch {} } };
@@ -311,21 +328,21 @@ const ICXIndicator = (() => {
     return days;
   }
   function fmtR(v) { return `${v >= 0 ? '+' : ''}${v.toFixed(2)}R`; }
-  const TRAIL_PRESETS = [3, 4, 5, 6, 7, 8, 9, 10, 12];   // I-Core has no target R: the footer picks the trailing stop instead
+  const TRAIL_PRESETS = T ? [7, 10, 12, 14, 16, 20] : [3, 4, 5, 6, 7, 8, 9, 10, 12];   // I-Core has no target R: the footer picks the trailing stop instead
   // the in-depth analysis page (analysis.html) with this indicator's settings: the bot's engine on all five coins
   function deepLink() {
     const tf = { 3600: '60', 7200: '120', 14400: '240', 21600: '360', 28800: '480', 43200: '720', 86400: 'D' }[ivSecs] || '240';
-    return 'analysis.html#' + new URLSearchParams({ s: 'icore', tf, kInit: P.kInit, kTrail: P.kTrail, trendLen: P.trendLen, costs: P.costs ? 1 : 0 }).toString();
+    return 'analysis.html#' + new URLSearchParams({ s: KIND, tf, kInit: P.kInit, kTrail: P.kTrail, trendLen: P.trendLen, costs: P.costs ? 1 : 0 }).toString();
   }
 
   function openCalendar() {
-    if (!res || !res.trades.length) { toast('No closed I-Core trades yet to show in the calendar.'); return; }
+    if (!res || !res.trades.length) { toast(`No closed ${NAME} trades yet to show in the calendar.`); return; }
     if (!calBackdrop) {
       calBackdrop = document.createElement('div');
       calBackdrop.className = 'bbx-cal-backdrop';
       calBackdrop.innerHTML = `<div class="bbx-cal-modal">
         <div class="bbx-cal-head">
-          <span class="bbx-cal-title">🧭 I-Core — Performance Calendar</span>
+          <span class="bbx-cal-title">${ICON} ${NAME} — Performance Calendar</span>
           <a class="bbx-cal-deep" target="_blank" rel="noopener" title="Every number behind this calendar, for all five coins, on its own page">🔎 In-depth analysis</a>
           <button class="bbx-cal-close" title="Close">✕</button>
         </div>
@@ -444,4 +461,6 @@ const ICXIndicator = (() => {
   }
 
   return { scan, compute, render, setActive, updateParams, getDefaults, label: label_, status, statusColor, buildConfigEl, openCalendar, get active() { return active; } };
-})();
+}
+const ICXIndicator = makeICX('icore');
+const TCXIndicator = makeICX('tcore');

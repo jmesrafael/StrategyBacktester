@@ -41,6 +41,16 @@
     LS.setItem(STORE.defaultSymbolV, '1');
   }
 
+  // one-time: the 4h chart is the default timeframe (the bots run on 4h), even over a previously saved one
+  if (LS.getItem(STORE.defaultTfV) !== '1') {
+    if (startupDefaults.interval) {
+      startupDefaults.interval = CFG.DEFAULTS.interval;
+      interval = CFG.DEFAULTS.interval;
+      LS.setItem(STORE.defaults, JSON.stringify(startupDefaults));
+    }
+    LS.setItem(STORE.defaultTfV, '1');
+  }
+
   // one-time: history defaults to 2020 → now, even over a previously saved candle count
   if (LS.getItem('cr.since2020V') !== '1') {
     LS.removeItem(STORE.maxCandles);
@@ -52,7 +62,12 @@
   }
 
   // ---- populate controls ----
-  CFG.SYMBOLS.forEach((s) => $('symbol').add(new Option(s, s)));
+  // the VPS bots' coins on top (own group), the other coins below
+  {
+    const sel = $('symbol'), mk = (label, list) => { const g = document.createElement('optgroup'); g.label = label; list.forEach((s) => g.appendChild(new Option(s, s))); sel.appendChild(g); };
+    mk('★ VPS bots', CFG.SYMBOLS.filter((s) => CFG.VPS_SYMBOLS.includes(s)));
+    mk('Other coins', CFG.SYMBOLS.filter((s) => !CFG.VPS_SYMBOLS.includes(s)));
+  }
   $('symbol').value = startupDefaults.symbol && CFG.SYMBOLS.includes(startupDefaults.symbol)
     ? startupDefaults.symbol : CFG.DEFAULTS.symbol;
 

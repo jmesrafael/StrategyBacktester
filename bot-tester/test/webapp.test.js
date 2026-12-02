@@ -51,8 +51,14 @@ test('a rules v4 trade is booked at its own size', () => {
 test('the BB-Core chart setups are the bot\'s trades', () => {
   const B = D.candles('SOL', 'binance').slice(-3000), bot = require(SOURCES['bbcore-core.js']);
   const p = vm.runInContext('BBNIndicator.getDefaults()', box);
-  const got = vm.runInContext('BBNIndicator', box).scan(B, p), want = bot.backtest(B, { tweakFrom: 0, sizeMult: 1.05 });
+  const X = vm.runInContext('BBNIndicator', box);
+  // "Live dates" off: today's rules over the whole history
+  const got = X.scan(B, { ...p, live: false }), want = bot.backtest(B, { tweakFrom: 0, sizeMult: 1.05 });
   assert.ok(want.trades.length > 50);
   assert.deepEqual(plain(got.trades.map(pick)), want.trades.map(pick));
   assert.equal(!!got.open, !!want.open);
+  // default = live dates: old rules before Nov 14, rules v4 from the VPS's Nov 26
+  assert.equal(p.live, true);
+  const live = X.scan(B, p), wantLive = bot.backtestLiveRules(B, { tweakFrom: Date.UTC(2026, 10, 26) / 1000, sizeMult: 1.05 });
+  assert.deepEqual(plain(live.trades.map(pick)), wantLive.trades.map(pick));
 });
