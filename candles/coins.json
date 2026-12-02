@@ -95,5 +95,64 @@
     "ENS",
     "PEOPLE",
     "ROSE"
-  ]
+  ],
+  "longterm": {
+    "note": "Long-term backtest set: coins with spliced history (spot before the perp listing + perp after) in binance-spliced/. Tier = year the series starts. spot_only coins have no perp file: spot to today, not for perp-based tests.",
+    "from_2017": [
+      "BTC",
+      "ETH",
+      "BNB",
+      "NEO",
+      "LTC"
+    ],
+    "from_2018": [
+      "ADA",
+      "QTUM",
+      "XRP",
+      "IOTA",
+      "XLM",
+      "ONT",
+      "TRX",
+      "ETC",
+      "VET"
+    ],
+    "from_2019": [
+      "LINK",
+      "HOT",
+      "ZIL",
+      "ZRX",
+      "BAT",
+      "ZEC",
+      "IOST",
+      "CELR",
+      "DASH",
+      "THETA",
+      "ENJ",
+      "ATOM",
+      "ONE",
+      "ALGO",
+      "DOGE",
+      "ANKR",
+      "MTL",
+      "CHZ",
+      "BAND",
+      "XTZ",
+      "RVN",
+      "HBAR",
+      "KAVA",
+      "ARPA",
+      "RLC",
+      "IOTX",
+      "BCH"
+    ],
+    "spot_only": [
+      "FET",
+      "TFUEL",
+      "DUSK",
+      "WIN",
+      "CVC",
+      "STX",
+      "FTT"
+    ]
+  }
 }
