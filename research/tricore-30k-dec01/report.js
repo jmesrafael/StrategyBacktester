@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const R = require('./realism.js');
-const { monthSummaryHtml } = require('./month-summary.js');
+const { monthSummaryHtml, monthSummaryCss } = require('./month-summary.js');
 const OUT = path.join(__dirname, 'out'), { PHP, START } = R, YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
 const load = (n) => JSON.parse(fs.readFileSync(path.join(OUT, n + '.json'), 'utf8'));
 const Y = {}; for (const y of YEARS) Y[y] = load(`nocap_${y}-01-01_${y === 2026 ? '2026-11-30' : y + 1 + '-01-01'}`);
@@ -207,6 +207,7 @@ table.heat{border-collapse:separate;border-spacing:2px;min-width:720px}table.hea
 .nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px}.nav a{color:var(--blue)}
 #tip{position:fixed;display:none;pointer-events:none;background:#1b2543;border:1px solid #47547c;border-radius:8px;padding:6px 10px;font-size:12.5px;max-width:280px;z-index:9;white-space:pre-line}
 @media(max-width:760px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:22px}}
+${monthSummaryCss}
 </style></head><body><div class="wrap">
 <div class="eyebrow">Research · backtest, not a promise · Dec 1, 2026</div>
 <h1>₱30,000 on TRI-CORE: the past test since 2020</h1>
