@@ -11,7 +11,8 @@ Read-only watchers for the VPS. They alert; they never place, change or cancel a
 
 **At home, start with `CLAUDE-HOME-TASK.md`** (the step-by-step for Claude Code).
 
-Tests: `node --test test/stop-check.test.js` (10 pass on the work PC, Node 22). `vps-guard.sh` has a syntax check only (`bash -n`).
+Tests: `node --test test/*.test.js` (28 pass on the work PC, Node 22; on a UNC path pass the files, not the folder). They cover the pure logic, `stop-check.js` end to end against a stub `mexc.js` (the stub's write methods are never called), and `vps-guard.sh` with stubbed `systemctl`/`df`/`curl`. Nothing has run against the real MEXC account or on the VPS.
+Stop-check timer: every 10 minutes. Drift-check timer: daily 03:20 UTC. Rebuild the manifests (`make-manifests.cmd`) after every bot update.
 
 ## Why stop-check runs as the bot user
 The key file (`mexc-keys.json`) belongs to each bot. Reading it as another user would mean loosening its permissions: not done. The script uses the bot's own `mexc.js` and calls only `openPositions()` and `openTpSl()` (both GET).

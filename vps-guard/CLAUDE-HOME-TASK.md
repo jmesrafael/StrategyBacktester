@@ -7,11 +7,11 @@ Read-only watchers for the VPS. They alert. They never place, change or cancel a
 
 | Tool | Checks | Runs as | Tests |
 |---|---|---|---|
-| `stop-check.js` | each open MEXC position has a live stop that covers its size | each bot's own user | 10 pass |
-| `vps-guard.sh` | services active, disk < 80%, memory > 150 MB, unexpected restarts | user `guard` | syntax only |
+| `stop-check.js` | each open MEXC position has a live stop that covers its size | each bot's own user | 16 pass (10 logic + 6 end to end with a stub) |
+| `vps-guard.sh` | services active, disk < 80%, memory > 150 MB, unexpected restarts | user `guard` | 7 pass (stubbed commands) |
 | `drift-check.js` | deployed code (SHA-256) equals the repo; config reported separately | user `guard` | 5 pass |
 
-Plan and reasons: `../VPS-IMPROVEMENTS-PLAN.md`. Details and rollback: `README.md` (same folder). Run all tests: `node --test test/stop-check.test.js test/drift-check.test.js` (15 pass).
+Plan and reasons: `../VPS-IMPROVEMENTS-PLAN.md`. Details and rollback: `README.md` (same folder). Run all tests: `node --test test/*.test.js` (28 pass; on a UNC path list the files).
 
 ## 1. Rules (the owner's, do not break them)
 1. Never edit, restart or reinstall a live bot: `lucidio`, `icore`, `tcore`, or the paper bots `bbtrail`, `lucidio-1h`, `lucidio-recorder`. These tools only add new units beside them.
@@ -24,17 +24,17 @@ Plan and reasons: `../VPS-IMPROVEMENTS-PLAN.md`. Details and rollback: `README.m
 ## 2. State at hand-over
 | Item | State |
 |---|---|
-| Code and tests | done, 15 tests pass on the work PC (Node 22) |
-| `vps-guard.sh` | `bash -n` only; first real run is on the VPS |
-| `stop-check.js` | never run against the real MEXC account |
-| systemd units | written in `deploy/`, never installed |
+| Code and tests | done, 28 tests pass on the work PC (Node 22) |
+| `vps-guard.sh` | tested with stubbed commands only; first real run is on the VPS |
+| `stop-check.js` | tested end to end with a stub `mexc.js`; never run against the real MEXC account (field names were taken from `live.js`) |
+| systemd units | written in `deploy/` (guard, stop-check every 10 min, drift daily), never installed |
 | Assumed on the VPS | bot users and folders named `lucidio`, `icore`, `tcore` under `/opt/`; Node on PATH at `/usr/bin/node`. **Unverified: check in step 2.** |
 | Not built | item 2 combined exposure alert, item 8 fill-quality log (see plan) |
 
 ## 3. Steps (in order; tell the owner what you do in one or two lines per step)
 
 ### Step 1. Check the PC and the files
-- `node -v` is 20 or newer. In `vps-guard/` run `node --test test/stop-check.test.js test/drift-check.test.js`: expect 15 pass. If not, stop and report.
+- `node -v` is 20 or newer. In `vps-guard/` run `node --test test/*.test.js`: expect 28 pass. If not, stop and report.
 - Build the three drift manifests from the repo, at the same commit the VPS runs (`git pull` first only if the owner says yes): `make-manifests.cmd <folder that holds BB-Core, I-Core, T-Core>` (Git Bash: `make-manifests.sh`). It writes `manifests/lucidio.json`, `icore.json`, `tcore.json` (names match the services) and prints the git commit. Expected file counts at hand-over: 39, 24, 25.
   `manifests/*.json` is git-ignored. Rebuild after every bot update, or the drift check will call the new code drift.
 
@@ -68,3 +68,11 @@ Plan order: 5 `RECORDER_SYNC_CMD` (off-server recorder copy), 3 outside heartbea
 
 ## 4. Rollback (removes only these tools)
 `sudo systemctl disable --now vps-guard.timer stop-check@lucidio.timer stop-check@icore.timer stop-check@tcore.timer drift-check@lucidio.timer drift-check@icore.timer drift-check@tcore.timer && sudo rm -r /opt/vps-guard /etc/systemd/system/{vps-guard,stop-check@,drift-check@}.* /etc/vps-guard.env && sudo systemctl daemon-reload`
+
+## 5. Also waiting at home: ledger fixes (a different job, not the VPS guards)
+Added 2026-12-03. A ledger audit found real bugs. Some fixes are written but **not applied** to the live database or the website. Do this job separately from sections 1 to 4. Do not mix them.
+- Read first: `../../LDGR/supabase/monthly/docs/HOME-CHECKLIST.md`, **section E** (steps E1 to E4, in order). It says what to run and how to check it.
+- Full list of bugs, what is fixed and what is open: `../../LDGR/docs/BUG-TRACKER.md`.
+- The database fix to apply first (B1, payouts could be overpaid): `../../LDGR/supabase/migrations/20261231000000_payout_price_unsent.sql`. Undo file: `../../LDGR/supabase/rollback/20261231000000_rollback_payout_price_unsent.sql`.
+- Same rules as above: **[ASK] before any change to the live database**, rehearse on a Supabase branch first, no key or token in chat, no push without a yes.
+- When the owner says "B1 applied" or "website published", tick it in `BUG-TRACKER.md` and in section E of `HOME-CHECKLIST.md`.

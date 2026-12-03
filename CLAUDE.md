@@ -11,7 +11,7 @@ Rules:
 
 ## HOME TASK: VPS guards (built Dec 3, 2026, NOT installed yet)
 
-- **If the owner says "VPS", "install the guards", "home task", "continue at home" or opens this folder at home, read `vps-guard/CLAUDE-HOME-TASK.md` first** and follow it step by step. It is built and tested (15 tests); the job is to install it on the VPS, step by step, with the owner's yes before each ssh, copy or install. Plan: `VPS-IMPROVEMENTS-PLAN.md`.
+- **If the owner says "VPS", "install the guards", "home task", "continue at home" or opens this folder at home, read `vps-guard/CLAUDE-HOME-TASK.md` first** and follow it step by step. It is built and tested (28 tests); the job is to install it on the VPS, step by step, with the owner's yes before each ssh, copy or install. Plan: `VPS-IMPROVEMENTS-PLAN.md`.
 - Rules: never touch a live bot; no secrets in chat; no Artifact pages.
 
 ## Report data lookup (use this before opening report files)

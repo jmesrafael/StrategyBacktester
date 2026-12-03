@@ -7,7 +7,16 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const SH = path.join(__dirname, '..', 'vps-guard.sh');
-const probe = spawnSync('bash', ['-c', 'echo ok; command -v awk diff sed tr cut >/dev/null && echo tools'], { encoding: 'utf8' });
+function findBash() {
+  const exts = process.platform === 'win32' ? ['.exe', ''] : [''];
+  for (const d of (process.env.PATH || '').split(path.delimiter)) for (const x of exts) {
+    const p = path.join(d, 'bash' + x);
+    try { if (fs.statSync(p).isFile()) return p; } catch {}
+  }
+  return 'bash';
+}
+const BASH = findBash();
+const probe = spawnSync(BASH, ['-c', 'echo ok; command -v awk diff sed tr cut >/dev/null && echo tools'], { encoding: 'utf8' });
 const HAVE_BASH = !probe.error && probe.status === 0 && /ok/.test(probe.stdout) && /tools/.test(probe.stdout);
 const SKIP = HAVE_BASH ? false : 'bash (with awk/diff/sed) is unavailable; vps-guard.sh tests skipped';
 
@@ -44,9 +53,9 @@ esac`);
       const e = {
         PATH: `${D}/bin:${process.env.PATH ? posix_path(process.env.PATH) : '/usr/bin:/bin'}`,
         GUARD_SERVICES: 'svca svcb svcmissing', GUARD_STATE: `${D}/state`, GUARD_MEMINFO: `${D}/meminfo`,
-        GUARD_HEARTBEAT_URL: 'http://hb.test/ping', ...env,
+        GUARD_HEARTBEAT_URL: 'http://hb.test/ping', SystemRoot: process.env.SystemRoot || '', ...env,
       };
-      return spawnSync('bash', [posix(SH)], { env: e, encoding: 'utf8', timeout: 20000 });
+      return spawnSync(BASH, [posix(SH)], { env: e, encoding: 'utf8', timeout: 20000 });
     },
   };
 }
