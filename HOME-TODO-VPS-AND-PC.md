@@ -1,6 +1,6 @@
 # HOME TODO — everything not applied yet (VPS, Vercel, PC)
 
-> **NEW Dec 3, 2026: VPS guards are built and tested, waiting to be installed at home.** Tell Claude "VPS home task": it reads `vps-guard/CLAUDE-HOME-TASK.md` and walks you through it (stop-order check, health guard, drift check; about 30 minutes; touches no live bot). Plan: `VPS-IMPROVEMENTS-PLAN.md`.
+> **DONE Dec 3, 2026: VPS guards installed (stop-order check, health guard, drift check). Left: fill in `/etc/vps-guard.env` for Telegram alerts. Ledger fixes (section 5 of `vps-guard/CLAUDE-HOME-TASK.md`) are still open.**
 
 > **DONE: BB-Core rules v4 (1.05x) is on the VPS (confirmed Dec 3). Record: `archive-done/DONE-BBCORE-V4-INSTALL-WHEN-HOME.md`.**
 

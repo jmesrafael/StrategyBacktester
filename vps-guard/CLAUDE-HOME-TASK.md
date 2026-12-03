@@ -1,5 +1,7 @@
 # TASK FOR CLAUDE (home PC): install the VPS guards
 
+> **Sections 1-4 DONE Dec 3, 2026** (installed and verified). Left: owner fills `/etc/vps-guard.env`, then the alert-path test. After every bot update, rebuild `manifests/` (`make-manifests.sh`) and copy them to `/opt/vps-guard/manifests/`. **Section 5 (ledger) is still open.**
+
 Read this whole file first. Written 2026-12-03 on the work PC. The owner is not a native English speaker: use short, plain sentences. Everything below is already BUILT and TESTED on the work PC. Your job at home is to install it on the VPS, one step at a time, and prove it changed nothing else.
 
 ## 0. What this is

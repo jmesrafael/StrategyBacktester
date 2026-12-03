@@ -2,13 +2,13 @@
 Description=Read-only code drift check for %i (deployed files vs GitHub manifest)
 After=network-online.target
 
-# The guard user needs READ access only. /opt/<bot> must be world-readable
-# for code files. The check never reads .env or key files (it skips them).
+# Runs as the bot user: /opt/<bot> is closed to other users. The check is read-only (ProtectSystem=strict).
+# The check never reads .env or key files (it skips them).
 # Manifest name must match the instance: lucidio.json, icore.json, tcore.json.
 
 [Service]
 Type=oneshot
-User=guard
+User=%i
 EnvironmentFile=-/etc/vps-guard.env
 ExecStart=/usr/bin/node /opt/vps-guard/drift-check.js check /opt/%i /opt/vps-guard/manifests/%i.json %i
 Nice=19

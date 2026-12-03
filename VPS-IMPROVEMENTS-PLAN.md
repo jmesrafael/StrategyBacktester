@@ -1,6 +1,6 @@
 # VPS improvements: plan (written 2026-12-03)
 
-Status: plan plus one script written. **Nothing is installed on the VPS.** Each VPS step needs the owner's go-ahead.
+Status: plan plus one script written. **Items 1, 4 and 6 are installed on the VPS (Dec 3, 2026).** Telegram alerts need `/etc/vps-guard.env` filled in. Each VPS step needs the owner's go-ahead.
 Fits the existing limits: 1 vCPU, about 1.6 GB RAM, 15 GB disk, shared with the live bots. Alert only; nothing here changes a trade.
 Related: `INFRASTRUCTURE-PLAN.md` (home-PC research system), `intel/VPS-MONITORING-PLAN.md` (catalyst watcher, option B).
 
@@ -8,12 +8,12 @@ Related: `INFRASTRUCTURE-PLAN.md` (home-PC research system), `intel/VPS-MONITORI
 
 | # | Item | Touches bots? | State |
 |---|---|---|---|
-| 1 | Hourly stop-order check: every open MEXC position has a live stop that covers its size | no (read-only GET calls through each bot's own `mexc.js`, run as the bot's user) | **built, 10 tests pass**: `vps-guard/stop-check.js`. Not yet run against the real MEXC account |
+| 1 | Hourly stop-order check: every open MEXC position has a live stop that covers its size | no (read-only GET calls through each bot's own `mexc.js`, run as the bot's user) | **installed Dec 3**, every 10 min; first run: all open positions have stops |
 | 5 | Set `RECORDER_SYNC_CMD`: nightly off-server copy of recorder data | no | not done |
 | 3 | Outside dead-man's switch: `heartbeatUrl` (healthchecks.io) for three bots and recorder | no, config only | not done |
-| 6 | Disk, memory and service guard | no | **script and systemd units written**: `vps-guard/` (install steps in its README) |
+| 6 | Disk, memory and service guard | no | **installed Dec 3**, every 15 min |
 | 2 | Combined same-direction exposure alert across the three bots | no | not built (research side has the engine: `intel/engines/exposure`) |
-| 4 | Daily drift check: deployed code hashes vs the repo; config reported separately | no | **built, 5 tests pass**: `vps-guard/drift-check.js`. Daily timer not written yet (the home task says how) |
+| 4 | Daily drift check: deployed code hashes vs the repo; config reported separately | no | **installed Dec 3**, daily 03:20 UTC, runs as each bot user; first run: no drift |
 | 7 | Weekly provider snapshot | no | owner's hosting panel |
 | 8 | Fill-quality log (signal price vs fill price, book depth at entry) and MEXC API latency/error log | no | not built; feeds cost model E9 |
 
