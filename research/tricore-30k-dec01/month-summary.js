@@ -27,10 +27,10 @@ const monthSummaryCss = `/*ms*/
 .ms-dots i{width:6px;height:6px;border-radius:50%;border:1px solid #6b7aa6}.ms-dots i.y{background:#3fce7c;border-color:#3fce7c}
 .ms-t b{font-weight:600}.ms-t .ms-big{font-weight:700}.ms-rg{white-space:nowrap}
 .ms-tot{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}.ms-tot>b{color:var(--text)}.ms-tot span b{color:var(--text)}.ms-tot span b.up{color:#3fce7c}.ms-tot span b.down{color:#f47272}
-.ms-bars{background:#fff;color:#475569;border-radius:12px;padding:14px 16px 16px;margin:12px 0}
-.ms-bars h4{margin:0 0 6px;font-size:15px;color:#0f172a}.ms-bars p{margin:0 0 8px;font-size:13px;line-height:1.5;color:#64748b}
-.ms-box{border:1px solid #e2e8f0;border-radius:10px;padding:10px 8px 6px;overflow-x:auto}.ms-box svg{display:block;width:100%;min-width:520px}
-.ms-box text{font-family:inherit;font-size:9.5px;fill:#64748b}.ms-box text.v{font-size:9px;fill:#0f172a}.ms-box text.m{font-size:10px;font-weight:700;fill:#0f172a}
+.ms-bars{background:#0b1224;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:14px 16px 16px;margin:12px 0}
+.ms-bars h4{margin:0 0 6px;font-size:15px;color:var(--text)}.ms-bars p{margin:0 0 8px;font-size:13px;line-height:1.5;color:var(--muted)}
+.ms-box{border:1px solid var(--line);border-radius:10px;padding:10px 8px 6px;overflow-x:auto}.ms-box svg{display:block;width:100%;min-width:520px}
+.ms-box text{font-family:inherit;font-size:9.5px;fill:var(--muted)}.ms-box text.v{font-size:9px;fill:var(--text)}.ms-box text.m{font-size:10px;font-weight:700;fill:var(--text)}
 @media(max-width:760px){.ms-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:520px){.ms-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ms-t{padding:7px 7px 7px 8px}.ms-big{font-size:18px}}
 /*/ms*/`;
@@ -62,13 +62,13 @@ function monthSummaryHtml(rows) {
   const drop = Math.max(0, ...C.map((m) => (m.avg < 0 ? -m.avg * S + 14 : 0))), f1 = (v) => v.toFixed(1);
   const bars = C.map((m, i) => {
     const cx = x0 + step * (i + 0.5), h = Math.max(1, Math.abs(m.avg) * S), pos = m.avg >= 0, red = m.n - m.up, t = tipOf(m);
-    return `<rect x="${f1(cx - bw / 2)}" y="${f1(pos ? base - h : base)}" width="${f1(bw)}" height="${f1(h)}" rx="2.5" fill="${pos ? '#15803d' : '#dc2626'}" opacity="${(1 - 0.55 * (red / m.n)).toFixed(2)}" data-tip="${esc(t)}"/>`
+    return `<rect x="${f1(cx - bw / 2)}" y="${f1(pos ? base - h : base)}" width="${f1(bw)}" height="${f1(h)}" rx="2.5" fill="${pos ? '#3fce7c' : '#f47272'}" opacity="${(1 - 0.55 * (red / m.n)).toFixed(2)}" data-tip="${esc(t)}"/>`
       + `<text class="v" x="${f1(cx)}" y="${f1(pos ? base - h - 4 : base + h + 11)}" text-anchor="middle">${p0(m.avg)}</text>`
       + `<text class="m" x="${f1(cx)}" y="${f1(118 + drop)}" text-anchor="middle">${m.name}</text><text x="${f1(cx)}" y="${f1(130 + drop)}" text-anchor="middle">${red}/${m.n} red</text>`;
   }).join('');
   const alt = 'Average result per calendar month. ' + C.map((m) => `${m.name} ${p0(m.avg)}, ${m.n - m.up} of ${m.n} red`).join('; ');
   const chart = `<div class="ms-bars"><h4>Average result per calendar month</h4><p>Bar = the average % change of that month across all years. Below each month = how many times it ended red (not higher). Paler bars had more red years. A few huge months pull some averages up a lot, so read them as a guide, not a rule.</p>`
-    + `<div class="ms-box"><svg viewBox="0 0 680 ${f1(136 + drop)}" role="img" aria-label="${esc(alt)}"><line x1="${x0}" x2="672" y1="${base}" y2="${base}" stroke="#64748b"/><text x="38" y="${base + 3}" text-anchor="end">0%</text>${bars}</svg></div></div>`;
+    + `<div class="ms-box"><svg viewBox="0 0 680 ${f1(136 + drop)}" role="img" aria-label="${esc(alt)}"><line x1="${x0}" x2="672" y1="${base}" y2="${base}" stroke="#8d9ac0"/><text x="38" y="${base + 3}" text-anchor="end">0%</text>${bars}</svg></div></div>`;
 
   const lines = [
     `Greenest months: ${names(top)}. Each ended higher in ${Math.min(...top.map((m) => m.up))} or more of ${top[0].n} years${top[0].up > top[top.length - 1].up ? ', and ' + top[0].name + ' is the most reliable (' + top[0].up + ' of ' + top[0].n + ')' : ''}.`,
