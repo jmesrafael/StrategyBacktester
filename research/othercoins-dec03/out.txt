@@ -1,0 +1,6 @@
+1x bbcore coins 82/82 trades 11864 avgR 0.113 90% 0.003 to 0.228 PASS | 2024 0.162 | 2025 0.095 | 2026 0.080 | coins positive 72% | 2020-23 0.124 | live coins 0.361 (n 840)
+1x icore coins 82/82 trades 7288 avgR 0.072 90% -0.127 to 0.309 FAIL | 2024 0.187 | 2025 0.012 | 2026 0.010 | coins positive 57% | 2020-23 0.161 | live coins 0.867 (n 478)
+1x tcore coins 82/82 trades 7440 avgR 0.098 90% -0.127 to 0.370 FAIL | 2024 0.350 | 2025 -0.102 | 2026 0.029 | coins positive 56% | 2020-23 0.449 | live coins 0.860 (n 597)
+2x bbcore coins 82/82 trades 11863 avgR 0.081 90% -0.029 to 0.196 FAIL | 2024 0.132 | 2025 0.066 | 2026 0.043 | coins positive 66% | 2020-23 0.094 | live coins 0.331 (n 840)
+2x icore coins 82/82 trades 7303 avgR 0.038 90% -0.161 to 0.275 FAIL | 2024 0.148 | 2025 -0.018 | 2026 -0.026 | coins positive 52% | 2020-23 0.133 | live coins 0.830 (n 480)
+2x tcore coins 82/82 trades 7459 avgR 0.066 90% -0.159 to 0.337 FAIL | 2024 0.320 | 2025 -0.132 | 2026 -0.008 | coins positive 51% | 2020-23 0.422 | live coins 0.834 (n 597)

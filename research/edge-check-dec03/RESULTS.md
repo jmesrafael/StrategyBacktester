@@ -33,3 +33,6 @@ Without the best 5% of trades every bot is negative (all: -233R).
 
 ## What would justify a re-test
 150 live trades per bot or late Feb 2027; any rule or coin change.
+
+## Update, same day
+The other-coins test (`../othercoins-dec03/RESULTS.md`) is much weaker than the evidence above: on 82 untraded coins no bot passes at both cost levels. Read the verdict here with that.

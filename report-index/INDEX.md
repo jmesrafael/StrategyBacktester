@@ -1211,6 +1211,11 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 ## research/orb-universe
 - README.md — ORB universe data (Binance USDT-M perpetuals) (2026-11-26)
 
+## research/othercoins-dec03
+- PLAN.md — Do the live rules work on coins the bots do not trade? Fixed before running (2026-12-03) (2026-12-03)
+- RESULTS.md — Live rules on coins the bots do not trade (2026-12-03) (2026-12-03)
+- out.txt — 1x bbcore coins 82/82 trades 11864 avgR 0.113 90% 0.003 to 0.228 PASS | 2024 0.162 | 2025 0.095 | 2026 0.080 | coins positive 72% | 2020-23 0.124 | li (2026-12-03)
+
 ## research/portfolio-mix
 - REPORT.md — Portfolio mix & match: which strategies to run TOGETHER as separate sleeves (Nov 12, 2026) (2026-11-26)
 - mix.json — mix.json (2026-11-26)
