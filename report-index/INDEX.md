@@ -1233,6 +1233,10 @@ Search instead of reading: `python report-index/rq.py search "terms"`. Paths bel
 - events.json — events.json (2026-11-26)
 - results.json — results.json (2026-11-26)
 
+## research/projection-othercoins-dec03
+- RESULTS.md — ₱30,000 on TRI-CORE for 12 months, if the edge is only as large as on other coins (2026-12-03) (2026-12-03)
+- out.txt — Risk 2.50% per trade (2026-12-03)
+
 ## research/pyramid-nov27
 - PLAN.md — Pyramid add-on: PLAN (written before any run, 2026-11-27) (2026-11-27)
 - RESULTS.md — Pyramid add-on, RESULTS (2026-11-27) (2026-11-27)
