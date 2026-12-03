@@ -2,7 +2,7 @@
 
 > **NEW Dec 3, 2026: VPS guards are built and tested, waiting to be installed at home.** Tell Claude "VPS home task": it reads `vps-guard/CLAUDE-HOME-TASK.md` and walks you through it (stop-order check, health guard, drift check; about 30 minutes; touches no live bot). Plan: `VPS-IMPROVEMENTS-PLAN.md`.
 
-> **NEXT (added Nov 25, 2026): put BB-Core rules v4 (1.05x) on the VPS.** Not done yet; BB-Core still runs v3. Follow **`BBCORE-V4-INSTALL-WHEN-HOME.md`** (6 steps, about 15 minutes). This is a planned change to the live `lucidio` bot, approved by the owner, so the "never reinstall a live bot" rule below does not apply to it.
+> **DONE: BB-Core rules v4 (1.05x) is on the VPS (confirmed Dec 3). Record: `archive-done/DONE-BBCORE-V4-INSTALL-WHEN-HOME.md`.**
 
 > **UPDATE Nov 16, 2026 (after the latest pull, commits up to `31adf78`)**
 > - **News Lab REMOVED (owner's order, Nov 16).** The paper bots `newsbb`, `newsic`, `newstc` were stopped and deleted from the VPS (services, `/opt/news*`, `/var/lib/news*`, `/etc/news*.env`, users). Backup: `/opt/backups/news-labs-20261116.tar.gz`. Their 205 dashboard rows were deleted and the News Lab tab is gone. **Do NOT run Part 1 or Part 2 below: they are history only.** The code in `news-gate/` and `news-lab-bots/` stays in the repo, untouched.
