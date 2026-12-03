@@ -1,6 +1,6 @@
 # TASK FOR CLAUDE (home PC): install the VPS guards
 
-> **Sections 1-4 DONE Dec 3, 2026** (installed and verified). Telegram alerts connected, test sent (HTTP 200). After every bot update, rebuild `manifests/` (`make-manifests.sh`) and copy them to `/opt/vps-guard/manifests/`. **Section 5 (ledger) is still open.**
+> **Sections 1-4 DONE Dec 3, 2026** (installed and verified). Telegram alerts connected, test sent (HTTP 200). After every bot update, rebuild `manifests/` (`make-manifests.sh`) and copy them to `/opt/vps-guard/manifests/`. **Section 5: B1, B34 and B12 are live (Dec 3); open items are in the ledger BUG-TRACKER.**
 
 Read this whole file first. Written 2026-12-03 on the work PC. The owner is not a native English speaker: use short, plain sentences. Everything below is already BUILT and TESTED on the work PC. Your job at home is to install it on the VPS, one step at a time, and prove it changed nothing else.
 
