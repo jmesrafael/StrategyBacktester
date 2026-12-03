@@ -27,7 +27,7 @@ function monthSummaryHtml(rows) {
   const table = `<div class="card tw"><table><tr>${head.map((h, i) => `<th${i ? ' class="r"' : ''}>${esc(h)}</th>`).join('')}</tr>${trs.map((r) => `<tr>${r.map(cell).join('')}</tr>`).join('')}<tr class="tot">${tot.map(cell).join('')}</tr></table></div>`;
   const lines = [
     `Greenest months: ${names(top)}. Each ended higher in ${Math.min(...top.map((m) => m.up))} or more of ${top[0].n} years${top[0].up > top[top.length - 1].up ? ', and ' + top[0].name + ' is the most reliable (' + top[0].up + ' of ' + top[0].n + ')' : ''}.`,
-    `Weakest months: ${names(low)}. Each ended higher in only ${Math.max(...low.map((m) => m.up))} of ${low[0].n} years or fewer.`,
+    `Weakest months: ${names(low)}. Each ended higher in just ${Math.max(...low.map((m) => m.up))} years, and the middle result for both was a loss.`,
     `The rest (${names(mid)}) were up in about half of the years: neither a good nor a bad time.`];
   return `<h3>Which month is best to put money in?</h3><p class="d">The same numbers as the table above, month by month: in how many years the month ended higher and how big the move usually was. Most reliable month first.</p>${table}<div class="card" style="padding:14px 18px"><ul style="margin:0;padding-left:18px">${lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="d" style="margin:10px 0 0">Read with care: each month has only 6 or 7 years behind it, so one huge month can lift an average. The middle result is the better guide. The bots trade all year, so a green month raises the odds a little but does not guarantee a gain. Past results do not promise future ones.</p></div>`;
 }
