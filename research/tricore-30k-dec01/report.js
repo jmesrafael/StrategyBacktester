@@ -3,6 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const R = require('./realism.js');
+const { monthSummaryHtml } = require('./month-summary.js');
 const OUT = path.join(__dirname, 'out'), { PHP, START } = R, YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
 const load = (n) => JSON.parse(fs.readFileSync(path.join(OUT, n + '.json'), 'utf8'));
 const Y = {}; for (const y of YEARS) Y[y] = load(`nocap_${y}-01-01_${y === 2026 ? '2026-11-30' : y + 1 + '-01-01'}`);
@@ -244,6 +245,7 @@ ${line(S1(cs.back), { log: true, h: 430, bands: true, heads: head, label: 'Compo
 <h3>Fall from the highest point so far, year by year</h3>${line(S1(dd(cs.back)), { h: 220, bands: true, ticks: [-100, -75, -50, -25, 0], fmt: (v) => Math.round(v) + '%', label: 'Fall from the high, year by year' })}
 <h3>Compounded totals</h3>${table(TC)}
 <h3>Every month</h3>${heat(MB)}
+${monthSummaryHtml(MB.rows)}
 </div><div id="tip"></div>
 <script>
 var C=${JSON.stringify(CHARTS)},tip=document.getElementById('tip'),M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
@@ -256,6 +258,6 @@ s.addEventListener('pointerleave',function(){tip.style.display='none';x.setAttri
 document.querySelectorAll('[data-tip]').forEach(function(m){m.addEventListener('pointermove',function(e){show(e,m.dataset.tip)});m.addEventListener('pointerleave',function(){tip.style.display='none'})});
 </script></body></html>
 `;
-fs.writeFileSync(path.join(__dirname, '..', '..', '..', 'ledger', 'reports', 'tricore-30k.html'), html);
+fs.writeFileSync(path.join(__dirname, '..', '..', '..', fs.existsSync(path.join(__dirname, '..', '..', '..', 'ledger')) ? 'ledger' : 'LDGR', 'reports', 'tricore-30k.html'), html);
 console.log(fs.readFileSync(path.join(__dirname, 'REPORT.md'), 'utf8'));
 console.log('KPI', JSON.stringify({ H1, e26, cEnd, yrDown }));
