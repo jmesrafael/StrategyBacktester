@@ -1,0 +1,18 @@
+[Unit]
+Description=Read-only stop-order check for %i
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=%i
+EnvironmentFile=-/etc/vps-guard.env
+Environment=BOT_DIR=/opt/%i
+Environment=BOT_NAME=%i
+Environment=GUARD_STATE=/tmp/stop-check-%i.json
+ExecStart=/usr/bin/node /opt/vps-guard/stop-check.js
+Nice=19
+MemoryMax=80M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/tmp

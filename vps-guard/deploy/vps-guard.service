@@ -1,0 +1,15 @@
+[Unit]
+Description=VPS health guard (read-only)
+
+[Service]
+Type=oneshot
+User=guard
+EnvironmentFile=-/etc/vps-guard.env
+Environment=GUARD_STATE=/var/tmp/vps-guard.last
+ExecStart=/bin/bash /opt/vps-guard/vps-guard.sh
+Nice=19
+MemoryMax=30M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/tmp

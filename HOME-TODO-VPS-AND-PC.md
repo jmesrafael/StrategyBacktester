@@ -1,5 +1,7 @@
 # HOME TODO — everything not applied yet (VPS, Vercel, PC)
 
+> **NEW Dec 3, 2026: VPS guards are built and tested, waiting to be installed at home.** Tell Claude "VPS home task": it reads `vps-guard/CLAUDE-HOME-TASK.md` and walks you through it (stop-order check, health guard, drift check; about 30 minutes; touches no live bot). Plan: `VPS-IMPROVEMENTS-PLAN.md`.
+
 > **NEXT (added Nov 25, 2026): put BB-Core rules v4 (1.05x) on the VPS.** Not done yet; BB-Core still runs v3. Follow **`BBCORE-V4-INSTALL-WHEN-HOME.md`** (6 steps, about 15 minutes). This is a planned change to the live `lucidio` bot, approved by the owner, so the "never reinstall a live bot" rule below does not apply to it.
 
 > **UPDATE Nov 16, 2026 (after the latest pull, commits up to `31adf78`)**
