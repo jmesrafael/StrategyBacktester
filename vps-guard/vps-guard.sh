@@ -37,7 +37,7 @@ echo "$now" > "$STATE" 2>/dev/null
 
 # Report
 if [ "${#problems[@]}" -gt 0 ]; then
-  msg="VPS GUARD $(hostname): $(printf '%s; ' "${problems[@]}")"
+  msg="🖥️⚠️ VPS GUARD $(hostname): $(printf '%s; ' "${problems[@]}")"
   printf '%s\n' "${problems[@]}"
   if [ -n "${GUARD_TG_TOKEN:-}" ] && [ -n "${GUARD_TG_CHAT:-}" ]; then
     curl -s -m 10 -o /dev/null "https://api.telegram.org/bot${GUARD_TG_TOKEN}/sendMessage" \

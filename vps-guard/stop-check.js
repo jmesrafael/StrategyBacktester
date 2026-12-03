@@ -61,13 +61,13 @@ async function main() {
   try { r = await runBot(botDir, name); }
   catch (e) {
     console.error(`${name}: could not check: ${e.message}`);
-    if (shouldAlert(stateFile, 'ERR:' + e.message.slice(0, 60))) await tg(`STOP-CHECK ${name}: could not check (${e.message.slice(0, 120)})`);
+    if (shouldAlert(stateFile, 'ERR:' + e.message.slice(0, 60))) await tg(`❓🛡️ STOP-CHECK ${name}: could not check (${e.message.slice(0, 120)})`);
     await ping('/fail'); process.exit(2);
   }
   console.log(`${name}: ${r.positions.length} open, ${r.problems.length} problem(s)`);
   r.problems.forEach((x) => console.log('  PROBLEM ' + x)); r.notes.forEach((x) => console.log('  note ' + x));
   if (r.problems.length) {
-    if (shouldAlert(stateFile, r.problems.join('|'))) await tg(`STOP-CHECK ${name}: ${r.problems.join('; ')}`);
+    if (shouldAlert(stateFile, r.problems.join('|'))) await tg(`🚨🛡️ STOP-CHECK ${name}: ${r.problems.join('; ')}`);
     await ping('/fail'); process.exit(1);
   }
   shouldAlert(stateFile, '');

@@ -51,7 +51,7 @@ async function main() {
     const r = compare(JSON.parse(fs.readFileSync(manifestPath, 'utf8')).files, walk(dir));
     console.log(`${name}: ${r.changed.length} changed, ${r.missing.length} missing, ${r.extra.length} extra, config ${r.config.length ? 'differs' : 'same'}`);
     for (const k of ['changed', 'missing', 'extra']) r[k].forEach((f) => console.log(`  ${k}: ${f}`));
-    if (r.changed.length || r.missing.length) { await tg(`DRIFT ${name}: changed ${r.changed.join(',') || '-'}; missing ${r.missing.join(',') || '-'}`); process.exit(1); }
+    if (r.changed.length || r.missing.length) { await tg(`🧬 DRIFT ${name}: changed ${r.changed.join(',') || '-'}; missing ${r.missing.join(',') || '-'}`); process.exit(1); }
   } catch (e) { console.error(e.message); process.exit(2); }
 }
 
