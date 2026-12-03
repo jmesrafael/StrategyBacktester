@@ -1,6 +1,6 @@
 # HOME TODO — everything not applied yet (VPS, Vercel, PC)
 
-> **DONE Dec 3, 2026: VPS guards installed (stop-order check, health guard, drift check). Left: fill in `/etc/vps-guard.env` for Telegram alerts. Ledger fixes (section 5 of `vps-guard/CLAUDE-HOME-TASK.md`) are still open.**
+> **DONE Dec 3, 2026: VPS guards installed (stop-order check, health guard, drift check). Telegram alerts connected and test sent. Ledger fixes (section 5 of `vps-guard/CLAUDE-HOME-TASK.md`) are still open.**
 
 > **DONE: BB-Core rules v4 (1.05x) is on the VPS (confirmed Dec 3). Record: `archive-done/DONE-BBCORE-V4-INSTALL-WHEN-HOME.md`.**
 

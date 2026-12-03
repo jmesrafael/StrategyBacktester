@@ -1,6 +1,6 @@
 # VPS improvements: plan (written 2026-12-03)
 
-Status: plan plus one script written. **Items 1, 4 and 6 are installed on the VPS (Dec 3, 2026).** Telegram alerts need `/etc/vps-guard.env` filled in. Each VPS step needs the owner's go-ahead.
+Status: plan plus one script written. **Items 1, 4 and 6 are installed on the VPS (Dec 3, 2026).** Telegram alerts connected. Each VPS step needs the owner's go-ahead.
 Fits the existing limits: 1 vCPU, about 1.6 GB RAM, 15 GB disk, shared with the live bots. Alert only; nothing here changes a trade.
 Related: `INFRASTRUCTURE-PLAN.md` (home-PC research system), `intel/VPS-MONITORING-PLAN.md` (catalyst watcher, option B).
 
