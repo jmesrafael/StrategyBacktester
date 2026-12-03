@@ -1,8 +1,8 @@
 // "Which month is best to put money in?" summary under the Every-month heatmap.
 // Used by report.js and by patch-html.js (patches the built HTML when report.js cannot be re-run).
 // Input: the heatmap table as { rows: [[year, Jan..Dec, yearTotal], ...] } with cells like '+73%', '−11%', '-'.
-// Output: a strip of 12 month tiles (best first) with an "All months" line, then a bar chart of the middle
-// result per month (thin line = worst to best year, white tick = average), then the bullets and "Read with care".
+// Output: a strip of 12 month tiles (best first) with an "All months" line, then a light bar graph of the average
+// result per calendar month, then the bullets and "Read with care".
 // Its CSS is monthSummaryCss (report.js puts it in <head>; patch-html.js inserts it between the /*ms*/ markers).
 'use strict';
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -27,17 +27,12 @@ const monthSummaryCss = `/*ms*/
 .ms-dots i{width:6px;height:6px;border-radius:50%;border:1px solid #6b7aa6}.ms-dots i.y{background:#3fce7c;border-color:#3fce7c}
 .ms-t b{font-weight:600}.ms-t .ms-big{font-weight:700}.ms-rg{white-space:nowrap}
 .ms-tot{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}.ms-tot>b{color:var(--text)}.ms-tot span b{color:var(--text)}.ms-tot span b.up{color:#3fce7c}.ms-tot span b.down{color:#f47272}
-.ms-lg .ms-dots i{width:6px;height:6px;border-radius:50%;margin:0;vertical-align:0}.ms-pl .ms-dots{vertical-align:1px;margin-right:4px}
-.ms-lg i.ms-ln{height:2px;width:16px;border-radius:0;background:var(--muted);vertical-align:3px}.ms-lg i.ms-av{width:2px;height:12px;border-radius:0;background:var(--text);margin-left:4px;margin-right:8px}
-.ms-r,.ms-ax{display:grid;grid-template-columns:2.6em 56px minmax(0,1fr) 3.4em;gap:0 10px;align-items:center}
-.ms-r{border-radius:6px;font-variant-numeric:tabular-nums}.ms-r:hover{background:#16203b}
-.ms-r>b{font-size:13px;padding-left:4px}.ms-r>span:last-child{text-align:right;font-size:13px;font-weight:600;padding-right:4px}
-.ms-r svg{display:block;width:100%;height:22px;overflow:visible}.ms-r .ms-dots i{width:5px;height:5px}
-.ms-g{grid-column:1/-1;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px 4px}.ms-g:first-of-type{margin-top:2px}
-.ms-ax{margin-top:4px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.ms-ax>div{position:relative;height:14px;grid-column:3}.ms-ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ms-bars{background:#fff;color:#475569;border-radius:12px;padding:14px 16px 16px;margin:12px 0}
+.ms-bars h4{margin:0 0 6px;font-size:15px;color:#0f172a}.ms-bars p{margin:0 0 8px;font-size:13px;line-height:1.5;color:#64748b}
+.ms-box{border:1px solid #e2e8f0;border-radius:10px;padding:10px 8px 6px;overflow-x:auto}.ms-box svg{display:block;width:100%;min-width:520px}
+.ms-box text{font-family:inherit;font-size:9.5px;fill:#64748b}.ms-box text.v{font-size:9px;fill:#0f172a}.ms-box text.m{font-size:10px;font-weight:700;fill:#0f172a}
 @media(max-width:760px){.ms-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:520px){.ms-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ms-t{padding:7px 7px 7px 8px}.ms-big{font-size:18px}
-.ms-r,.ms-ax{grid-template-columns:2.4em minmax(0,1fr) 3.2em;gap:0 8px}.ms-r .ms-dots,.ms-pl{display:none}.ms-ax>div{grid-column:2}.ms-ax .ms-n{display:none}}
+@media(max-width:520px){.ms-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ms-t{padding:7px 7px 7px 8px}.ms-big{font-size:18px}}
 /*/ms*/`;
 
 function monthSummaryHtml(rows) {
@@ -61,28 +56,19 @@ function monthSummaryHtml(rows) {
   const tot = `<div class="ms-tot"><b>All months</b><span>Years up <b>${sum(M, (m) => m.up)} of ${sum(M, (m) => m.n)}</b></span><span>Middle result ${val(med(all))}</span><span>Average ${val(sum(all, (x) => x) / all.length)}</span><span>Worst ${val(Math.min(...all))}</span><span>Best ${val(Math.max(...all))}</span></div>`;
   const tiles = `<div class="card"><div class="ms-tiles">${M.map(tile).join('')}</div>${tot}</div>`;
 
-  // 2. bar chart: bar = middle result, thin line = worst to best year, white tick = average; grouped by verdict
-  const lo0 = Math.min(...all), hi0 = Math.max(...all), stp = 25;
-  const lo = Math.min(0, lo0) - 2, hi = Math.max(Math.ceil(hi0 / stp) * stp, hi0 + 2), W = hi - lo, H = 22;
-  const x = (v) => +(v - lo).toFixed(2), ticks = [];
-  for (let t = Math.ceil(lo / stp) * stp; t <= hi; t += stp) ticks.push(t);
-  const ns = ' vector-effect="non-scaling-stroke"';
-  const grid = ticks.map((t) => `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H}" class="${t ? 'grid' : 'base'}"${ns}/>`).join('');
-  const row = (m) => {
-    const col = m.med >= 0 ? '#3fce7c' : '#f47272', a = Math.min(x(0), x(m.med)), bw = Math.max(Math.abs(x(m.med) - x(0)), 0.6), cy = H / 2;
-    const g = grid
-      + `<line x1="${x(m.worst)}" x2="${x(m.best)}" y1="${cy}" y2="${cy}" stroke="#8d9ac0" stroke-width="1.5"${ns}/>`
-      + [m.worst, m.best].map((v) => `<line x1="${x(v)}" x2="${x(v)}" y1="${cy - 4}" y2="${cy + 4}" stroke="#8d9ac0" stroke-width="1.5"${ns}/>`).join('')
-      + `<rect x="${a}" y="${cy - 6}" width="${bw.toFixed(2)}" height="12" fill="${col}"/>`
-      + `<line x1="${x(m.avg)}" x2="${x(m.avg)}" y1="${cy - 8}" y2="${cy + 8}" stroke="#e8ecf6" stroke-width="2"${ns}/>`;
-    const t = tipOf(m);
-    return `<div class="ms-r"><b>${m.name}</b>${dots(m)}<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(t.replace(/\n/g, '. '))}" data-tip="${esc(t)}">${g}</svg><span class="${ud(m.med)}">${p0(m.med)}</span></div>`;
-  };
-  let rowsHtml = '', last = '';
-  for (const m of M) { if (m.v !== last) { rowsHtml += `<div class="ms-g ${m.k}">${m.v}</div>`; last = m.v; } rowsHtml += row(m); }
-  const axis = `<div class="ms-ax"><div>${ticks.filter((t) => t % 50 === 0 || t < 0).map((t) => `<span${t < 0 ? ' class="ms-n"' : ''} style="left:${((x(t) / W) * 100).toFixed(2)}%">${t > 0 ? '+' : t < 0 ? '−' : ''}${Math.abs(t)}%</span>`).join('')}</div></div>`;
-  const legend = `<div class="legend ms-lg"><span><i style="background:#3fce7c"></i>Middle result, gain</span><span><i style="background:#f47272"></i>Middle result, loss</span><span><i class="ms-ln"></i>Worst to best year</span><span><i class="ms-av"></i>Average</span><span class="ms-pl"><span class="ms-dots" aria-hidden="true"><i class="y"></i><i></i></span> Year up / not up</span></div>`;
-  const chart = `<div class="card">${legend}<div role="list" aria-label="Middle result of each month, most reliable first">${rowsHtml.replace(/<div class="ms-(r|g)/g, '<div role="listitem" class="ms-$1')}</div>${axis}</div>`;
+  // 2. simple bar graph, Jan to Dec: bar = average result, label under it = years it did not end higher
+  const C = [...M].sort((a, b) => MON.indexOf(a.name) - MON.indexOf(b.name));
+  const x0 = 44, step = (672 - x0) / 12, bw = step * 0.64, S = 78 / (Math.max(...C.map((m) => Math.abs(m.avg))) || 1), base = 98;
+  const drop = Math.max(0, ...C.map((m) => (m.avg < 0 ? -m.avg * S + 14 : 0))), f1 = (v) => v.toFixed(1);
+  const bars = C.map((m, i) => {
+    const cx = x0 + step * (i + 0.5), h = Math.max(1, Math.abs(m.avg) * S), pos = m.avg >= 0, red = m.n - m.up, t = tipOf(m);
+    return `<rect x="${f1(cx - bw / 2)}" y="${f1(pos ? base - h : base)}" width="${f1(bw)}" height="${f1(h)}" rx="2.5" fill="${pos ? '#15803d' : '#dc2626'}" opacity="${(1 - 0.55 * (red / m.n)).toFixed(2)}" data-tip="${esc(t)}"/>`
+      + `<text class="v" x="${f1(cx)}" y="${f1(pos ? base - h - 4 : base + h + 11)}" text-anchor="middle">${p0(m.avg)}</text>`
+      + `<text class="m" x="${f1(cx)}" y="${f1(118 + drop)}" text-anchor="middle">${m.name}</text><text x="${f1(cx)}" y="${f1(130 + drop)}" text-anchor="middle">${red}/${m.n} red</text>`;
+  }).join('');
+  const alt = 'Average result per calendar month. ' + C.map((m) => `${m.name} ${p0(m.avg)}, ${m.n - m.up} of ${m.n} red`).join('; ');
+  const chart = `<div class="ms-bars"><h4>Average result per calendar month</h4><p>Bar = the average % change of that month across all years. Below each month = how many times it ended red (not higher). Paler bars had more red years. A few huge months pull some averages up a lot, so read them as a guide, not a rule.</p>`
+    + `<div class="ms-box"><svg viewBox="0 0 680 ${f1(136 + drop)}" role="img" aria-label="${esc(alt)}"><line x1="${x0}" x2="672" y1="${base}" y2="${base}" stroke="#64748b"/><text x="38" y="${base + 3}" text-anchor="end">0%</text>${bars}</svg></div></div>`;
 
   const lines = [
     `Greenest months: ${names(top)}. Each ended higher in ${Math.min(...top.map((m) => m.up))} or more of ${top[0].n} years${top[0].up > top[top.length - 1].up ? ', and ' + top[0].name + ' is the most reliable (' + top[0].up + ' of ' + top[0].n + ')' : ''}.`,
