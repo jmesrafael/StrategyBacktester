@@ -163,3 +163,13 @@ The high win rate (95-99.9%) is exactly the warning the references give. Forexop
 - 2024-26: 676 trades, 24.3% win, +0.17R, PF 1.23, +117R, max DD 38R (closed trades), years +54 / +34 / +29. 2x costs +99R; 1 bar late +138R.
 - Without SOL: +85R (2x costs +70R). SOL, GALA and SUI give about 83% of the 2024-26 R; the other five are near flat.
 - Bot coins were chosen with hindsight for the bots, so this is not an untraded-coin test (that was section 10: flat). LEAD, paper only.
+
+## 12. Full grid on 1h and 4h signal bars, 8 coins (`out/rank-is-h1.md`, `rank-oos-h1.md`, `rank-is-h4.md`, `rank-oos-h4.md`)
+14,400 configs per timeframe and period. Positive average R: 1h 1,196 (2020-23) and 1,046 (2024-26); 4h 4,886 and 5,526.
+| timeframe | config picked on 2020-23 by the frozen rule | 2020-23 baskets, avg R | 2024-26 baskets, avg R, coins positive |
+|---|---|---|---|
+| 1h | rsix + squeeze, zone 3 ATR, TP 3 zones, 2 legs x2 | 714, +0.112 | 618, -0.024 (-14.6R), 2/8 |
+| 4h | sweep + 1h EMA, zone 1 ATR, TP 2 zones, 8 legs x2 | 324, +0.011 | 272, -0.004 (-1.2R), 4/8 |
+
+Both picks lost on unseen years, so the martingale stays REJECTED. Many rows near the top of the rank tables show 100% wins and
+very high t with average R near 0.002: 6-8 leg ladders that had not yet met a basket stop in that period. Their t is not meaningful.
