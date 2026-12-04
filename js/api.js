@@ -67,7 +67,7 @@ function dataSourceName() {
 // Use isCandleCacheFresh() to decide whether to revalidate in the background.
 function peekCandleCache(symbol, interval, target, endSec) {
   const e = _cacheEntry(symbol, interval, target, endSec);
-  return e ? e.data : null;
+  return e ? e.data : null; 
 }
 
 function isCandleCacheFresh(symbol, interval, target, endSec) {
