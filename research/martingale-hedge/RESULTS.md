@@ -158,3 +158,8 @@ The high win rate (95-99.9%) is exactly the warning the references give. Forexop
 - Verdict: LEAD for paper-trading on SOL only. It does not generalise out of sample, so the SOL result may be selection.
 - Known engine limit: with no time stop, a short whose target is over 100% below entry (wide ATR after a spike) can never close
   (DOGE short, May 2021, stuck 2,035 days, so only 20 DOGE trades). DOGE's row is invalid. Treat other wide-zone 4h results with the same caution.
+
+## 11. Same breakout rules on the bots' 8 coins (`botcoins.js`, `out/botcoins.md`)
+- 2024-26: 676 trades, 24.3% win, +0.17R, PF 1.23, +117R, max DD 38R (closed trades), years +54 / +34 / +29. 2x costs +99R; 1 bar late +138R.
+- Without SOL: +85R (2x costs +70R). SOL, GALA and SUI give about 83% of the 2024-26 R; the other five are near flat.
+- Bot coins were chosen with hindsight for the bots, so this is not an untraded-coin test (that was section 10: flat). LEAD, paper only.
