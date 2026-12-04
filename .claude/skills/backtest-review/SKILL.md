@@ -9,6 +9,16 @@ description: Design, run and judge backtests of the trading bots (BB-CORE, I-COR
 
 Adapted from the variance-analysis and anomaly-detection material in `finance-super-skill` and the concentration, seasonality and profit-by-segment skills in `openaccountant/skills`. Budget-vs-actual became backtest-vs-live; client concentration became PnL concentration by coin/bot/trade. Generic ML revenue forecasting, DCF, SOX and the Perplexity market-data tools were dropped.
 
+## Two rules that come before everything else
+1. **Backtest with the bots as they run today.** Any study of the live bots (BB-CORE, I-CORE, T-CORE) uses the real bot code: `node SB/bot-tester/run.js` (VPS settings in `vps.json`, rules v4, shared sizing, whole contracts). Do not use the `intel/` engine, `research/divergence-nov26/sim.js` or other research re-implementations for that: they lack rules v4 and differ from what is live. Use them only for brand-new strategy ideas, and say so in the report. If an old study used them, re-run on the bot-tester before quoting its numbers as "the bots".
+2. **No peeking at future price action.** Every backtest is strictly point-in-time, with zero hindsight or look-ahead bias:
+   - A signal, filter or feature may only use candles that had closed at the moment of the decision. Fill at the next candle's open, never at the signal candle.
+   - Indicators, averages, percentiles, terciles and "normal" levels are computed from past data only (rolling or expanding), never from the whole period.
+   - Thresholds and parameters are chosen on earlier years and judged on later ones. A cut point picked on the full history is hindsight and must be labelled as such.
+   - Never decide a trade with data from after its entry (its later high/low, the month's result, the trend that followed).
+   - Descriptions of what happened after entry ("the price then trended") may appear in a report only as a clearly labelled explanation, never as a rule or a signal.
+   - Before publishing, run the look-ahead check (`ml4t-lookahead-bias`): shift every feature one candle later; a result that changes a lot was peeking.
+
 ## Step 0: do not repeat work
 1. Search `SB/research/TESTED-STRATEGIES.md` for the idea. If it is there, do not re-test unless the new test changes what its "what would justify a re-test" column says.
 2. Look up past results with `python SB/report-index/rq.py search "<topic>"`, not by grepping report files.

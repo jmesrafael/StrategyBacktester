@@ -37,6 +37,11 @@ Raw candle caches (cache-1m, data*, funding) are intentionally not indexed.
 - `candles/binance-futures/1m/*.json` are hard links to `research/orb-universe/data/<COIN>-1m.json` (same data); write them in place, never rename over them.
 - Known bad windows (Binance 1m vs 1h disagree, e.g. 2024-10-28 20:00-22:00 UTC all coins): see `candles/README.md`.
 
+## Backtest rules (always)
+
+- **Studies of the live bots run on the bot-tester (the bots' current code), never on `intel/` or research re-implementations.**
+- **No peeking at future price action.** Point-in-time only: decisions use closed candles, fills at the next open, rolling (not whole-period) statistics, thresholds picked on earlier years. Anything that uses later data is labelled hindsight and never used as a rule. Details: `.claude/skills/backtest-review/SKILL.md`.
+
 ## Bot tester (the real bots on a simulated MEXC)
 
 - `node bot-tester/run.js` runs the actual BB-CORE / I-CORE / T-CORE code with the VPS settings (`bot-tester/vps.json`); `verify` compares it with the live trades. Use it for "what would the bots do"; `intel/` and research engines re-implement the rules (the intel engine has no rules v4). See `bot-tester/README.md`.
