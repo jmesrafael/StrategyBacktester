@@ -100,7 +100,7 @@ const kpi = (v, k, c = '') => `<div class="kpi"><div class="v ${c}">${v}</div><d
 page(`<div class="cover-band">
   <div class="tag">Past-price test · Investor report</div>
   <h1>What ₱1,000 could have become</h1>
-  <p class="sub" style="font-size:14px;margin:0">The data here is <b>actual market data</b> from Binance futures, backtested with the <b>actual code and settings of the three bots trading live today</b>, run on a simulated MEXC futures account. ${startL} to ${endL}, about ${yearsTxt}. Every peso figure is after the 20% fee.</p>
+  <p class="sub" style="font-size:14px;margin:0">The data here is <b>actual market data</b> from Binance futures, backtested with the <b>actual code and settings of the three strategies trading live today</b>, run on a simulated MEXC futures account. ${startL} to ${endL}, about ${yearsTxt}. Every peso figure is after the 20% fee.</p>
   <p class="sub" style="font-size:12px;margin:10px 0 0">Researched and backtested by <b>James Rafael Boroy</b> · Updated Dec 5, 2026 · It is a test on past prices, not the live record and not a promise.</p>
 </div>
 <div class="note simple"><b style="font-size:14px">Simply put: this is how ₱1,000 does.</b><br>Put ₱1,000 in on 1 January ${years[0].y} and leave it: on ${endL} it is <b>${peso(final)}</b> in this test. Or look at one year at a time, starting again with ₱1,000 each January:
@@ -108,7 +108,7 @@ page(`<div class="cover-band">
 <div class="kpis">${kpi('₱1,000', 'Starting balance')}${kpi(peso(final), 'Final balance, after the 20% fee', 'pos')}${kpi('×' + n0(final / 1000), 'Growth of the starting balance', 'pos')}${kpi(`${yearsUp} / ${years.length}`, 'Profitable years')}</div>
 <div class="kpis" style="margin-top:0">${kpi(pct0(cagr), 'Average per year (compounded)')}${kpi(`${greenM} / ${nM}`, 'Profitable months')}${kpi(MIN + (uw.dd * 100).toFixed(1) + '%', 'Worst drop from a high', 'neg')}${kpi(n0(stat.n), 'Trades taken')}</div>
 <h2>How it works, in plain words</h2>
-<p class="sub">The pool runs three bots (strategies), each with its own fixed set of rules. They trade liquid markets and only act when their conditions are met. No guessing and no emotions. Half of the pool goes to the first strategy and a quarter to each of the other two. Every trade is sized from the whole pool with that split, and the cash is evened out again every three months.</p>
+<p class="sub">The pool runs three strategies, each with its own fixed set of rules. They trade liquid markets and only act when their conditions are met. No guessing and no emotions. Half of the pool goes to the first strategy and a quarter to each of the other two. Every trade is sized from the whole pool with that split, and the cash is evened out again every three months.</p>
 <div class="steps">
   <div class="step"><div class="n">1</div><b>You join the pool</b><p>Your ₱1,000 buys a slice of one shared trading pool. When the pool grows or shrinks, your slice moves by the same percent as everyone else's.</p></div>
   <div class="step"><div class="n">2</div><b>The loss is limited before every trade</b><p>Every trade has an exit point for a loss, set before the trade is opened. Each trade puts <b>2.5% of its strategy's share of the pool</b> at risk.</p></div>
@@ -139,7 +139,7 @@ ${years.map((y) => `<tr><td><b>${y.y}</b>${y.first && m0 > 0 ? ' from ' + MON[m0
 
 // 3 lower risk
 page(`<h2>What if each trade risked less?</h2>
-<p class="sub">The same three bots run again with a smaller part of each strategy's money put at risk per trade. The only thing that changes is the risk size. All figures are <b>after the 20% fee</b>, starting from ₱1,000.</p>
+<p class="sub">The same three strategies run again with a smaller part of each strategy's money put at risk per trade. The only thing that changes is the risk size. All figures are <b>after the 20% fee</b>, starting from ₱1,000.</p>
 <div class="two" style="margin-top:10px;grid-template-columns:repeat(3,1fr)">
 ${riskRows.map((r, i) => `<div class="card" style="${i === 0 ? 'border-color:#1d4ed8' : ''};margin-bottom:0"><b style="font-size:12px">${(r.risk * 100).toFixed(r.risk < 0.01 ? 1 : (r.risk === 0.025 ? 1 : 0))}% per trade${i === 0 ? ' · used in this report' : ''}</b><div class="big" style="font-size:22px;font-weight:700;margin:6px 0">${peso(r.final)}</div><div style="font-size:11px;color:#475569;line-height:1.7">Biggest drop from a high: <b class="neg">${MIN}${(r.dd * 100).toFixed(1)}%</b><br>Worst single month: <b class="neg">${pct0(r.worstMonth)}</b><br>Profitable months: <b>${r.green} / ${r.months}</b><br>Profitable years: <b>${r.yearsUp} / ${years.length}</b></div></div>`).join('')}
 </div>
@@ -233,7 +233,7 @@ page(`<h2>What each of the three strategies added</h2>
 page(`<h2>How these numbers were made, and what they leave out</h2>
 <div class="card"><b style="font-size:13px">Method</b>
 <ul style="margin:6px 0 0;padding-left:18px">
-<li><b>The trades.</b> The actual program code and settings of the three bots as they run today, replayed one 4-hour close at a time on stored Binance futures prices for ${NUMW[nCoins] || nCoins} liquid markets from 2020 to ${endL}, against a simulated MEXC futures account. Markets that started trading later join from their first day. Exchange fees, slippage, funding charges, whole contracts and margin limits are applied.</li>
+<li><b>The trades.</b> The actual program code and settings of the three strategies as they run today, replayed one 4-hour close at a time on stored Binance futures prices for ${NUMW[nCoins] || nCoins} liquid markets from 2020 to ${endL}, against a simulated MEXC futures account. Markets that started trading later join from their first day. Exchange fees, slippage, funding charges, whole contracts and margin limits are applied.</li>
 <li><b>The money.</b> The pool starts at the size of a small real account and your ₱1,000 follows its percent moves. Half goes to the first strategy and a quarter to each of the other two; trades are sized from the whole pool with that split, and the cash is evened out every three months. Each trade puts 2.5% of its share at risk, up to the largest order the exchange accepts.</li>
 <li><b>The fee.</b> 20% of profit above the investor's best level so far, taken at the end of every month. A loss means no fee, and the best level only moves up.</li>
 <li><b>Calendar.</b> A month runs from its first to its last day, with open trades counted at their price. Year tables carry the balance over.</li>
