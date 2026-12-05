@@ -28,6 +28,8 @@ const CSS = `
   html.dark table.cal td[style*="#15803d"] { color: #4ade80 !important; } html.dark table.cal td[style*="#b91c1c"] { color: #f87171 !important; }
   html.dark svg .ax { fill: #94a3b8; } html.dark svg .ax.b, html.dark svg .tiny, html.dark svg .lbl { fill: #e2e8f0; }
   html.dark svg line[stroke="#e2e8f0"] { stroke: #243049; }
+  html.dark svg rect.band { fill: #162036; } html.dark svg line.yl { stroke: #3a4766; }
+  html.dark svg .gain.up { fill: #4ade80; } html.dark svg .gain.dn { fill: #f87171; }
 }`;
 const HEAD = `<script data-theme-boot>(function(){var t;try{t=localStorage.getItem('report-theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')})()</script>`;
 const BODY = `<button class="thbtn" type="button" id="thbtn"></button><script data-theme>(function(){var b=document.getElementById('thbtn'),r=document.documentElement;function l(){b.textContent=r.classList.contains('dark')?'Light mode':'Dark mode'}b.onclick=function(){var d=r.classList.toggle('dark');try{localStorage.setItem('report-theme',d?'dark':'light')}catch(e){}l()};l()})()</script>`;

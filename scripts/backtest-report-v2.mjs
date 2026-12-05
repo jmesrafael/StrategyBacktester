@@ -17,6 +17,8 @@ const old = readFileSync(join(app, '..', '🔴LEDGER', 'reports', 'backtest-data
 let css = old.slice(old.indexOf('<style>') + 7, old.indexOf('</style>'));
 css = css.replace(/\n \.dlbtn \{[\s\S]*?\n\}\n@media print \{ \.dlbtn/, '\n@media print { .dlbtn');   // drop the stray, unbalanced block of the old file; re-added below
 css += `
+.gain.up { fill: #15803d; } .gain.dn { fill: #dc2626; }
+#p2 table td { padding-top: 3px; padding-bottom: 3px; }
 #p1 .cover-band { padding-top: 9mm; padding-bottom: 7mm; margin-bottom: 10px; }
 #p1 .note.simple { margin: 0; padding: 7px 12px; } #p1 .kpis { margin: 8px 0; gap: 8px; } #p1 .kpi { padding: 6px 12px; } #p1 .kpi .v { font-size: 19px; }
 #p1 h2 { font-size: 18px; } #p1 h3 { margin: 8px 0 2px; } #p1 p, #p1 li { line-height: 1.45; font-size: 11.5px; } #p1 .sub { margin-bottom: 6px; } #p1 .steps { margin: 6px 0 0; } #p1 .step { padding: 7px 10px; }
@@ -56,20 +58,31 @@ const mName = (m) => `${MONL[m.m]} ${m.y}`;
 
 // ---------- svg helpers ----------
 const axis = (x1, x2, y, label, strong) => `<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="${strong ? '#64748b' : '#e2e8f0'}"/><text x="${x1 - 8}" y="${y + 4}" text-anchor="end" class="ax">${label}</text>`;
+// bird's-eye view: one column per year (end balance and that year's gain above it), log scale, a reading per day, open trades at their price
 function growthChart() {
-  const W = 680, x0 = 84, x1 = 664, yTop = 15, yBot = 213, n = months.length + (months[0].m + 12 * (months[0].y - 2020));
-  const kOf = (m) => (m.y - 2020) * 12 + m.m;                        // month index since Jan 2020
-  const K = kOf(months.at(-1)) + 1;
-  const lo = 3, hi = Math.log10(finalNo) + 0.12;
-  const X = (k) => x0 + (k / K) * (x1 - x0), Y = (v) => yBot - ((Math.log10(Math.max(v, 1000)) - lo) / (hi - lo)) * (yBot - yTop);
+  const W = 680, H = 322, x0 = 62, x1 = 626, yTop = 48, yBot = 300;
+  const T0 = Date.UTC(years[0].y, 0, 1) / 1000, T1 = Date.UTC(years.at(-1).y + 1, 0, 1) / 1000;
+  const lo = 3, hi = Math.ceil(Math.log10(Math.max(...nofee.pts.map((q) => q[1]))));
+  const X = (t) => x0 + ((t - T0) / (T1 - T0)) * (x1 - x0), Y = (v) => yBot - ((Math.log10(Math.max(v, 1000)) - lo) / (hi - lo)) * (yBot - yTop);
+  const short = (v) => (v >= 1e9 ? '₱' + +(v / 1e9).toFixed(1) + 'B' : v >= 1e6 ? '₱' + +(v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? '₱' + Math.round(v / 1e3) + 'K' : peso(v));
   let g = '';
-  for (let p = lo; p <= Math.floor(hi); p++) g += axis(x0, x1, Y(Math.pow(10, p)), peso(Math.pow(10, p)));
-  for (let y = 2020; y <= 2026; y++) g += `<text x="${f1(X((y - 2020) * 12))}" y="242" text-anchor="start" class="ax">${y}</text>`;
-  const series = (ms, dash, col) => { let d = `M${f1(X(kOf(ms[0])))},${f1(Y(ms[0].start))}`; for (const m of ms) d += ` L${f1(X(kOf(m) + 1))},${f1(Y(m.end))}`; return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${dash ? 1.6 : 2.2}"${dash ? ' stroke-dasharray="5 4"' : ''}/>`; };
-  g += series(D.monthsNoFee, true, '#94a3b8') + series(months, false, '#1d4ed8');
-  let dots = '';
-  for (const y of years) { const m = months.filter((q) => q.y === y.y).at(-1), k = kOf(m) + 1; dots += `<circle cx="${f1(X(k))}" cy="${f1(Y(m.end))}" r="3.2" fill="#1d4ed8"/><text x="${f1(Math.min(X(k) - 4, 662))}" y="${f1(Y(m.end) - 8)}" text-anchor="end" class="tiny">${peso(m.end)}</text>`; }
-  return `<div class="card"><svg viewBox="0 0 ${W} 250" width="100%">${g}${dots}</svg><div class="legend"><span><span class="sw" style="background:#1d4ed8"></span>After the 20% fee</span><span><span class="sw" style="background:#94a3b8"></span>Before the fee</span></div></div>`;
+  years.forEach((y, k) => {
+    const a = X(Date.UTC(y.y, 0, 1) / 1000), b = X(Date.UTC(y.y + 1, 0, 1) / 1000), c = f1((a + b) / 2), tag = (y.first ? '*' : '') + (y.partial ? '**' : '');
+    if (k % 2) g += `<rect class="band" x="${f1(a)}" y="6" width="${f1(b - a)}" height="${yBot - 6}" fill="#f1f5f9"/>`;
+    g += `<line class="yl" x1="${f1(a)}" x2="${f1(a)}" y1="6" y2="${yBot}" stroke="#cbd5e1" stroke-dasharray="3 3"/>`
+      + `<text x="${c}" y="18" text-anchor="middle" class="lbl">${y.y}${tag}</text><text x="${c}" y="34" text-anchor="middle" class="tiny"><tspan font-weight="700">${short(y.end)}</tspan> <tspan class="gain ${y.ret >= 0 ? 'up' : 'dn'}">${pct0(y.ret)}</tspan></text>`
+      + `<text x="${c}" y="316" text-anchor="middle" class="ax">${y.y}${tag}</text>`;
+  });
+  g += `<line class="yl" x1="${x1}" x2="${x1}" y1="6" y2="${yBot}" stroke="#cbd5e1" stroke-dasharray="3 3"/>`;
+  for (let q = lo; q <= hi; q++) g += axis(x0, x1, f1(Y(10 ** q)), short(10 ** q));
+  const line = (pts, dash, col) => {
+    const days = new Map(); for (const [t, v] of pts) days.set(Math.floor(t / 86400), [t, v]);
+    return `<path d="M${[...days.values()].map(([t, v]) => `${f1(X(t))},${f1(Y(v))}`).join(' L')}" fill="none" stroke="${col}" stroke-width="${dash ? 1 : 1.5}" stroke-linejoin="round"${dash ? ' stroke-dasharray="4 3"' : ''}/>`;
+  };
+  g += line(nofee.pts, true, '#94a3b8') + line(all.pts, false, '#3b82f6');
+  const [lt, lv] = all.pts.at(-1);
+  g += `<circle cx="${f1(X(lt))}" cy="${f1(Y(lv))}" r="3.4" fill="#3b82f6"/><text x="${f1(X(lt) + 8)}" y="${f1(Y(lv) + 4)}" class="lbl">${short(lv)}</text>`;
+  return `<div class="card"><svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg><div class="legend"><span><span class="sw" style="background:#3b82f6"></span>After the 20% fee</span><span><span class="sw" style="background:#94a3b8"></span>Before the fee</span></div></div>`;
 }
 function yearBars() {
   const max = Math.max(...years.map((y) => y.ret));
@@ -126,7 +139,7 @@ page(`<div class="cover-band">
 
 // 2 growth
 page(`<h2>Growth of ₱1,000</h2>
-<p class="sub">Balance at the end of every month, after the 20% fee (solid) and before it (dashed). The dots show the balance at the end of each year. The scale grows evenly in percentage terms, so the same percentage gain looks the same size in 2021 as in 2025.</p>
+<p class="sub">One ₱1,000 from January 2020, nothing taken out, each year carrying into the next: after the 20% fee (solid) and before it (dashed). Above each year: the balance at its end and that year's gain, after the fee. Each step up the scale is ten times the one below.</p>
 ${growthChart()}
 <h2 style="margin-top:14px">Return each year</h2>
 <p class="sub">Each bar is that year's gain as a percentage of the balance it started with, after the fee. (Bar lengths are scaled so small years stay visible.)</p>
