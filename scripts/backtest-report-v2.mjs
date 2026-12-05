@@ -8,14 +8,19 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { makeResponsive } from './responsive-report.mjs';
-import { build, RISK, FIRST, END, at, COINS, WEIGHTS } from './backtest-report-data-v2.mjs';
+import { makeDark } from './dark-report.mjs';
+import { build, RISK, FIRST, END, at, COINS, WEIGHTS } from './backtest-report-data-v3.mjs';
 
 const app = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(app, '..', 'ledger', 'reports', 'backtest-data.html');
-const old = readFileSync(join(app, '..', 'ledger', 'reports', 'backtest-data-v1.html'), 'utf8');
+const OUT = join(app, '..', '🔴LEDGER', 'reports', 'backtest-data.html');
+const old = readFileSync(join(app, '..', '🔴LEDGER', 'reports', 'backtest-data-v1.html'), 'utf8');
 let css = old.slice(old.indexOf('<style>') + 7, old.indexOf('</style>'));
 css = css.replace(/\n \.dlbtn \{[\s\S]*?\n\}\n@media print \{ \.dlbtn/, '\n@media print { .dlbtn');   // drop the stray, unbalanced block of the old file; re-added below
 css += `
+#p1 .cover-band { padding-top: 9mm; padding-bottom: 7mm; margin-bottom: 10px; }
+#p1 .note.simple { margin: 0; padding: 7px 12px; } #p1 .kpis { margin: 8px 0; gap: 8px; } #p1 .kpi { padding: 6px 12px; } #p1 .kpi .v { font-size: 19px; }
+#p1 h2 { font-size: 18px; } #p1 h3 { margin: 8px 0 2px; } #p1 p, #p1 li { line-height: 1.45; font-size: 11.5px; } #p1 .sub { margin-bottom: 6px; } #p1 .steps { margin: 6px 0 0; } #p1 .step { padding: 7px 10px; }
+#p5 .yc table td { padding-top: 1.8px; padding-bottom: 1.8px; }
 .dlbtn { position: fixed; top: 16px; right: 16px; z-index: 10; background: #1d4ed8; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 8px; box-shadow: 0 4px 14px rgba(15,23,42,.25); }
 .dlbtn:hover { background: #1e40af; }
 @media print { .dlbtn { display: none; } }
@@ -41,7 +46,7 @@ const greenM = months.filter((m) => m.ret > 0).length, nM = months.length;
 const yearsUp = years.filter((y) => y.ret > 0).length;
 const worstM = months.reduce((a, m) => (m.ret < a.ret ? m : a)), bestM = months.reduce((a, m) => (m.ret > a.ret ? m : a));
 const winPct = Math.round(100 * stat.wins / stat.n);
-const PHT = 8 * 3600;   // the reader is in Manila: data to 00:00 UTC on the 19th is 08:00 on the 19th there
+const PHT = 0;   // the reader is in Manila: data to 00:00 UTC on the 19th is 08:00 on the 19th there
 const endL = dateL(END - 1 + PHT), startL = monL(FIRST), lastDay = new Date((END - 1 + PHT) * 1000).getUTCDate();
 const m0 = new Date(FIRST * 1000).getUTCMonth(), firstMon = MONL[m0], nCoins = COINS.size;
 const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
@@ -95,27 +100,29 @@ const kpi = (v, k, c = '') => `<div class="kpi"><div class="v ${c}">${v}</div><d
 page(`<div class="cover-band">
   <div class="tag">Past-price test · Investor report</div>
   <h1>What ₱1,000 could have become</h1>
-  <p class="sub" style="font-size:14px;margin:0">One shared trading pool, tested on real market data from ${startL} to ${endL}, about ${yearsTxt}. Every peso figure is after the 20% fee, as a Filipino investor starting with ₱1,000 would have kept it.</p>
-  <p class="sub" style="font-size:12px;margin:10px 0 0">Researched and backtested by <b>James Rafael Boroy</b> · Est. Oct 20, 2026 · Market data: Binance and MEXC futures</p>
+  <p class="sub" style="font-size:14px;margin:0">The data here is <b>actual market data</b> from Binance futures, backtested with the <b>actual code and settings of the three bots trading live today</b>, run on a simulated MEXC futures account. ${startL} to ${endL}, about ${yearsTxt}. Every peso figure is after the 20% fee.</p>
+  <p class="sub" style="font-size:12px;margin:10px 0 0">Researched and backtested by <b>James Rafael Boroy</b> · Updated Dec 5, 2026 · It is a test on past prices, not the live record and not a promise.</p>
 </div>
+<div class="note simple"><b style="font-size:14px">Simply put: this is how ₱1,000 does.</b><br>Put ₱1,000 in on 1 January ${years[0].y} and leave it: on ${endL} it is <b>${peso(final)}</b> in this test. Or look at one year at a time, starting again with ₱1,000 each January:
+<div class="simple-years">${fresh.map((f, i) => `<div><span>${f.y}${years[i].partial ? ' so far' : ''}</span><b class="${cls(f.end - 1000)}">${peso(f.end)}</b></div>`).join('')}</div></div>
 <div class="kpis">${kpi('₱1,000', 'Starting balance')}${kpi(peso(final), 'Final balance, after the 20% fee', 'pos')}${kpi('×' + n0(final / 1000), 'Growth of the starting balance', 'pos')}${kpi(`${yearsUp} / ${years.length}`, 'Profitable years')}</div>
 <div class="kpis" style="margin-top:0">${kpi(pct0(cagr), 'Average per year (compounded)')}${kpi(`${greenM} / ${nM}`, 'Profitable months')}${kpi(MIN + (uw.dd * 100).toFixed(1) + '%', 'Worst drop from a high', 'neg')}${kpi(n0(stat.n), 'Trades taken')}</div>
 <h2>How it works, in plain words</h2>
-<p class="sub">The pool runs three strategies, each with its own fixed set of rules. They trade liquid markets and only act when their conditions are met. No guessing and no emotions. The starting money is split once: half to the first strategy and a quarter to each of the other two. After that, each strategy keeps and re-invests its own profit and loss. Money is not moved between them, so the split changes over time (page 11).</p>
+<p class="sub">The pool runs three bots (strategies), each with its own fixed set of rules. They trade liquid markets and only act when their conditions are met. No guessing and no emotions. Half of the pool goes to the first strategy and a quarter to each of the other two. Every trade is sized from the whole pool with that split, and the cash is evened out again every three months.</p>
 <div class="steps">
   <div class="step"><div class="n">1</div><b>You join the pool</b><p>Your ₱1,000 buys a slice of one shared trading pool. When the pool grows or shrinks, your slice moves by the same percent as everyone else's.</p></div>
-  <div class="step"><div class="n">2</div><b>The loss is limited before every trade</b><p>Every trade has an exit point for a loss, set before the trade is opened. Each trade puts <b>2.5% of its strategy's money</b> at risk.</p></div>
-  <div class="step"><div class="n">3</div><b>The 20% fee on new profit only</b><p>Every two months, <b>20% of new profit</b> above your best level so far is the fee. A loss means no fee, and a fee is never charged twice on the same profit.</p></div>
+  <div class="step"><div class="n">2</div><b>The loss is limited before every trade</b><p>Every trade has an exit point for a loss, set before the trade is opened. Each trade puts <b>2.5% of its strategy's share of the pool</b> at risk.</p></div>
+  <div class="step"><div class="n">3</div><b>The 20% fee on new profit only</b><p>Every month, <b>20% of new profit</b> above your best level so far is the fee. A loss means no fee, and a fee is never charged twice on the same profit.</p></div>
 </div>
 <h3>What to expect</h3>
 <ul style="margin:4px 0 0;padding-left:18px">
   <li><b>Most trades are small losses.</b> Only about ${winPct}% of trades win. Money is made because the wins are much bigger than the losses.</li>
-  <li><b>Some months are red, sometimes several in a row.</b> That is normal for this kind of strategy. Page 9 shows the bad stretches.</li>
+  <li><b>Some months are red, sometimes several in a row.</b> That is normal for this kind of strategy. The page "The hard parts" shows the bad stretches.</li>
   <li><b>The swings are big.</b> With 2.5% put at risk per trade, an investor's balance once fell <b>${MIN}${(uw.dd * 100).toFixed(0)}%</b> from its high before recovering, and the worst single month lost ${(Math.abs(worstM.ret) * 100).toFixed(0)}%.</li>
   <li><b>It does best when markets move strongly</b> (big rallies or big sell-offs) and slowly gives back a little when prices drift sideways.</li>
   <li><b>All trading costs are included:</b> exchange fees, slippage (getting a slightly worse price than planned), funding charges and other costs. The 20% fee is on top and already taken out of every peso figure here.</li>
 </ul>
-<div class="note"><b>How the compounding works.</b> We start with ₱1,000 on 1 January 2020 (the first trade came in ${startL}). Each strategy keeps its own balance, and <b>every trade puts 2.5% of that balance at risk</b>, measured when the trade opens. Wins make the next trade a little bigger and losses make it smaller, so profit is <b>re-invested trade by trade</b>. The 20% fee is taken every two months (end of February, April, June, August, October and December) from profit above your best level so far. The last, partial month is settled on the last day of data.</div>`);
+`);
 
 // 2 growth
 page(`<h2>Growth of ₱1,000</h2>
@@ -132,7 +139,7 @@ ${years.map((y) => `<tr><td><b>${y.y}</b>${y.first && m0 > 0 ? ' from ' + MON[m0
 
 // 3 lower risk
 page(`<h2>What if each trade risked less?</h2>
-<p class="sub">The exact same trades, with a smaller part of each strategy's money put at risk per trade. The only thing that changes is the risk size. All figures are <b>after the 20% fee</b>, starting from ₱1,000.</p>
+<p class="sub">The same three bots run again with a smaller part of each strategy's money put at risk per trade. The only thing that changes is the risk size. All figures are <b>after the 20% fee</b>, starting from ₱1,000.</p>
 <div class="two" style="margin-top:10px;grid-template-columns:repeat(3,1fr)">
 ${riskRows.map((r, i) => `<div class="card" style="${i === 0 ? 'border-color:#1d4ed8' : ''};margin-bottom:0"><b style="font-size:12px">${(r.risk * 100).toFixed(r.risk < 0.01 ? 1 : (r.risk === 0.025 ? 1 : 0))}% per trade${i === 0 ? ' · used in this report' : ''}</b><div class="big" style="font-size:22px;font-weight:700;margin:6px 0">${peso(r.final)}</div><div style="font-size:11px;color:#475569;line-height:1.7">Biggest drop from a high: <b class="neg">${MIN}${(r.dd * 100).toFixed(1)}%</b><br>Worst single month: <b class="neg">${pct0(r.worstMonth)}</b><br>Profitable months: <b>${r.green} / ${r.months}</b><br>Profitable years: <b>${r.yearsUp} / ${years.length}</b></div></div>`).join('')}
 </div>
@@ -149,7 +156,7 @@ page(`<h2>Monthly calendar</h2>
 <table class="cal">${calRows(months, (r) => calCell(r.ret), (y) => `<td class="tot ${cls(y.ret)}">${pct0(y.ret)}</td>`)}</table>
 <div class="legend"><span><span class="sw" style="background:rgba(21,128,61,.5)"></span>Month that grew</span><span><span class="sw" style="background:rgba(220,38,38,.5)"></span>Month that shrank</span><span><span class="sw" style="background:#f1f5f9"></span>Not in test period</span></div>
 <h2 style="margin-top:16px">Monthly profit in pesos</h2>
-<p class="sub">The same months, as the peso profit or loss on the balance you had at that time, after the fee. Fees are taken in the even months (Feb, Apr, Jun, Aug, Oct, Dec) when your balance is above its best level. These grow with the balance, so late months look large in pesos.</p>
+<p class="sub">The same months, as the peso profit or loss on the balance you had at that time, after the fee. Fees are taken at the end of each month when your balance is above its best level. These grow with the balance, so late months look large in pesos.</p>
 <table class="cal">${calRows(months, (r) => `<td style="background:${r.profit >= 0 ? 'rgba(21,128,61,.12)' : 'rgba(220,38,38,.12)'};color:${r.profit >= 0 ? '#15803d' : '#b91c1c'};font-size:8px">${r.profit >= 0 ? '+' : MIN}${n0(Math.abs(r.profit))}</td>`, (y) => `<td class="tot ${cls(y.profit)}" style="font-size:8px">${y.profit >= 0 ? '+' : MIN}${n0(Math.abs(y.profit))}</td>`)}</table>
 <div class="two" style="margin-top:12px">
 <div class="card" style="margin-bottom:0"><b style="font-size:12px">5 best months</b><table style="margin-top:4px">${rank.slice(0, 5).map((m) => `<tr><td>${mName(m)}</td><td class="pos">${pct0(m.ret)}</td><td class="pos">${spos(m.profit)}</td></tr>`).join('')}</table></div>
@@ -182,7 +189,7 @@ const red = nM - greenM;
 const peakVal = at(all.pts, uw.ddPeak), troughVal = at(all.pts, uw.ddAt);
 const after = years.find((y) => y.y === 2024);
 page(`<h2>The hard parts: losses and drawdowns</h2>
-<p class="sub">This page shows the bad stretches so you know what to expect. A <b>drawdown</b> is how far your balance fell below its highest point before it recovered. Figures are for your balance after the 20% fee, measured after every closed trade.</p>
+<p class="sub">This page shows the bad stretches so you know what to expect. A <b>drawdown</b> is how far your balance fell below its highest point before it recovered. Figures are for your balance after the 20% fee, measured every 4 hours, with open trades at their price at that moment.</p>
 <div class="kpis">${kpi(MIN + (uw.dd * 100).toFixed(1) + '%', 'Deepest drawdown', 'neg')}${kpi(pct(worstM.ret), 'Worst single month', 'neg')}${kpi(longest + ' months', 'Longest red streak')}${kpi(stat.maxLoss, 'Most losing trades in a row')}</div>
 <h3>How far below its high your balance was, over time</h3>
 ${ddChart}
@@ -212,42 +219,30 @@ page(`<h2>Patterns: which months and quarters are weaker?</h2>
 <div class="two" style="grid-template-columns:repeat(4,1fr);gap:8px">${qs.map((q) => `<div class="card" style="margin-bottom:0;padding:9px 10px${q.q === weakQ.q ? ';border-color:#dc2626' : ''}"><b style="font-size:11.5px">Q${q.q + 1} · ${qLabel[q.q]}${q.q === weakQ.q ? ' · weakest' : q.q === fewQ.q ? ' · fewest reds' : ''}</b><div style="font-size:10.5px;color:#475569;line-height:1.7;margin-top:4px">${q.red} / ${q.n} months red<br>Average month <b class="${cls(q.avg)}">${pct(q.avg)}</b><br>Winning trades <b>${Math.round(q.win * 100)}%</b></div></div>`).join('')}</div>
 <h3>Each quarter, each year</h3>
 <table class="cal"><tr><th></th>${years.map((y) => `<th>${y.y}</th>`).join('')}</tr>${[0, 1, 2, 3].map((q) => `<tr><td class="yr">Q${q + 1}</td>${years.map((y) => calCell(qy(y.y, q))).join('')}</tr>`).join('')}</table>
-<p class="sub" style="margin-top:6px;font-size:11px">${m0 > 0 ? `2020 starts in ${firstMon}, so its Q1 is only ${MONL.slice(m0, 3).join(' and ')}. ` : `2020 starts with the first trade on ${dateL(FIRST)}. `}Q4 2026 only covers 1 October to ${endL}.</p>`);
+<p class="sub" style="margin-top:6px;font-size:11px">${m0 > 0 ? `2020 starts in ${firstMon}, so its Q1 is only ${MONL.slice(m0, 3).join(' and ')}. ` : `2020 starts with the first trade on ${dateL(FIRST)}. `}2026 runs to ${endL}.</p>`);
 
-// 11 the split over time (each system compounds on its own; never rebalanced)
-const sysAt = (t) => { const S = all.sys; let lo = 0, hi = S.length - 1; if (t < S[0][0]) return S[0][1]; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (S[m][0] <= t) lo = m; else hi = m - 1; } return S[lo][1]; };
-const SYSN = ['Strategy 1', 'Strategy 2', 'Strategy 3'], START_SPLIT = ['half', 'a quarter', 'a quarter'];
-const splitRows = []; for (let y = 2020; y <= 2026; y++) splitRows.push({ label: '1 Jan ' + y, t: Date.UTC(y, 0, 1) / 1000 - 1 }); splitRows.push({ label: endL, t: END });
-const yrSys = []; for (let y = 2020; y <= 2026; y++) { const a = sysAt(Date.UTC(y, 0, 1) / 1000 - 1), b = sysAt(y === 2026 ? END : Date.UTC(y + 1, 0, 1) / 1000 - 1); yrSys.push({ y, r: a.map((v, j) => b[j] / v - 1), part: y === 2026 }); }
-// the most recent month where the pool lost but a smaller system had a big gain: shows why the biggest system decides the month
-const monSys = months.map((m) => { const a = sysAt(Date.UTC(m.y, m.m, 1) / 1000 - 1), b = sysAt(Math.min(Date.UTC(m.y, m.m + 1, 1) / 1000, END + 1) - 1), tot = a.reduce((q, v) => q + v, 0); return { m, share: a.map((v) => v / tot), r: a.map((v, j) => b[j] / v - 1) }; });
-const ex = [...monSys].reverse().find((x) => x.m.ret < 0 && x.r.some((r, j) => r > 0.2 && x.share[j] < 0.3));
-const big = ex ? ex.share.indexOf(Math.max(...ex.share)) : 0, gain = ex ? ex.r.indexOf(Math.max(...ex.r)) : 0;
-const endS = sysAt(END), endTot = endS.reduce((q, v) => q + v, 0);
-page(`<h2>How the money is split between the three strategies</h2>
-<p class="sub">The starting ₱1,000 is split once: ₱500 to Strategy 1, ₱250 to Strategy 2 and ₱250 to Strategy 3. From then on, each strategy keeps its own balance and re-invests its own profit and loss. Money is not moved from one strategy to another. This keeps things simple, but the strategies grow at different speeds, so their shares of the pool change over time.</p>
-<h3>Each strategy's balance, and its share of the pool</h3>
-<table><tr><th>Date</th>${SYSN.map((n) => `<th>${n}</th>`).join('')}<th>Pool</th></tr>${splitRows.map((r) => { const v = sysAt(r.t), tot = v.reduce((q, x) => q + x, 0); return `<tr><td><b>${r.label}</b></td>${v.map((x) => `<td>${peso(x)} <span style="color:#64748b">(${Math.round(100 * x / tot)}%)</span></td>`).join('')}<td>${peso(tot)}</td></tr>`; }).join('')}</table>
-<h3>Each strategy's own return, year by year</h3>
-<table><tr><th>Year</th>${SYSN.map((n) => `<th>${n}</th>`).join('')}</tr>${yrSys.map((y) => `<tr><td><b>${y.y}${y.part ? ' (to ' + endL + ')' : ''}</b></td>${y.r.map((r) => `<td class="${cls(r)}">${pct0(r)}</td>`).join('')}</tr>`).join('')}</table>
-<div class="note"><b>What this means for you.</b> The strategy that holds the most money decides most of the pool's result. On ${endL}, Strategy ${big + 1} held <b>${Math.round(100 * endS[big] / endTot)}%</b> of the pool, so the pool's months now look mostly like that strategy's months.${ex ? ` For example, in ${mName(ex.m)} Strategy ${gain + 1} gained <b class="pos">${pct0(ex.r[gain])}</b>, but it held only ${Math.round(100 * ex.share[gain])}% of the money. Strategy ${big + 1}, holding ${Math.round(100 * ex.share[big])}%, had a <b class="${cls(ex.r[big])}">${pct0(ex.r[big])}</b> month, and the pool ended the month <b class="neg">${pct(ex.m.ret)}</b>.` : ''} A strategy that falls behind still keeps trading. It re-invests its own result, and a strong run lets it catch up again.</div>`);
+// the three strategies
+const SYSN = ['Strategy 1', 'Strategy 2', 'Strategy 3'];
+page(`<h2>What each of the three strategies added</h2>
+<p class="sub">Strategy 1 works with half of the pool, Strategies 2 and 3 with a quarter each. Every trade is sized from the whole pool with that split, and the cash is evened out every three months, so a strategy that has a bad run does not stay small.</p>
+<h3>Closed profit of each strategy, as a percent of the pool at the start of the year</h3>
+<table><tr><th>Year</th>${SYSN.map((n) => `<th>${n}</th>`).join('')}</tr>${D.contrib.map((y) => `<tr><td><b>${y.y}${y.partial ? ' (to ' + endL + ')' : ''}</b></td>${y.r.map((r) => `<td class="${cls(r)}">${pct0(r)}</td>`).join('')}</tr>`).join('')}</table>
+<div class="note"><b>What this means for you.</b> The strategies do not win at the same time. One can carry a year while another loses. The table counts closed trades only and is before the 20% fee, so it does not add up exactly to the year's return shown earlier.</div>`);
 
 // 11 method
 page(`<h2>How these numbers were made, and what they leave out</h2>
 <div class="card"><b style="font-size:13px">Method</b>
 <ul style="margin:6px 0 0;padding-left:18px">
-<li><b>The trades.</b> The trading rules of the three strategies exactly as they run today, unchanged, replayed on stored 4-hour price candles for ${NUMW[nCoins] || nCoins} liquid markets from 2020 to ${endL}. Markets that started trading later join the test from their first day. Exchange fees, slippage and funding charges are already inside every trade's result.</li>
-<li><b>The money.</b> The ₱1,000 is split once, at the start: half to the first strategy, a quarter to each of the other two. Each strategy then compounds on its own; money is never moved between strategies, so the split drifts as they grow at different speeds. Each trade puts 2.5% of its own strategy's balance at risk when it opens, and the profit or loss is booked when the trade closes. Trades from all markets share the strategy's balance, and are processed in time order.</li>
-<li><b>The fee.</b> 20% of profit above the investor's best level so far, taken at the end of every even month, and on the last day of data for the last partial month. A loss means no fee, and the best level only moves up.</li>
-<li><b>Calendar.</b> A month counts the trades that closed in it. Year tables use a calendar year and carry the balance over. Trades still open at the end of the data are not counted.</li>
+<li><b>The trades.</b> The actual program code and settings of the three bots as they run today, replayed one 4-hour close at a time on stored Binance futures prices for ${NUMW[nCoins] || nCoins} liquid markets from 2020 to ${endL}, against a simulated MEXC futures account. Markets that started trading later join from their first day. Exchange fees, slippage, funding charges, whole contracts and margin limits are applied.</li>
+<li><b>The money.</b> The pool starts at the size of a small real account and your ₱1,000 follows its percent moves. Half goes to the first strategy and a quarter to each of the other two; trades are sized from the whole pool with that split, and the cash is evened out every three months. Each trade puts 2.5% of its share at risk, up to the largest order the exchange accepts.</li>
+<li><b>The fee.</b> 20% of profit above the investor's best level so far, taken at the end of every month. A loss means no fee, and the best level only moves up.</li>
+<li><b>Calendar.</b> A month runs from its first to its last day, with open trades counted at their price. Year tables carry the balance over.</li>
 </ul></div>
 <div class="card"><b style="font-size:13px">What it leaves out</b>
 <ul style="margin:6px 0 0;padding-left:18px">
 <li><b>Hindsight.</b> The markets and the rule settings were chosen on this same history. Treat the figures as an upper bound, not a forecast.</li>
-<li><b>No ceiling on trade size.</b> The test lets each trade grow with the balance. In real trading a cap on how much is risked per trade, and the room that the markets have to take larger orders, would slow growth once the balance is large. The big late-year pesos here would not be reached in the same way.</li>
-<li><b>Small accounts.</b> Exchanges sell whole contracts. A ₱1,000 slice of the pool is not traded on its own; it buys part of one pool. The pool's early trades would have been lumpier than shown.</li>
-<li><b>Trades open together.</b> Several trades can be open at once and are sized from the same balance, so a real run can fall a little further than shown.</li>
-<li><b>Late or skipped trades.</b> Trades the live strategy skips because margin is short, or enters late, are not modelled.</li>
+<li><b>Large orders.</b> The exchange limits the size of a single order, and the test applies that limit: once the account is very large (the later years here) many trades risk less than 2.5%, so growth slows. Very large real orders would also fill at worse prices than the small fixed slippage used here.</li>
+<li><b>Live-trading surprises.</b> Exchange outages, partial fills, liquidation and late or manual actions are not modelled.</li>
 <li><b>Three strategies, one story.</b> A few giant winning trades carry a large part of the result. Take them out and the totals look much smaller.</li>
 </ul></div>
 <h3>The same trades, two ways to read the years</h3>
@@ -270,5 +265,5 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 <title>What ₱1,000 Could Have Become · Lucid'io</title><style>${css}</style></head><body><a class="dlbtn" href="backtest-data.pdf" download>Download PDF</a>
 ${pages.map((p, i) => `<div class="page" id="p${i + 1}">\n${p}\n${foot(i)}</div>`).join('\n')}
 </body></html>`;
-writeFileSync(OUT, makeResponsive(html));   // phone-friendly layer (screens only; print / PDF unchanged)
+writeFileSync(OUT, makeDark(makeResponsive(html)));   // phone-friendly layer (screens only; print / PDF unchanged)
 console.log(`wrote ${OUT} · ${pages.length} pages · ${(html.length / 1024).toFixed(0)} KB`);
