@@ -93,7 +93,7 @@ const calCell = (v) => { if (v == null) return `<td style="background:#f1f5f9;co
 // ---------- pages ----------
 const pages = [];
 const page = (html) => pages.push(html);
-const foot = (i) => `<div class="foot"><span>Past-price test, after the 20% fee. Not live trading. Past performance does not guarantee future results.</span><span>Page ${i + 1} of ${pages.length}</span></div>`;
+const foot = (i) => `<div class="foot"><span>Backtest data by James Rafael Boroy. Not live trading. Past performance does not guarantee future results.</span><span>Page ${i + 1} of ${pages.length}</span></div>`;
 const kpi = (v, k, c = '') => `<div class="kpi"><div class="v ${c}">${v}</div><div class="k">${k}</div></div>`;
 
 // 1 cover
